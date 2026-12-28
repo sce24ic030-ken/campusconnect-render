@@ -1,0 +1,2693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CampusConnect | Student Dashboard</title>
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6ff;
+    color: #17203a;
+    overflow: hidden;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app {
+    width: 100%;
+    height: 100vh;
+}
+
+
+/* =========================================================
+   LEFT SIDEBAR
+========================================================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 268px;
+    min-width: 268px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #172a70 0%,
+            #28237d 48%,
+            #5520a7 100%
+        );
+
+    color: white;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    z-index: 1000;
+
+    padding-bottom: 20px;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,.25) transparent;
+}
+
+
+/* LOGO */
+
+.brand {
+    height: 120px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 22px 18px;
+
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.logo-box {
+    width: 52px;
+    height: 52px;
+
+    border-radius: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #24b8ff,
+            #7144f5
+        );
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.20);
+}
+
+.brand-text {
+    margin-left: 13px;
+}
+
+.brand-title {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.brand-subtitle {
+    font-size: 12px;
+    opacity: .72;
+    margin-top: 3px;
+}
+
+
+/* MENU */
+
+.menu {
+    padding: 25px 14px;
+}
+
+.menu-title {
+    font-size: 12px;
+    font-weight: 700;
+
+    color: rgba(255,255,255,.52);
+
+    letter-spacing: 1px;
+
+    padding: 0 11px 10px;
+}
+
+.menu-section {
+    margin-top: 20px;
+}
+
+
+.nav-item {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 49px;
+
+    padding: 0 14px;
+
+    margin: 5px 0;
+
+    border-radius: 13px;
+
+    color: rgba(255,255,255,.84);
+
+    text-decoration: none;
+
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        color .2s ease;
+}
+
+.nav-item:hover {
+    background: rgba(255,255,255,.12);
+    color: white;
+    transform: translateX(3px);
+}
+
+.nav-item.active {
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            #22b9f5,
+            #6942f4
+        );
+
+    box-shadow:
+        0 9px 22px rgba(0,0,0,.18);
+}
+
+.nav-icon {
+    width: 31px;
+    font-size: 20px;
+    text-align: center;
+    margin-right: 10px;
+}
+
+.nav-text {
+    font-size: 15px;
+    font-weight: 650;
+}
+
+
+/* LOGOUT */
+
+.logout {
+    margin-top: 14px;
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(255,255,255,.13);
+}
+
+
+/* =========================================================
+   MAIN AREA
+========================================================= */
+
+.main-area {
+    margin-left: 268px;
+    margin-right: 0;
+
+    width: auto;
+
+    height: 100vh;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f8f9ff,
+            #eef1fb
+        );
+}
+
+
+/* =========================================================
+   TOP HEADER
+========================================================= */
+
+.top-header {
+    height: 120px;
+
+    background: rgba(255,255,255,.96);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 22px 28px;
+
+    border-bottom: 1px solid #e9ebf5;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+}
+
+.header-left h1 {
+    font-size: 30px;
+    line-height: 1.05;
+    font-weight: 800;
+}
+
+.header-left p {
+    margin-top: 7px;
+    color: #8990a7;
+    font-size: 14px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.time-box {
+    font-size: 18px;
+    font-weight: 750;
+    color: #59617d;
+}
+
+.notification {
+    width: 48px;
+    height: 48px;
+
+    background: #fff;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+
+    box-shadow: 0 5px 18px rgba(40,35,100,.10);
+
+    position: relative;
+}
+
+.notification::after {
+    content: "";
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #ff4f8b;
+
+    position: absolute;
+    top: 7px;
+    right: 8px;
+}
+
+.profile-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-circle {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #25b8ee,
+            #466cf1
+        );
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.profile-info strong {
+    display: block;
+    font-size: 15px;
+}
+
+.profile-info span {
+    display: block;
+    color: #8d93a8;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   DASHBOARD CONTENT
+========================================================= */
+
+.dashboard-content {
+    padding: 20px 24px 35px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   WELCOME HERO
+========================================================= */
+
+.welcome-banner {
+    width: 100%;
+    min-height: 255px;
+
+    border-radius: 20px;
+
+    padding: 30px 38px;
+
+    position: relative;
+    overflow: hidden;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            120deg,
+            #19398d,
+            #4828c8 55%,
+            #7738dd
+        );
+
+    box-shadow:
+        0 14px 35px rgba(55,44,150,.20);
+
+    display: flex;
+    align-items: center;
+}
+
+.welcome-banner::before {
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.07);
+
+    right: 40px;
+    top: -150px;
+}
+
+.welcome-banner::after {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.05);
+
+    right: -70px;
+    bottom: -160px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 65%;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    background: rgba(255,255,255,.13);
+
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.hero-content h2 {
+    font-size: 37px;
+    line-height: 1.15;
+
+    margin-top: 18px;
+}
+
+.hero-content p {
+    font-size: 15px;
+    line-height: 1.65;
+
+    margin-top: 10px;
+
+    max-width: 580px;
+
+    color: rgba(255,255,255,.86);
+}
+
+.date-pill {
+    display: inline-flex;
+
+    margin-top: 17px;
+
+    padding: 10px 15px;
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.12);
+
+    font-size: 13px;
+    font-weight: 650;
+}
+
+
+/* HERO ICON */
+
+.hero-art {
+    position: absolute;
+
+    right: 65px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 190px;
+    height: 170px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 2;
+}
+
+.hero-cap {
+    font-size: 67px;
+
+    filter:
+        drop-shadow(
+            0 12px 8px rgba(0,0,0,.25)
+        );
+}
+
+.hero-books {
+    font-size: 65px;
+    margin-top: -18px;
+}
+
+
+/* =========================================================
+   STAT CARDS
+========================================================= */
+
+.stats-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: white;
+
+    border: 1px solid #e9ebf5;
+
+    border-radius: 17px;
+
+    padding: 20px;
+
+    min-height: 145px;
+
+    box-shadow:
+        0 8px 25px rgba(40,35,100,.06);
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 35px rgba(40,35,100,.12);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+}
+
+.stat-title {
+    color: #7f88a5;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+
+    border-radius: 13px;
+
+    background: #f0f3ff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
+}
+
+.stat-number {
+    font-size: 31px;
+    font-weight: 800;
+
+    margin-top: 11px;
+
+    color: #3063df;
+}
+
+.green {
+    color: #18a871;
+}
+
+.stat-small {
+    color: #9aa2b9;
+    font-size: 12px;
+}
+
+.progress {
+    width: 100%;
+    height: 7px;
+
+    background: #edf0f7;
+
+    border-radius: 10px;
+
+    margin-top: 10px;
+
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+
+    width: 87%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #24aaf1,
+            #7641f2
+        );
+
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   TWO COLUMN MIDDLE CONTENT
+========================================================= */
+
+.middle-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, .8fr);
+
+    gap: 18px;
+
+    margin-top: 20px;
+}
+
+.content-card {
+    background: white;
+
+    border: 1px solid #e9ebf5;
+
+    border-radius: 17px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 8px 25px rgba(40,35,100,.06);
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 15px;
+}
+
+.card-heading h3 {
+    font-size: 17px;
+}
+
+.view-link {
+    color: #6845e9;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+
+/* TIMETABLE */
+
+.class-row {
+    display: flex;
+    align-items: center;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid #f0f1f7;
+}
+
+.class-row:last-child {
+    border-bottom: none;
+}
+
+.class-time {
+    width: 90px;
+
+    color: #6845e9;
+
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.class-info strong {
+    display: block;
+    font-size: 14px;
+}
+
+.class-info span {
+    color: #9299ae;
+    font-size: 12px;
+}
+
+
+/* EVENTS */
+
+.event-row {
+    display: flex;
+    align-items: center;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #f0f1f7;
+}
+
+.event-row:last-child {
+    border-bottom: none;
+}
+
+.event-date {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 12px;
+
+    background: #f0f3ff;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    margin-right: 12px;
+}
+
+.event-date strong {
+    color: #315bd5;
+    font-size: 16px;
+}
+
+.event-date span {
+    color: #8b94ad;
+    font-size: 10px;
+}
+
+.event-info strong {
+    display: block;
+    font-size: 13px;
+}
+
+.event-info span {
+    color: #959caf;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   CAMPUS PHOTO SECTION
+========================================================= */
+
+.campus-section {
+    margin-top: 20px;
+}
+
+.section-title {
+    font-size: 19px;
+    font-weight: 800;
+
+    margin-bottom: 14px;
+}
+
+.photo-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 13px;
+}
+
+.photo-card {
+    height: 145px;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    position: relative;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 20px rgba(30,35,90,.10);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.photo-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 30px rgba(30,35,90,.16);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform .4s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.08);
+}
+
+.photo-overlay {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    padding: 35px 12px 12px;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(0,0,0,.72)
+        );
+
+    color: white;
+}
+
+.photo-overlay strong {
+    font-size: 13px;
+}
+
+.photo-overlay span {
+    display: block;
+
+    font-size: 10px;
+
+    opacity: .8;
+
+    margin-top: 2px;
+}
+
+
+/* =========================================================
+   RIGHT CHATBOT
+========================================================= */
+
+.chatbot {
+    position: fixed;
+
+    top: auto;
+    right: 24px;
+    bottom: 100px;
+
+    width: 350px;
+    min-width: 0;
+    max-width: calc(100vw - 40px);
+
+    height: 500px;
+    max-height: calc(100vh - 140px);
+
+    background: white;
+
+    border-radius: 18px;
+
+    border: 1px solid #e5e6f2;
+
+    box-shadow:
+        0 24px 60px rgba(40,35,100,.22);
+
+    z-index: 9999;
+
+    display: none;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+.chatbot.open {
+    display: flex;
+}
+
+
+/* FLOATING LAUNCHER */
+
+.chat-bubble {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    width: 60px;
+    height: 60px;
+
+    border: none;
+    border-radius: 50%;
+
+    background:
+        linear-gradient(135deg, #6436d8, #7b4bea);
+
+    color: #fff;
+    font-size: 26px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 26px rgba(100,54,216,.45);
+
+    z-index: 9998;
+
+    transition: .25s;
+}
+
+.chat-bubble:hover {
+    transform: scale(1.08);
+}
+
+
+/* CLOSE BUTTON */
+
+.close-chat {
+    margin-left: auto;
+
+    background: rgba(255,255,255,.18);
+
+    border: none;
+    color: #fff;
+
+    font-size: 20px;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+    line-height: 1;
+}
+
+
+/* CHAT HEADER */
+
+.chat-header {
+    min-height: 82px;
+
+    flex-shrink: 0;
+
+    padding: 15px;
+
+    display: flex;
+    align-items: center;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #29277d,
+            #7137d8
+        );
+}
+
+.robot-icon {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 14px;
+
+    background: rgba(255,255,255,.15);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+
+    margin-right: 10px;
+}
+
+.chat-title strong {
+    display: block;
+    font-size: 15px;
+}
+
+.chat-title span {
+    display: block;
+
+    font-size: 10px;
+
+    margin-top: 3px;
+
+    color: rgba(255,255,255,.78);
+}
+
+.online-dot {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    background: #57e6a3;
+
+    border-radius: 50%;
+
+    margin-right: 4px;
+}
+
+
+/* CHAT BODY */
+
+.chat-body {
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 17px 14px;
+
+    overflow-y: auto;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fafbff,
+            #f4f5fb
+        );
+}
+
+.bot-message {
+    background: white;
+
+    border: 1px solid #e7e9f3;
+
+    border-radius: 14px;
+
+    padding: 12px;
+
+    margin-bottom: 10px;
+
+    color: #65708d;
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+    box-shadow:
+        0 5px 15px rgba(40,35,100,.04);
+}
+
+.user-message {
+    background:
+        linear-gradient(
+            135deg,
+            #6241e8,
+            #7b3ee0
+        );
+
+    color: white;
+
+    padding: 10px 12px;
+
+    border-radius: 14px 14px 4px 14px;
+
+    margin: 9px 0 9px 20px;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+
+/* QUICK BUTTONS */
+
+.quick-buttons {
+    display: flex;
+
+    gap: 5px;
+
+    flex-wrap: wrap;
+
+    padding: 9px 14px;
+
+    background: white;
+
+    border-top: 1px solid #eceef5;
+}
+
+.quick-btn {
+    border: 1px solid #e0e3f0;
+
+    background: white;
+
+    color: #6b54d9;
+
+    border-radius: 20px;
+
+    padding: 7px 9px;
+
+    font-size: 9px;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.quick-btn:hover {
+    background: #f0edff;
+}
+
+
+/* CHAT INPUT */
+
+.chat-footer {
+    flex-shrink: 0;
+
+    padding: 10px;
+
+    background: white;
+
+    border-top: 1px solid #eceef5;
+
+    display: flex;
+
+    gap: 7px;
+}
+
+.chat-input {
+    flex: 1;
+
+    min-width: 0;
+
+    height: 40px;
+
+    border: 1px solid #e1e4ef;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    padding: 0 11px;
+
+    font-size: 11px;
+
+    color: #555e78;
+}
+
+.chat-input:focus {
+    border-color: #7244e8;
+
+    box-shadow:
+        0 0 0 3px rgba(114,68,232,.08);
+}
+
+.send-btn {
+    width: 40px;
+    height: 40px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6543e8,
+            #843de0
+        );
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+    transition: .2s;
+}
+
+.send-btn:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================================================
+   WELCOME SCREEN
+========================================================= */
+
+.welcome-screen {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 20000;
+
+    background:
+        linear-gradient(
+            135deg,
+            #142867,
+            #3a218e 55%,
+            #722bd4
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition:
+        opacity .5s ease,
+        visibility .5s ease;
+}
+
+.welcome-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.welcome-box {
+    width: min(650px, 90%);
+
+    text-align: center;
+
+    color: white;
+
+    padding: 35px;
+}
+
+.big-logo {
+    width: 85px;
+    height: 85px;
+
+    border-radius: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 22px;
+
+    font-size: 43px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #25b9f4,
+            #7941f4
+        );
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.25);
+}
+
+.welcome-box h1 {
+    font-size: 45px;
+    font-weight: 850;
+}
+
+.welcome-box h1 span {
+    color: #6ee4ff;
+}
+
+.welcome-box p {
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    color: rgba(255,255,255,.78);
+
+    margin-top: 12px;
+}
+
+.enter-btn {
+    margin-top: 27px;
+
+    border: none;
+
+    padding: 14px 28px;
+
+    border-radius: 30px;
+
+    font-size: 14px;
+
+    font-weight: 750;
+
+    color: #3d2490;
+
+    background: white;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.20);
+
+    transition: .25s;
+}
+
+.enter-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1150px) {
+
+    .sidebar {
+        width: 230px;
+        min-width: 230px;
+    }
+
+    .main-area {
+        margin-left: 230px;
+        margin-right: 0;
+    }
+
+    .chatbot {
+        width: 320px;
+        max-width: calc(100vw - 40px);
+
+        right: 12px;
+    }
+
+    .chat-bubble {
+        right: 12px;
+    }
+
+    .photo-grid {
+        grid-template-columns:
+            repeat(3, minmax(0,1fr));
+    }
+}
+
+
+@media (max-width: 900px) {
+
+    .main-area {
+        margin-right: 0;
+    }
+
+    .chatbot {
+        right: 12px;
+    }
+
+    .chat-bubble {
+        right: 12px;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 80px;
+        min-width: 80px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .brand-text {
+        display: none;
+    }
+
+    .menu-title,
+    .nav-text {
+        display: none;
+    }
+
+    .nav-item {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .nav-icon {
+        margin: 0;
+    }
+
+    .main-area {
+        margin-left: 80px;
+    }
+
+    .stats-grid,
+    .middle-grid,
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-art {
+        display: none;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     WELCOME SCREEN
+===================================================== -->
+
+<div class="welcome-screen" id="welcomeScreen">
+
+    <div class="welcome-box">
+
+        <div class="big-logo">
+            🎓
+        </div>
+
+        <h1>
+            Welcome to
+            <span>CampusConnect</span>
+        </h1>
+
+        <p>
+            Your AI-powered college companion.
+            Manage academics, timetable, assignments,
+            attendance, campus activities and career
+            opportunities from one place.
+        </p>
+
+        <button class="enter-btn" onclick="enterDashboard()">
+            Enter Student Dashboard →
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     APP
+===================================================== -->
+
+<div class="app">
+
+
+<!-- =====================================================
+     LEFT SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="logo-box">
+            🎓
+        </div>
+
+        <div class="brand-text">
+
+            <div class="brand-title">
+                CampusConnect
+            </div>
+
+            <div class="brand-subtitle">
+                AI College Companion
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu">
+
+
+        <!-- MAIN MENU -->
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+
+        <a class="nav-item active" href="dashboard.html">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+        <a class="nav-item" href="pages/courses.html">
+
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Courses</span>
+        </a>
+
+
+        <a class="nav-item" href="pages/timetable.html">
+            <span class="nav-icon">🗓️</span>
+            <span class="nav-text">Timetable</span>
+        </a>
+
+
+        <a class="nav-item" href="pages/assignments.html">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Assignments</span>
+        </a>
+
+
+        <a class="nav-item" href="pages/attendance.html">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Attendance</span>
+        </a>
+
+
+        <a class="nav-item" href="pages/academics.html">
+            <span class="nav-icon">🎓</span>
+            <span class="nav-text">Academics</span>
+        </a>
+
+
+        <a class="nav-item" href="pages/faculty.html">
+            <span class="nav-icon">👨‍🏫</span>
+            <span class="nav-text">Faculty</span>
+        </a>
+
+
+
+        <!-- CAREER -->
+
+        <div class="menu-section">
+
+            <div class="menu-title">
+                CAREER
+            </div>
+
+
+            <a class="nav-item" href="pages/placement.html">
+                <span class="nav-icon">💼</span>
+                <span class="nav-text">Placement</span>
+            </a>
+
+
+            <a class="nav-item" href="pages/results.html">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Results</span>
+            </a>
+
+        </div>
+
+
+
+        <!-- CAMPUS -->
+
+        <div class="menu-section">
+
+            <div class="menu-title">
+                CAMPUS
+            </div>
+
+
+            <a class="nav-item" href="pages/documents.html">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Documents</span>
+            </a>
+
+
+            <a class="nav-item" href="pages/complaints.html">
+                <span class="nav-icon">📢</span>
+                <span class="nav-text">Complaints</span>
+            </a>
+
+
+            <a class="nav-item" href="pages/feedback.html">
+                <span class="nav-icon">💬</span>
+                <span class="nav-text">Feedback</span>
+            </a>
+
+
+            <a class="nav-item" href="pages/lost_found.html">
+                <span class="nav-icon">🔎</span>
+                <span class="nav-text">Lost & Found</span>
+            </a>
+
+
+            <a class="nav-item" href="pages/campus.html">
+                <span class="nav-icon">🏫</span>
+                <span class="nav-text">Campus</span>
+            </a>
+
+
+            <a class="nav-item" href="pages/events.html">
+                <span class="nav-icon">🎉</span>
+                <span class="nav-text">Events</span>
+            </a>
+
+
+            <a class="nav-item" href="pages/exams.html">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Exams</span>
+            </a>
+
+
+            <a class="nav-item" href="pages/notifications.html">
+                <span class="nav-icon">🔔</span>
+                <span class="nav-text">Notifications</span>
+            </a>
+
+        </div>
+
+
+
+        <!-- ACCOUNT -->
+
+        <div class="menu-section">
+
+            <div class="menu-title">
+                ACCOUNT
+            </div>
+
+
+            <a class="nav-item" href="pages/profile.html">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">Profile</span>
+            </a>
+
+
+            <a class="nav-item" href="pages/settings.html">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+
+            <div class="logout">
+
+                <a class="nav-item"
+                   href="index.html"
+                   onclick="return confirmLogout()">
+
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MIDDLE AREA
+===================================================== -->
+
+<main class="main-area">
+
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+        <div class="header-left">
+
+            <h1>
+                Student<br>
+                Dashboard
+            </h1>
+
+            <p>
+                Welcome to your CampusConnect portal
+            </p>
+
+        </div>
+
+
+        <div class="header-right">
+
+            <div class="time-box" id="clock">
+                6:00 PM
+            </div>
+
+            <div class="notification">
+                🔔
+            </div>
+
+
+            <div class="profile-mini">
+
+                <div class="profile-circle">
+                    P
+                </div>
+
+                <div class="profile-info">
+
+                    <strong>
+                        Student
+                    </strong>
+
+                    <span>
+                        BCA
+                    </span>
+
+                    <span>
+                        Student
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard-content">
+
+
+        <!-- WELCOME HERO -->
+
+        <section class="welcome-banner">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    ✨ AI-Powered Student Portal
+                </div>
+
+
+                <h2>
+                    Good Evening,<br>
+                    Student! 👋
+                </h2>
+
+
+                <p>
+                    Stay organized, track your academic
+                    progress, manage assignments and discover
+                    opportunities with your AI College Companion.
+                </p>
+
+
+                <div class="date-pill" id="todayDate">
+                    📅
+                </div>
+
+            </div>
+
+
+            <div class="hero-art">
+
+                <div class="hero-cap">
+                    🎓
+                </div>
+
+                <div class="hero-books">
+                    📚
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- STAT CARDS -->
+
+        <section class="stats-grid">
+
+
+            <div class="stat-card"
+                 onclick="openPage('attendance.html')">
+
+                <div class="stat-top">
+
+                    <div class="stat-title">
+                        Overall<br>
+                        Attendance
+                    </div>
+
+                    <div class="stat-icon">
+                        📊
+                    </div>
+
+                </div>
+
+                <div class="stat-number green">
+                    87%
+                </div>
+
+                <div class="stat-small">
+                    Good attendance performance
+                </div>
+
+                <div class="progress">
+                    <span></span>
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card"
+                   onclick="openPage('pages/timetable.html')">
+
+                <div class="stat-top">
+
+                    <div class="stat-title">
+                        Total Classes
+                    </div>
+
+                    <div class="stat-icon">
+                        👥
+                    </div>
+
+                </div>
+
+                <div class="stat-number">
+                    120
+                </div>
+
+                <div class="stat-small">
+                    Classes conducted this semester
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card"
+                 onclick="openPage('events.html')">
+
+                <div class="stat-top">
+
+                    <div class="stat-title">
+                        Upcoming Events
+                    </div>
+
+                    <div class="stat-icon">
+                        📅
+                    </div>
+
+                </div>
+
+
+                <div class="event-row">
+
+                    <div class="event-date">
+                        <strong>16</strong>
+                        <span>Sep</span>
+                    </div>
+
+                    <div class="event-info">
+
+                        <strong>
+                            Tech Talk - AI & Future
+                        </strong>
+
+                        <span>
+                            10:00 AM - 12:00 PM
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- TIMETABLE + EVENTS -->
+
+        <section class="middle-grid">
+
+
+            <!-- TIMETABLE -->
+
+            <div class="content-card">
+
+                <div class="card-heading">
+
+                    <h3>
+                        🗓️ Today's Timetable
+                    </h3>
+
+                    <a class="view-link"
+                       href="pages/timetable.html"
+                        View all →
+                    </a>
+
+                </div>
+
+
+                <div class="class-row">
+
+                    <div class="class-time">
+                        09:00 AM
+                    </div>
+
+                    <div class="class-info">
+
+                        <strong>
+                            Database Management System
+                        </strong>
+
+                        <span>
+                            Room 204 • Prof. Sharma
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="class-row">
+
+                    <div class="class-time">
+                        11:00 AM
+                    </div>
+
+                    <div class="class-info">
+
+                        <strong>
+                            Web Programming
+                        </strong>
+
+                        <span>
+                            Lab 2 • Prof. Priya
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="class-row">
+
+                    <div class="class-time">
+                        02:00 PM
+                    </div>
+
+                    <div class="class-info">
+
+                        <strong>
+                            Software Engineering
+                        </strong>
+
+                        <span>
+                            Room 305 • Prof. Kumar
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EVENTS -->
+
+            <div class="content-card">
+
+                <div class="card-heading">
+
+                    <h3>
+                        🎉 Upcoming Events
+                    </h3>
+
+                    <a class="view-link"
+                       href="pages/events.html">
+                        View all →
+                    </a>
+
+                </div>
+
+
+                <div class="event-row">
+
+                    <div class="event-date">
+                        <strong>16</strong>
+                        <span>Sep</span>
+                    </div>
+
+                    <div class="event-info">
+
+                        <strong>
+                            Tech Talk - AI & Future
+                        </strong>
+
+                        <span>
+                            10:00 AM - 12:00 PM
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="event-row">
+
+                    <div class="event-date">
+                        <strong>18</strong>
+                        <span>Sep</span>
+                    </div>
+
+                    <div class="event-info">
+
+                        <strong>
+                            Cultural Fest
+                        </strong>
+
+                        <span>
+                            02:00 PM - 05:00 PM
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="event-row">
+
+                    <div class="event-date">
+                        <strong>21</strong>
+                        <span>Sep</span>
+                    </div>
+
+                    <div class="event-info">
+
+                        <strong>
+                            Career Guidance
+                        </strong>
+
+                        <span>
+                            10:00 AM - 01:00 PM
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CAMPUS PHOTOS
+        ================================================= -->
+
+        <section class="campus-section">
+
+            <div class="section-title">
+                🏫 Explore Your Campus
+            </div>
+
+
+            <div class="photo-grid">
+
+
+                <!-- CAMPUS -->
+
+                <div class="photo-card"
+                     onclick="campusMessage('Campus')">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1564981797816-1043664bf78d?auto=format&fit=crop&w=700&q=80"
+                    alt="Campus">
+
+                    <div class="photo-overlay">
+
+                        <strong>
+                            🏫 Campus
+                        </strong>
+
+                        <span>
+                            Explore campus
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- LIBRARY -->
+
+                <div class="photo-card"
+                     onclick="campusMessage('Library')">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=700&q=80"
+                    alt="Library">
+
+                    <div class="photo-overlay">
+
+                        <strong>
+                            📚 Library
+                        </strong>
+
+                        <span>
+                            Books & resources
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- GROUND -->
+
+                <div class="photo-card"
+                     onclick="campusMessage('Ground')">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=700&q=80"
+                    alt="Ground">
+
+                    <div class="photo-overlay">
+
+                        <strong>
+                            🏟️ Ground
+                        </strong>
+
+                        <span>
+                            Sports & activities
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CLASSROOM -->
+
+                <div class="photo-card"
+                     onclick="campusMessage('Classroom')">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80"
+                    alt="Classroom">
+
+                    <div class="photo-overlay">
+
+                        <strong>
+                            🧑‍🏫 Classroom
+                        </strong>
+
+                        <span>
+                            Learning spaces
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- AUDITORIUM -->
+
+                <div class="photo-card"
+                     onclick="campusMessage('Auditorium')">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80"
+                    alt="Auditorium">
+
+                    <div class="photo-overlay">
+
+                        <strong>
+                            🎭 Auditorium
+                        </strong>
+
+                        <span>
+                            Events & programs
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     RIGHT AI CHATBOT
+===================================================== -->
+
+<button class="chat-bubble" id="chatBubble" onclick="openChatPanel()" aria-label="Open AI College Companion">🤖</button>
+
+<aside class="chatbot" id="chatbotPanel">
+
+
+    <!-- CHAT HEADER -->
+
+    <div class="chat-header">
+
+        <div class="robot-icon">
+            🤖
+        </div>
+
+        <div class="chat-title">
+
+            <strong>
+                AI College Companion
+            </strong>
+
+            <span>
+                <i class="online-dot"></i>
+                Online • Ready to help
+            </span>
+
+        </div>
+
+        <button class="close-chat" onclick="closeChatPanel()" aria-label="Close assistant">×</button>
+
+    </div>
+
+
+
+    <!-- CHAT BODY -->
+
+    <div class="chat-body" id="chatBody">
+
+        <div class="bot-message">
+
+            👋 Hi! I'm your
+            <strong>AI College Companion.</strong>
+
+            I can help you with your timetable,
+            assignments, attendance, academics,
+            placements and campus activities.
+
+        </div>
+
+
+        <div class="bot-message">
+
+            What would you like to know today? 😊
+
+        </div>
+
+    </div>
+
+
+
+    <!-- QUICK BUTTONS -->
+
+    <div class="quick-buttons">
+
+        <button class="quick-btn"
+                onclick="quickChat('Show my timetable')">
+            Today's timetable
+        </button>
+
+        <button class="quick-btn"
+                onclick="quickChat('Show my attendance')">
+            My attendance
+        </button>
+
+        <button class="quick-btn"
+                onclick="quickChat('Show my assignments')">
+            Assignments
+        </button>
+
+    </div>
+
+
+
+    <!-- INPUT -->
+
+    <div class="chat-footer">
+
+        <input
+            id="chatInput"
+            class="chat-input"
+            type="text"
+            placeholder="Ask your companion..."
+            onkeydown="handleChatKey(event)"
+        >
+
+        <button
+            class="send-btn"
+            onclick="sendChat()">
+            ➤
+        </button>
+
+    </div>
+
+
+</aside>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =========================================================
+   WELCOME SCREEN
+========================================================= */
+
+function enterDashboard() {
+
+    const screen =
+        document.getElementById("welcomeScreen");
+
+    screen.classList.add("hide");
+
+    sessionStorage.setItem(
+        "campusWelcomeShown",
+        "true"
+    );
+}
+
+
+/* =========================================================
+   SHOW WELCOME ONLY ON NEW SESSION
+========================================================= */
+
+window.addEventListener("load", function() {
+
+    const shown =
+        sessionStorage.getItem(
+            "campusWelcomeShown"
+        );
+
+    if (shown === "true") {
+
+        document
+            .getElementById("welcomeScreen")
+            .classList.add("hide");
+
+    }
+
+});
+
+
+/* =========================================================
+   TODAY'S DATE
+========================================================= */
+
+const todayDate =
+    document.getElementById("todayDate");
+
+if (todayDate) {
+
+    todayDate.innerText =
+        "📅 " +
+        new Date().toLocaleDateString(
+            "en-US",
+            {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+        );
+
+}
+
+
+/* =========================================================
+   CLOCK
+   Start immediately, exactly like the other pages, so a
+   slow image never leaves the header stuck on "6:00 PM".
+========================================================= */
+
+function updateClock() {
+
+    const now = new Date();
+
+    let hours = now.getHours();
+
+    const minutes =
+        String(now.getMinutes()).padStart(2, "0");
+
+    const seconds =
+        String(now.getSeconds()).padStart(2, "0");
+
+    const ampm = hours >= 12 ? "PM" : "AM";
+
+    hours =
+        hours % 12 || 12;
+
+    const clock =
+        document.getElementById("clock");
+
+    if (!clock) return;
+
+    clock.innerText =
+        hours + ":" +
+        minutes + ":" +
+        seconds + " " +
+        ampm;
+
+}
+
+updateClock();
+
+setInterval(updateClock, 1000);
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function openPage(page) {
+
+    window.location.href = page;
+
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+function confirmLogout() {
+
+    return confirm(
+        "Are you sure you want to logout?"
+    );
+
+}
+
+
+/* =========================================================
+   CAMPUS PHOTO BUTTONS
+========================================================= */
+
+function campusMessage(place) {
+
+    const chatBody =
+        document.getElementById("chatBody");
+
+    const user =
+        document.createElement("div");
+
+    user.className =
+        "user-message";
+
+    user.innerText =
+        "Tell me about the " + place;
+
+    chatBody.appendChild(user);
+
+
+    const bot =
+        document.createElement("div");
+
+    bot.className =
+        "bot-message";
+
+    bot.innerText =
+        "Sure! I can help you with information about the "
+        + place
+        + ". This section can later be connected to your college backend.";
+
+    chatBody.appendChild(bot);
+
+    chatBody.scrollTop =
+        chatBody.scrollHeight;
+
+}
+
+
+/* =========================================================
+   QUICK CHAT
+========================================================= */
+
+function quickChat(text) {
+
+    document.getElementById("chatInput").value =
+        text;
+
+    sendChat();
+
+}
+
+
+/* =========================================================
+   SEND CHAT
+========================================================= */
+
+function sendChat() {
+
+    const input =
+        document.getElementById("chatInput");
+
+    const text =
+        input.value.trim();
+
+    if (!text) {
+        return;
+    }
+
+
+    const chatBody =
+        document.getElementById("chatBody");
+
+
+    /* USER */
+
+    const user =
+        document.createElement("div");
+
+    user.className =
+        "user-message";
+
+    user.innerText =
+        text;
+
+    chatBody.appendChild(user);
+
+
+    input.value = "";
+
+
+    /* TEMPORARY BOT RESPONSE */
+
+    setTimeout(function() {
+
+        const bot =
+            document.createElement("div");
+
+        bot.className =
+            "bot-message";
+
+        let response =
+            "I received your question. "
+            + "Once your backend AI is connected, "
+            + "I will provide real student-specific information.";
+
+        const lower =
+            text.toLowerCase();
+
+
+        if (lower.includes("timetable")) {
+
+            response =
+                "📅 Your timetable is available. "
+                + "Click the Timetable section in the left navigation "
+                + "to view all your classes.";
+
+        }
+
+        else if (
+            lower.includes("attendance")
+        ) {
+
+            response =
+                "📊 Your current overall attendance is 87%. "
+                + "You can open Attendance from the left navigation "
+                + "for detailed subject-wise information.";
+
+        }
+
+        else if (
+            lower.includes("assignment")
+        ) {
+
+            response =
+                "📝 You can view your assignments by opening "
+                + "the Assignments section from the left navigation.";
+
+        }
+
+        else if (
+            lower.includes("event")
+        ) {
+
+            response =
+                "🎉 Upcoming events include Tech Talk, "
+                + "Cultural Fest and Career Guidance.";
+
+        }
+
+
+        bot.innerText =
+            response;
+
+        chatBody.appendChild(bot);
+
+        chatBody.scrollTop =
+            chatBody.scrollHeight;
+
+    }, 500);
+
+}
+
+
+/* =========================================================
+   ENTER KEY
+========================================================= */
+
+function handleChatKey(event) {
+
+    if (event.key === "Enter") {
+
+        sendChat();
+
+    }
+
+}
+
+</script>
+
+
+<script src="js/api-base.js"></script>
+<script src="js/cc-session.js"></script>
+<script src="js/program-scope.js"></script>
+<script src="js/chatbot.js"></script></body>
+</html>

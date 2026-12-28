@@ -1,0 +1,3111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CampusConnect | AI College Companion</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+}
+
+body{
+    font-family:"Inter",sans-serif;
+    color:#142653;
+    overflow:hidden;
+
+    background:
+        radial-gradient(circle at 5% 5%,rgba(104,132,255,.18),transparent 20%),
+        radial-gradient(circle at 95% 90%,rgba(111,74,255,.15),transparent 23%),
+        linear-gradient(135deg,#f7f9ff,#edf2ff 50%,#faf9ff);
+}
+
+/* ================================
+   BACKGROUND
+================================ */
+
+.bg-circle{
+    position:fixed;
+    border-radius:50%;
+    pointer-events:none;
+}
+
+.circle1{
+    width:220px;
+    height:220px;
+    left:-110px;
+    top:-80px;
+    background:rgba(91,119,246,.13);
+}
+
+.circle2{
+    width:170px;
+    height:170px;
+    right:-70px;
+    bottom:20px;
+    background:rgba(111,78,242,.11);
+}
+
+.dots{
+    position:fixed;
+    right:28px;
+    top:20px;
+    width:85px;
+    height:85px;
+
+    background-image:
+        radial-gradient(#aab8ef 2px,transparent 2px);
+
+    background-size:18px 18px;
+}
+
+/* ================================
+   MAIN
+================================ */
+
+.page{
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+
+    position:relative;
+    z-index:2;
+}
+
+.main{
+    flex:1;
+
+    width:94%;
+    max-width:1450px;
+
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+
+    gap:45px;
+
+    align-items:center;
+
+    min-height:0;
+}
+
+/* ================================
+   LEFT
+================================ */
+
+.left{
+    min-width:0;
+}
+
+/* BRAND */
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:13px;
+
+    margin-bottom:14px;
+}
+
+.logo{
+    width:52px;
+    height:52px;
+
+    border-radius:16px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:white;
+
+    font-size:28px;
+
+    box-shadow:
+        0 10px 25px rgba(43,65,140,.13);
+}
+
+.brand-name{
+    font-size:32px;
+    font-weight:800;
+    letter-spacing:-1.5px;
+}
+
+.brand-name span{
+    background:linear-gradient(90deg,#168cff,#6845f4);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.brand-sub{
+    font-size:11px;
+    color:#71809f;
+    margin-top:2px;
+}
+
+/* MINI NAV */
+
+.mini-nav{
+    display:flex;
+    gap:10px;
+    align-items:center;
+
+    font-size:11px;
+    color:#71809f;
+
+    margin-bottom:18px;
+}
+
+.dot{
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:#9ba8c5;
+}
+
+/* HERO */
+
+.hero-title{
+    font-size:clamp(38px,4vw,57px);
+
+    line-height:1.02;
+
+    letter-spacing:-2.8px;
+
+    font-weight:800;
+
+    margin-bottom:13px;
+}
+
+.gradient{
+    background:
+        linear-gradient(
+            90deg,
+            #6045f1,
+            #277ff2,
+            #5965f5
+        );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.description{
+    color:#667697;
+
+    font-size:13px;
+
+    line-height:1.6;
+
+    max-width:620px;
+
+    margin-bottom:20px;
+}
+
+/* ================================
+   FEATURES
+================================ */
+
+.features{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,90px);
+
+    gap:14px 20px;
+
+    margin-bottom:20px;
+}
+
+.feature{
+    text-align:center;
+}
+
+.feature-icon{
+    width:48px;
+    height:48px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:21px;
+
+    box-shadow:
+        0 7px 16px rgba(45,68,140,.07);
+}
+
+.feature:nth-child(1) .feature-icon{
+    background:#eee8ff;
+}
+
+.feature:nth-child(2) .feature-icon{
+    background:#ddf8e9;
+}
+
+.feature:nth-child(3) .feature-icon{
+    background:#e0f2ff;
+}
+
+.feature:nth-child(4) .feature-icon{
+    background:#ffe5ef;
+}
+
+.feature:nth-child(5) .feature-icon{
+    background:#fff0dd;
+}
+
+.feature:nth-child(6) .feature-icon{
+    background:#eee9ff;
+}
+
+.feature:nth-child(7) .feature-icon{
+    background:#ddf8fa;
+}
+
+.feature:nth-child(8) .feature-icon{
+    background:#e5ecff;
+}
+
+.feature-name{
+    display:block;
+
+    margin-top:6px;
+
+    font-size:10px;
+
+    font-weight:600;
+
+    color:#415173;
+}
+
+/* ================================
+   COLLEGE PHOTO
+================================ */
+
+.college-photo{
+    width:min(590px,100%);
+
+    height:155px;
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    position:relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dceaff,
+            #f5f8ff
+        );
+
+    box-shadow:
+        0 18px 40px rgba(45,73,155,.13);
+}
+
+/*
+   Temporary college illustration.
+   Later we can replace this with your
+   actual college photograph.
+*/
+
+.sky{
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            #d7eaff 0%,
+            #eff6ff 65%,
+            #bfe0b9 65%,
+            #a8d39f 100%
+        );
+}
+
+.sun{
+    position:absolute;
+
+    width:60px;
+    height:60px;
+
+    border-radius:50%;
+
+    background:#ffe39a;
+
+    right:70px;
+    top:18px;
+
+    box-shadow:
+        0 0 25px rgba(255,216,100,.45);
+}
+
+.college-building{
+    position:absolute;
+
+    width:260px;
+    height:78px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #dce6f4
+        );
+
+    left:50%;
+    bottom:25px;
+
+    transform:translateX(-50%);
+
+    border-radius:5px;
+
+    box-shadow:
+        0 7px 15px rgba(48,69,105,.2);
+}
+
+.college-building:before{
+    content:"";
+
+    position:absolute;
+
+    left:-16px;
+    top:-20px;
+
+    width:292px;
+    height:23px;
+
+    background:#c7d4e7;
+
+    clip-path:
+        polygon(
+            6% 0,
+            94% 0,
+            100% 100%,
+            0 100%
+        );
+}
+
+.windows{
+    position:absolute;
+
+    left:20px;
+    right:20px;
+
+    top:22px;
+
+    height:40px;
+
+    background:
+        repeating-linear-gradient(
+            to right,
+            #82afd1 0,
+            #82afd1 18px,
+            #edf7ff 18px,
+            #edf7ff 26px
+        );
+}
+
+.tree{
+    position:absolute;
+
+    width:55px;
+    height:75px;
+
+    bottom:22px;
+}
+
+.tree:before{
+    content:"";
+
+    position:absolute;
+
+    width:53px;
+    height:53px;
+
+    border-radius:50%;
+
+    background:#5fa96a;
+
+    top:0;
+
+    box-shadow:
+        16px 7px 0 #70b879,
+        -12px 10px 0 #54a161;
+}
+
+.tree:after{
+    content:"";
+
+    position:absolute;
+
+    width:10px;
+    height:37px;
+
+    background:#76523c;
+
+    left:23px;
+    bottom:0;
+
+    border-radius:5px;
+}
+
+.tree1{
+    left:35px;
+}
+
+.tree2{
+    right:35px;
+}
+
+.photo-label{
+    position:absolute;
+
+    left:20px;
+    bottom:14px;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    font-style:italic;
+
+    text-shadow:
+        0 2px 7px rgba(0,0,0,.3);
+}
+
+/* ================================
+   RIGHT LOGIN
+================================ */
+
+.right{
+    display:flex;
+    justify-content:center;
+
+    min-width:0;
+}
+
+.login-card{
+    width:min(500px,100%);
+
+    background:
+        rgba(255,255,255,.88);
+
+    backdrop-filter:blur(20px);
+
+    border:
+        1px solid rgba(196,207,235,.7);
+
+    border-radius:25px;
+
+    padding:27px 32px 25px;
+
+    box-shadow:
+        0 25px 60px rgba(51,74,148,.14);
+}
+
+/* CARD BRAND */
+
+.card-brand{
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:9px;
+
+    margin-bottom:5px;
+}
+
+.card-logo{
+    font-size:25px;
+}
+
+.card-name{
+    font-size:25px;
+
+    font-weight:800;
+
+    letter-spacing:-1px;
+}
+
+.card-name span{
+    background:
+        linear-gradient(
+            90deg,
+            #168cff,
+            #6745f3
+        );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.card-subtitle{
+    text-align:center;
+
+    color:#6e7c9b;
+
+    font-size:11px;
+
+    margin-bottom:17px;
+}
+
+/* TABS */
+
+.tabs{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:4px;
+
+    padding:4px;
+
+    background:#f0f3fb;
+
+    border-radius:13px;
+
+    margin-bottom:18px;
+}
+
+.tab{
+    border:0;
+
+    background:transparent;
+
+    padding:10px;
+
+    border-radius:10px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    color:#687695;
+}
+
+.tab.active{
+    background:
+        linear-gradient(
+            100deg,
+            #4b38d4,
+            #7052f3
+        );
+
+    color:white;
+
+    box-shadow:
+        0 7px 16px rgba(83,61,212,.2);
+}
+
+/* INPUT */
+
+.group{
+    margin-bottom:13px;
+}
+
+.label{
+    display:block;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    color:#405070;
+
+    margin-bottom:6px;
+}
+
+.input-box{
+    position:relative;
+}
+
+.input-icon{
+    position:absolute;
+
+    left:14px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-size:15px;
+}
+
+.input{
+    width:100%;
+
+    height:44px;
+
+    border:
+        1px solid #d5ddef;
+
+    border-radius:11px;
+
+    background:#fbfcff;
+
+    padding:
+        0 40px;
+
+    outline:none;
+
+    font-size:12px;
+
+    color:#1d2d55;
+}
+
+.input:focus{
+    border-color:#6b57e8;
+
+    box-shadow:
+        0 0 0 3px rgba(100,78,230,.08);
+}
+
+select.input{
+
+    -webkit-appearance:none;
+
+    -moz-appearance:none;
+
+    appearance:none;
+
+    cursor:pointer;
+
+}
+
+
+.select-box::after{
+
+    content:"\25BE";
+
+    position:absolute;
+
+    right:16px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-size:11px;
+
+    color:#8b98bf;
+
+    pointer-events:none;
+
+}
+
+.eye{
+    position:absolute;
+
+    right:12px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    border:0;
+
+    background:none;
+
+    font-size:14px;
+}
+
+/* OPTIONS */
+
+.options{
+    display:flex;
+
+    align-items:center;
+    justify-content:space-between;
+
+    font-size:10px;
+
+    margin:5px 0 15px;
+}
+
+.remember{
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    color:#63708e;
+}
+
+.remember input{
+    width:14px;
+    height:14px;
+
+    accent-color:#5b46df;
+}
+
+.forgot{
+    border:0;
+
+    background:none;
+
+    color:#6045e8;
+
+    font-weight:700;
+
+    font-size:10px;
+}
+
+/* BUTTON */
+
+.sign-btn{
+    width:100%;
+
+    height:45px;
+
+    border:0;
+
+    border-radius:11px;
+
+    color:white;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    background:
+        linear-gradient(
+            100deg,
+            #4d3ad7,
+            #7052f2,
+            #557cf2
+        );
+
+    box-shadow:
+        0 10px 20px rgba(82,62,213,.22);
+
+    transition:.2s;
+}
+
+.sign-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* DIVIDER */
+
+.divider{
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:#929db5;
+
+    font-size:9px;
+
+    margin:17px 0;
+}
+
+.divider:before,
+.divider:after{
+    content:"";
+
+    height:1px;
+
+    flex:1;
+
+    background:#dde3ef;
+}
+
+/* GOOGLE */
+
+.google{
+    width:100%;
+
+    height:42px;
+
+    border:
+        1px solid #d5ddef;
+
+    border-radius:11px;
+
+    background:white;
+
+    color:#53627f;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+}
+
+.google-g{
+    font-size:16px;
+
+    font-weight:800;
+
+    background:
+        conic-gradient(
+            #4285f4,
+            #34a853,
+            #fbbc05,
+            #ea4335,
+            #4285f4
+        );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* CREATE */
+
+.create{
+    margin-top:15px;
+
+    padding:11px;
+
+    border-radius:10px;
+
+    text-align:center;
+
+    background:#f4f6fc;
+
+    color:#72809e;
+
+    font-size:10px;
+}
+
+.create button{
+    border:0;
+
+    background:none;
+
+    color:#6045e8;
+
+    font-weight:800;
+
+    font-size:10px;
+
+    margin-left:3px;
+}
+
+/* REGISTER */
+
+#registerForm{
+    display:none;
+}
+
+/* MESSAGE */
+
+.message{
+    display:none;
+
+    padding:8px;
+
+    border-radius:8px;
+
+    margin-bottom:10px;
+
+    text-align:center;
+
+    font-size:10px;
+
+    font-weight:600;
+}
+
+.message.show{
+    display:block;
+}
+
+.message.success{
+    background:#e3f8eb;
+    color:#168149;
+}
+
+.message.error{
+    background:#ffe7eb;
+    color:#c52e49;
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+footer{
+    text-align:center;
+
+    padding:
+        7px 10px 13px;
+
+    font-size:9px;
+
+    color:#8c98b2;
+}
+
+footer span{
+    margin:0 7px;
+
+    color:#b5bed1;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media(max-width:1000px){
+
+    body{
+        overflow:auto;
+    }
+
+    .page{
+        height:auto;
+        min-height:100vh;
+    }
+
+    .main{
+        grid-template-columns:1fr;
+
+        padding:
+            25px 0;
+
+        gap:30px;
+    }
+
+    .left{
+        text-align:center;
+    }
+
+    .brand,
+    .mini-nav{
+        justify-content:center;
+    }
+
+    .description{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .features{
+        justify-content:center;
+
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .college-photo{
+        margin:auto;
+    }
+
+    .right{
+        padding-bottom:20px;
+    }
+}
+
+@media(max-width:550px){
+
+    .hero-title{
+        font-size:37px;
+    }
+
+    .features{
+        grid-template-columns:
+            repeat(4,65px);
+
+        gap:12px;
+    }
+
+    .feature-icon{
+        width:44px;
+        height:44px;
+    }
+
+    .login-card{
+        padding:
+            23px 18px;
+    }
+}
+
+/* ================================
+   FORGOT PASSWORD (EMAIL OTP)
+================================ */
+
+.fp-overlay{
+    position:fixed;
+
+    inset:0;
+
+    z-index:120;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:rgba(20,38,83,.42);
+
+    backdrop-filter:blur(6px);
+}
+
+.fp-overlay.open{
+    display:flex;
+}
+
+.fp-box{
+    position:relative;
+
+    width:min(420px,100%);
+
+    background:#fff;
+
+    border-radius:22px;
+
+    padding:28px 30px 24px;
+
+    box-shadow:
+        0 28px 70px rgba(35,55,120,.28);
+
+    animation:fpPop .28s cubic-bezier(.2,1,.3,1) both;
+}
+
+@keyframes fpPop{
+    from{
+        opacity:0;
+
+        transform:
+            translateY(14px)
+            scale(.97);
+    }
+}
+
+.fp-close{
+    position:absolute;
+
+    top:12px;
+    right:14px;
+
+    width:32px;
+    height:32px;
+
+    border:0;
+
+    border-radius:9px;
+
+    background:#f1f4fb;
+
+    color:#67759a;
+
+    font-size:17px;
+
+    line-height:1;
+
+    cursor:pointer;
+}
+
+.fp-close:hover{
+    background:#e6ebf7;
+}
+
+.fp-icon{
+    width:52px;
+    height:52px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:15px;
+
+    background:#f1eeff;
+
+    font-size:23px;
+
+    margin-bottom:13px;
+}
+
+.fp-title{
+    font-size:19px;
+
+    font-weight:800;
+
+    color:#142653;
+}
+
+.fp-sub{
+    font-size:11.5px;
+
+    line-height:1.6;
+
+    color:#6e7c9b;
+
+    margin:5px 0 14px;
+}
+
+.fp-msg{
+    display:none;
+
+    padding:9px 11px;
+
+    border-radius:9px;
+
+    font-size:11.5px;
+
+    font-weight:600;
+
+    line-height:1.5;
+
+    margin-bottom:12px;
+}
+
+.fp-msg.show{
+    display:block;
+}
+
+.fp-msg.error{
+    background:#ffe7eb;
+
+    color:#c52e49;
+}
+
+.fp-msg.success{
+    background:#e3f8eb;
+
+    color:#168149;
+}
+
+.fp-msg.info{
+    background:#eef2ff;
+
+    color:#3b4b8f;
+}
+
+.fp-label{
+    display:block;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    color:#405070;
+
+    margin:10px 0 6px;
+}
+
+.fp-input{
+    width:100%;
+
+    height:44px;
+
+    border:1px solid #d5ddef;
+
+    border-radius:11px;
+
+    background:#fbfcff;
+
+    padding:0 14px;
+
+    outline:none;
+
+    font-family:inherit;
+
+    font-size:12.5px;
+
+    color:#1d2d55;
+}
+
+.fp-input:focus{
+    border-color:#6b57e8;
+
+    box-shadow:
+        0 0 0 3px rgba(100,78,230,.08);
+}
+
+.fp-otp{
+    text-align:center;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    letter-spacing:8px;
+
+    padding-left:22px;
+}
+
+.fp-btn{
+    width:100%;
+
+    height:45px;
+
+    margin-top:15px;
+
+    border:0;
+
+    border-radius:11px;
+
+    color:#fff;
+
+    font-family:inherit;
+
+    font-size:12.5px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    background:
+        linear-gradient(
+            100deg,
+            #4d3ad7,
+            #7052f2,
+            #557cf2
+        );
+
+    box-shadow:
+        0 10px 20px rgba(82,62,213,.22);
+
+    transition:.2s;
+}
+
+.fp-btn:hover{
+    transform:translateY(-1px);
+}
+
+.fp-btn:disabled{
+    opacity:.6;
+
+    cursor:not-allowed;
+
+    transform:none;
+}
+
+.fp-link{
+    display:block;
+
+    width:100%;
+
+    margin-top:11px;
+
+    border:0;
+
+    background:none;
+
+    color:#6045e8;
+
+    font-family:inherit;
+
+    font-size:11.5px;
+
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+.fp-link:disabled{
+    color:#a3adc7;
+
+    cursor:not-allowed;
+}
+
+.fp-hint{
+    font-size:11px;
+
+    line-height:1.5;
+
+    color:#7c88a5;
+
+    margin-top:9px;
+}
+
+.fp-step[hidden]{
+    display:none;
+}
+
+.fp-done{
+    padding:14px;
+
+    border-radius:11px;
+
+    background:#e3f8eb;
+
+    color:#168149;
+
+    font-size:12.5px;
+
+    font-weight:600;
+
+    line-height:1.6;
+
+    text-align:center;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- Single source of truth for the backend URL (see js/api-base.js) -->
+<script src="js/api-base.js"></script>
+
+<div class="bg-circle circle1"></div>
+<div class="bg-circle circle2"></div>
+<div class="dots"></div>
+
+
+<div class="page">
+
+<main class="main">
+
+
+<!-- ==========================================
+     LEFT SECTION
+=========================================== -->
+
+<section class="left">
+
+    <div class="brand">
+
+        <div class="logo">
+            🎓
+        </div>
+
+        <div>
+
+            <div class="brand-name">
+                Campus<span>Connect</span>
+            </div>
+
+            <div class="brand-sub">
+                AI College Companion
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="mini-nav">
+
+        <span>Your Campus</span>
+
+        <span class="dot"></span>
+
+        <span>Your Progress</span>
+
+        <span class="dot"></span>
+
+        <span>Our Connect</span>
+
+    </div>
+
+
+    <h1 class="hero-title">
+
+        Smart Student Portal
+
+        <br>
+
+        for a
+
+        <span class="gradient">
+            Brighter Future
+        </span>
+
+    </h1>
+
+
+    <p class="description">
+
+        Access your academics, attendance, assignments,
+        timetable, results, events and more —
+        <strong>all in one place.</strong>
+
+    </p>
+
+
+    <!-- FEATURES -->
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-icon">📅</div>
+            <span class="feature-name">Timetable</span>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">✅</div>
+            <span class="feature-name">Attendance</span>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📖</div>
+            <span class="feature-name">Academics</span>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📊</div>
+            <span class="feature-name">Results</span>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📄</div>
+            <span class="feature-name">Assignments</span>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🎫</div>
+            <span class="feature-name">Events</span>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">👥</div>
+            <span class="feature-name">Faculty</span>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">💼</div>
+            <span class="feature-name">Placement</span>
+        </div>
+
+    </div>
+
+
+    <!-- COLLEGE PHOTO -->
+
+    <div class="college-photo">
+
+        <div class="sky"></div>
+
+        <div class="sun"></div>
+
+        <div class="college-building">
+
+            <div class="windows"></div>
+
+        </div>
+
+        <div class="tree tree1"></div>
+
+        <div class="tree tree2"></div>
+
+        <div class="photo-label">
+            Learn • Connect • Grow
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     LOGIN
+=========================================== -->
+
+<section class="right">
+
+<div class="login-card">
+
+
+    <div class="card-brand">
+
+        <div class="card-logo">
+            🎓
+        </div>
+
+        <div class="card-name">
+            Campus<span>Connect</span>
+        </div>
+
+    </div>
+
+
+    <div class="card-subtitle">
+        Sign in to continue to your campus journey
+    </div>
+
+
+    <!-- TABS -->
+
+    <div class="tabs">
+
+        <button
+            class="tab active"
+            id="loginTab"
+            onclick="showLogin()">
+
+            👤 &nbsp; Login
+
+        </button>
+
+        <button
+            class="tab"
+            id="registerTab"
+            onclick="showRegister()">
+
+            👥 &nbsp; Register
+
+        </button>
+
+    </div>
+
+
+    <div
+        id="message"
+        class="message">
+    </div>
+
+
+    <!-- LOGIN -->
+
+    <form id="loginForm">
+
+        <div class="group">
+
+            <label class="label">
+                Email Address
+            </label>
+
+            <div class="input-box">
+
+                <span class="input-icon">
+                    ✉️
+                </span>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    class="input"
+                    placeholder="Enter your email"
+                    required>
+
+            </div>
+
+        </div>
+
+
+        <div class="group">
+
+            <label class="label">
+                Password
+            </label>
+
+            <div class="input-box">
+
+                <span class="input-icon">
+                    🔒
+                </span>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    class="input"
+                    placeholder="Enter your password"
+                    required>
+
+                <button
+                    type="button"
+                    class="eye"
+                    onclick="togglePassword(
+                        'loginPassword',
+                        this
+                    )">
+
+                    👁️
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="options">
+
+            <label class="remember">
+
+                <input type="checkbox">
+
+                Remember me
+
+            </label>
+
+
+            <button
+                type="button"
+                class="forgot"
+                onclick="forgotPassword()">
+
+                Forgot password?
+
+            </button>
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="sign-btn">
+
+            → &nbsp; Sign In
+
+        </button>
+
+    </form>
+
+
+    <!-- REGISTER -->
+
+    <form
+        id="registerForm">
+
+        <div class="group">
+
+            <label class="label">
+                Full Name
+            </label>
+
+            <div class="input-box">
+
+                <span class="input-icon">
+                    👤
+                </span>
+
+                <input
+                    type="text"
+                    id="registerName"
+                    class="input"
+                    placeholder="Enter your full name"
+                    required>
+
+            </div>
+
+        </div>
+
+
+        <div class="group">
+
+            <label class="label">
+                Email Address
+            </label>
+
+            <div class="input-box">
+
+                <span class="input-icon">
+                    ✉️
+                </span>
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    class="input"
+                    placeholder="Enter your college email"
+                    required>
+
+            </div>
+
+        </div>
+
+
+        <div class="group">
+
+            <label class="label">
+                Password
+            </label>
+
+            <div class="input-box">
+
+                <span class="input-icon">
+                    🔒
+                </span>
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    class="input"
+                    placeholder="Create a password"
+                    required>
+
+            </div>
+
+        </div>
+
+
+        <div class="group">
+
+            <label class="label">
+                Course
+            </label>
+
+            <div class="input-box select-box">
+
+                <span class="input-icon">
+                    🎓
+                </span>
+
+                <select
+                    id="registerCourse"
+                    class="input"
+                    required>
+
+                    <option value="" disabled selected>
+                        Select your course
+                    </option>
+
+                    <option value="BCA">
+                        BCA - Bachelor of Computer Applications
+                    </option>
+
+                    <option value="BBA">
+                        BBA - Bachelor of Business Administration
+                    </option>
+
+                    <option value="BCOM">
+                        B.Com - Bachelor of Commerce
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="group">
+
+            <label class="label">
+                Semester
+            </label>
+
+            <div class="input-box select-box">
+
+                <span class="input-icon">
+                    📚
+                </span>
+
+                <select
+                    id="registerSemester"
+                    class="input"
+                    required>
+
+                    <option value="" disabled selected>
+                        Select semester
+                    </option>
+
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="sign-btn">
+
+            ✨ &nbsp; Create Account
+
+        </button>
+
+    </form>
+
+
+    <div class="divider">
+        OR
+    </div>
+
+
+    <button
+        class="google"
+        onclick="googleLogin()">
+
+        <span class="google-g">
+            G
+        </span>
+
+        Continue with Google
+
+    </button>
+
+
+    <div class="create" id="createBox">
+
+        Don't have an account?
+
+        <button onclick="showRegister()">
+            Create Account →
+        </button>
+
+    </div>
+
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    © 2026 CampusConnect
+
+    <span>•</span>
+
+    AI College Companion
+
+    <span>•</span>
+
+    Smart Student Portal
+
+</footer>
+
+</div>
+
+
+<!-- ==========================================
+     FORGOT PASSWORD MODAL (email -> OTP -> new password)
+=========================================== -->
+
+<div
+    class="fp-overlay"
+    id="fpModal"
+    aria-hidden="true">
+
+    <div
+        class="fp-box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="fpTitle">
+
+        <button
+            type="button"
+            class="fp-close"
+            onclick="fpClose()"
+            aria-label="Close">
+
+            ×
+
+        </button>
+
+        <div class="fp-icon">🔐</div>
+
+        <h3 class="fp-title" id="fpTitle">
+            Reset your password
+        </h3>
+
+        <p class="fp-sub" id="fpSub">
+            We'll email you a 6-digit verification code.
+        </p>
+
+        <div class="fp-msg" id="fpMsg" role="status" aria-live="polite"></div>
+
+
+        <!-- STEP 1: EMAIL -->
+
+        <div class="fp-step" data-step="1">
+
+            <label class="fp-label" for="fpEmail">
+                College email
+            </label>
+
+            <input
+                class="fp-input"
+                id="fpEmail"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email">
+
+            <button
+                type="button"
+                class="fp-btn"
+                id="fpSendBtn"
+                onclick="fpSendCode(false)">
+
+                Send code
+
+            </button>
+
+        </div>
+
+
+        <!-- STEP 2: OTP -->
+
+        <div class="fp-step" data-step="2" hidden>
+
+            <label class="fp-label" for="fpOtp">
+                6-digit code
+            </label>
+
+            <input
+                class="fp-input fp-otp"
+                id="fpOtp"
+                type="text"
+                inputmode="numeric"
+                maxlength="6"
+                placeholder="••••••"
+                autocomplete="one-time-code">
+
+            <p class="fp-hint">
+                Sent to <strong id="fpSentTo"></strong>
+                · expires in <strong>10 minutes</strong>
+            </p>
+
+            <button
+                type="button"
+                class="fp-btn"
+                id="fpVerifyBtn"
+                onclick="fpVerifyCode()">
+
+                Verify code
+
+            </button>
+
+            <button
+                type="button"
+                class="fp-link"
+                id="fpResendBtn"
+                onclick="fpSendCode(true)">
+
+                Resend code
+
+            </button>
+
+        </div>
+
+
+        <!-- STEP 3: NEW PASSWORD -->
+
+        <div class="fp-step" data-step="3" hidden>
+
+            <label class="fp-label" for="fpPassword">
+                New password
+            </label>
+
+            <input
+                class="fp-input"
+                id="fpPassword"
+                type="password"
+                placeholder="At least 8 characters"
+                autocomplete="new-password">
+
+            <label class="fp-label" for="fpConfirm">
+                Confirm new password
+            </label>
+
+            <input
+                class="fp-input"
+                id="fpConfirm"
+                type="password"
+                placeholder="Re-enter your new password"
+                autocomplete="new-password">
+
+            <button
+                type="button"
+                class="fp-btn"
+                id="fpResetBtn"
+                onclick="fpResetPassword()">
+
+                Reset password
+
+            </button>
+
+        </div>
+
+
+        <!-- STEP 4: DONE -->
+
+        <div class="fp-step" data-step="4" hidden>
+
+            <p class="fp-done">
+                ✅ Your password has been updated.<br>
+                Sign in with your new password.
+            </p>
+
+            <button
+                type="button"
+                class="fp-btn"
+                onclick="fpClose(true)">
+
+                Back to login
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ==========================================
+   LOGIN / REGISTER SWITCH
+=========================================== */
+
+function showLogin(){
+
+    document.getElementById("loginForm").style.display="block";
+
+    document.getElementById("registerForm").style.display="none";
+
+    document
+        .getElementById("loginTab")
+        .classList.add("active");
+
+    document
+        .getElementById("registerTab")
+        .classList.remove("active");
+
+    document.getElementById("createBox").innerHTML =
+        "Don't have an account? " +
+        "<button onclick='showRegister()'>" +
+        "Create Account →</button>";
+
+    hideMessage();
+}
+
+
+function showRegister(){
+
+    document.getElementById("loginForm").style.display="none";
+
+    document.getElementById("registerForm").style.display="block";
+
+    document
+        .getElementById("registerTab")
+        .classList.add("active");
+
+    document
+        .getElementById("loginTab")
+        .classList.remove("active");
+
+    document.getElementById("createBox").innerHTML =
+        "Already have an account? " +
+        "<button onclick='showLogin()'>" +
+        "Sign In →</button>";
+
+    hideMessage();
+}
+
+
+/* ==========================================
+   PASSWORD
+=========================================== */
+
+function togglePassword(id,button){
+
+    const input=document.getElementById(id);
+
+    if(input.type==="password"){
+
+        input.type="text";
+
+        button.textContent="🙈";
+
+    }
+    else{
+
+        input.type="password";
+
+        button.textContent="👁️";
+
+    }
+
+}
+
+
+/* ==========================================
+   MESSAGE
+=========================================== */
+
+function showMessage(text,type){
+
+    const message=
+        document.getElementById("message");
+
+    message.textContent=text;
+
+    message.className=
+        "message show "+type;
+}
+
+
+function hideMessage(){
+
+    const message=
+        document.getElementById("message");
+
+    message.textContent="";
+
+    message.className="message";
+}
+
+
+/* ==========================================
+   LOGIN - BACKEND CONNECTION
+========================================== */
+
+function startSession(token,user,remember){
+
+    const target = remember === false ? sessionStorage : localStorage;
+
+    target.setItem("token", token || "");
+
+    target.setItem(
+        "campusconnect_user",
+        JSON.stringify(user)
+    );
+
+    // The keys every other page reads (dashboard, academics, admin).
+    localStorage.setItem("campusConnectLoggedIn", "true");
+
+    localStorage.setItem(
+        "campusConnectUser",
+        user.name || user.email || ""
+    );
+
+    localStorage.setItem(
+        "campusConnectUserEmail",
+        user.email || ""
+    );
+
+    localStorage.setItem(
+        "campusConnectRole",
+        user.role || "student"
+    );
+
+    if(user.course){
+
+        localStorage.setItem("campusConnectProgram", user.course);
+
+    }
+
+    if(user.semester){
+
+        localStorage.setItem("campusConnectSemester", user.semester);
+
+    }
+
+}
+
+
+document
+.getElementById("loginForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const email =
+        document.getElementById("loginEmail").value.trim();
+
+    const password =
+        document.getElementById("loginPassword").value;
+
+
+    if(!email || !password){
+
+        showMessage(
+            "Please enter your email and password.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    showMessage(
+        "Signing you in...",
+        "success"
+    );
+
+
+    try{
+
+        const response = await fetch(
+            (window.CC_API_BASE || "") + "/api/auth/login",
+            {
+                method: "POST",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body: JSON.stringify({
+
+                    email: email,
+                    password: password
+
+                })
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if(response.ok && data.success){
+
+            const user = data.user || {};
+
+            const role =
+                String(user.role || "student").toLowerCase();
+
+            const remember =
+                document.querySelector(".remember input");
+
+            startSession(
+                data.token,
+                user,
+                !remember || remember.checked
+            );
+
+
+            showMessage(
+                role === "admin"
+                    ? "Admin sign-in successful! Opening the admin console..."
+                    : "Login successful! Redirecting...",
+                "success"
+            );
+
+
+            const destination =
+                role === "admin"
+                    ? "pages/admin.html"
+                    : "dashboard.html";
+
+
+            setTimeout(function(){
+
+                window.location.href = destination;
+
+            },800);
+
+        }
+        else{
+
+            showMessage(
+                data.message || "Invalid email or password.",
+                "error"
+            );
+
+        }
+
+    }
+    catch(error){
+
+        console.error("LOGIN ERROR:", error);
+
+        showMessage(
+            "Cannot connect to CampusConnect backend.",
+            "error"
+        );
+
+    }
+
+});
+
+
+
+
+
+    
+/* ==========================================
+   REGISTER - BACKEND CONNECTION
+=========================================== */
+
+document
+.getElementById("registerForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const name =
+        document
+        .getElementById("registerName")
+        .value
+        .trim();
+
+    const email =
+        document
+        .getElementById("registerEmail")
+        .value
+        .trim();
+
+    const password =
+        document
+        .getElementById("registerPassword")
+        .value;
+
+    const course =
+        document
+        .getElementById("registerCourse")
+        .value;
+
+    const semester =
+        document
+        .getElementById("registerSemester")
+        .value;
+
+
+    if(!name || !email || !password){
+
+        showMessage(
+            "Please fill in all fields.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if(!course || !semester){
+
+        showMessage(
+            "Please select your course and semester.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    showMessage(
+        "Creating your account...",
+        "success"
+    );
+
+
+    try{
+
+        const response = await fetch(
+            (window.CC_API_BASE || "") + "/api/auth/register",
+            {
+                method: "POST",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body: JSON.stringify({
+
+                    name: name,
+                    email: email,
+                    course: course,
+                    semester: parseInt(semester, 10),
+                    password: password
+
+                })
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if(response.ok && data.success){
+
+            // Remember the programme so Academics opens on the right course.
+
+            localStorage.setItem(
+                "campusConnectProgram",
+                course
+            );
+
+            localStorage.setItem(
+                "campusConnectSemester",
+                semester
+            );
+
+            document
+            .getElementById("registerForm")
+            .reset();
+
+            showLogin();
+
+            document.getElementById("loginEmail").value = email;
+
+            document.getElementById("loginPassword").value = "";
+
+            document.getElementById("loginPassword").focus();
+
+            showMessage(
+                "Registration successful! Enter your password to sign in.",
+                "success"
+            );
+
+        }
+        else{
+
+            showMessage(
+                data.message || "Registration failed.",
+                "error"
+            );
+
+        }
+
+    }
+    catch(error){
+
+        console.error("REGISTER ERROR:", error);
+
+        showMessage(
+            "Cannot connect to CampusConnect backend.",
+            "error"
+        );
+
+    }
+
+});
+/* ==========================================
+   FORGOT PASSWORD
+=========================================== */
+
+const FP_STATE = {
+
+    email: "",
+
+    resetToken: "",
+
+    timer: null
+
+};
+
+
+function fpUrl(path){
+
+    return window.ccApi ? window.ccApi(path) : path;
+
+}
+
+
+function fpEl(id){
+
+    return document.getElementById(id);
+
+}
+
+
+function fpShowMessage(text, type){
+
+    const box = fpEl("fpMsg");
+
+    if(!box) return;
+
+    if(!text){
+
+        box.className = "fp-msg";
+
+        box.textContent = "";
+
+        return;
+
+    }
+
+    box.className = "fp-msg show " + (type || "info");
+
+    box.textContent = text;
+
+}
+
+
+function fpStep(step){
+
+    document
+    .querySelectorAll("#fpModal .fp-step")
+    .forEach(function(el){
+
+        el.hidden =
+            el.getAttribute("data-step") !== String(step);
+
+    });
+
+    const copy = {
+
+        1: [
+            "Reset your password",
+            "We'll email you a 6-digit verification code."
+        ],
+
+        2: [
+            "Enter your code",
+            "We sent a 6-digit code to your email. " +
+            "It expires in 10 minutes."
+        ],
+
+        3: [
+            "Choose a new password",
+            "Use at least 8 characters. The code has been verified."
+        ],
+
+        4: [
+            "Password updated",
+            "You can now sign in with your new password."
+        ]
+
+    };
+
+    const texts = copy[step] || copy[1];
+
+    fpEl("fpTitle").textContent = texts[0];
+
+    fpEl("fpSub").textContent = texts[1];
+
+}
+
+
+function fpStartCooldown(seconds){
+
+    clearInterval(FP_STATE.timer);
+
+    const btn = fpEl("fpResendBtn");
+
+    let left = Math.max(0, Math.round(seconds || 0));
+
+    function tick(){
+
+        if(left <= 0){
+
+            clearInterval(FP_STATE.timer);
+
+            btn.disabled = false;
+
+            btn.textContent = "Resend code";
+
+            return;
+        }
+
+        btn.disabled = true;
+
+        btn.textContent = "Resend code in " + left + "s";
+
+        left -= 1;
+
+    }
+
+    tick();
+
+    FP_STATE.timer = setInterval(tick, 1000);
+
+}
+
+
+function forgotPassword(){
+
+    const email =
+        fpEl("loginEmail").value.trim();
+
+    FP_STATE.email = email;
+
+    FP_STATE.resetToken = "";
+
+    fpEl("fpEmail").value = email;
+
+    fpEl("fpOtp").value = "";
+
+    fpEl("fpPassword").value = "";
+
+    fpEl("fpConfirm").value = "";
+
+    clearInterval(FP_STATE.timer);
+
+    fpShowMessage("", "");
+
+    fpEl("fpSendBtn").disabled = false;
+
+    fpEl("fpSendBtn").textContent = "Send code";
+
+    fpEl("fpResendBtn").disabled = false;
+
+    fpEl("fpResendBtn").textContent = "Resend code";
+
+    fpStep(1);
+
+    fpEl("fpModal").classList.add("open");
+
+    fpEl("fpModal").setAttribute("aria-hidden", "false");
+
+    setTimeout(function(){
+
+        if(email && email.indexOf("@") > -1){
+
+            fpEl("fpSendBtn").focus();
+
+        } else {
+
+            fpEl("fpEmail").focus();
+
+        }
+
+    }, 80);
+
+}
+
+
+function fpClose(backToLogin){
+
+    clearInterval(FP_STATE.timer);
+
+    fpEl("fpModal").classList.remove("open");
+
+    fpEl("fpModal").setAttribute("aria-hidden", "true");
+
+    fpShowMessage("", "");
+
+    FP_STATE.resetToken = "";
+
+    fpEl("fpOtp").value = "";
+
+    fpEl("fpPassword").value = "";
+
+    fpEl("fpConfirm").value = "";
+
+    if(backToLogin && FP_STATE.email){
+
+        fpEl("loginEmail").value = FP_STATE.email;
+
+        fpEl("loginPassword").value = "";
+
+        fpEl("loginPassword").focus();
+
+    }
+
+}
+
+
+async function fpSendCode(isResend){
+
+    const email =
+        (fpEl("fpEmail").value || "").trim().toLowerCase();
+
+    if(!email || email.indexOf("@") < 0){
+
+        fpShowMessage(
+            "Enter the email address you registered with.",
+            "error"
+        );
+
+        fpEl("fpEmail").focus();
+
+        return;
+    }
+
+    const btn =
+        isResend ? fpEl("fpResendBtn") : fpEl("fpSendBtn");
+
+    btn.disabled = true;
+
+    btn.textContent = isResend ? "Sending..." : "Sending code...";
+
+    try{
+
+        const response = await fetch(
+            fpUrl("/api/auth/forgot-password"),
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({ email: email })
+            }
+        );
+
+        let data = {};
+
+        try{ data = await response.json(); }
+        catch(ignore){ /* non-JSON error page */ }
+
+
+        if(response.ok && data.success){
+
+            FP_STATE.email = email;
+
+            fpEl("fpSentTo").textContent = email;
+
+            fpStep(2);
+
+            fpEl("fpOtp").value = "";
+
+            if(data.dev_otp){
+
+                fpEl("fpOtp").value = data.dev_otp;
+
+                fpShowMessage(
+                    "Demo mode: no email sent. Your code is " +
+                    data.dev_otp + ".",
+                    "info"
+                );
+
+            }
+            else{
+
+                fpShowMessage(
+                    data.message ||
+                    "Code sent. Check your inbox and spam folder.",
+                    "success"
+                );
+
+            }
+
+            fpStartCooldown(60);
+
+            fpEl("fpOtp").focus();
+
+        }
+        else if(response.status === 429){
+
+            fpShowMessage(
+                data.message ||
+                "Please wait a moment before asking for another code.",
+                "error"
+            );
+
+            fpStartCooldown(data.retry_after || 60);
+
+        }
+        else{
+
+            fpShowMessage(
+                data.message || "Could not send the code. Try again.",
+                "error"
+            );
+
+            btn.disabled = false;
+
+        }
+
+    }
+    catch(error){
+
+        console.error("FORGOT PASSWORD ERROR:", error);
+
+        fpShowMessage(
+            "Cannot reach the CampusConnect backend.",
+            "error"
+        );
+
+        btn.disabled = false;
+
+    }
+    finally{
+
+        if(!isResend){
+
+            btn.disabled = false;
+
+            btn.textContent = "Send code";
+
+        }
+
+    }
+
+}
+
+
+async function fpVerifyCode(){
+
+    const otp =
+        (fpEl("fpOtp").value || "").replace(/\D/g, "");
+
+    if(otp.length !== 6){
+
+        fpShowMessage(
+            "Enter the 6-digit code from the email.",
+            "error"
+        );
+
+        fpEl("fpOtp").focus();
+
+        return;
+    }
+
+    const btn = fpEl("fpVerifyBtn");
+
+    const label = btn.textContent;
+
+    btn.disabled = true;
+
+    btn.textContent = "Checking...";
+
+    try{
+
+        const response = await fetch(
+            fpUrl("/api/auth/verify-otp"),
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    email: FP_STATE.email,
+                    otp: otp
+                })
+            }
+        );
+
+        let data = {};
+
+        try{ data = await response.json(); }
+        catch(ignore){ /* non-JSON error page */ }
+
+
+        if(response.ok && data.success){
+
+            FP_STATE.resetToken = data.reset_token || "";
+
+            fpStep(3);
+
+            fpShowMessage(
+                "Code verified. Set your new password.",
+                "success"
+            );
+
+            fpEl("fpPassword").focus();
+
+        }
+        else{
+
+            fpShowMessage(
+                data.message || "Incorrect or expired code.",
+                "error"
+            );
+
+        }
+
+    }
+    catch(error){
+
+        console.error("VERIFY OTP ERROR:", error);
+
+        fpShowMessage(
+            "Cannot reach the CampusConnect backend.",
+            "error"
+        );
+
+    }
+    finally{
+
+        btn.disabled = false;
+
+        btn.textContent = label;
+
+    }
+
+}
+
+
+async function fpResetPassword(){
+
+    const password = fpEl("fpPassword").value;
+
+    const confirm = fpEl("fpConfirm").value;
+
+    if(password.length < 8){
+
+        fpShowMessage(
+            "Password must be at least 8 characters.",
+            "error"
+        );
+
+        fpEl("fpPassword").focus();
+
+        return;
+    }
+
+    if(password !== confirm){
+
+        fpShowMessage(
+            "The two passwords do not match.",
+            "error"
+        );
+
+        fpEl("fpConfirm").focus();
+
+        return;
+    }
+
+    if(!FP_STATE.resetToken){
+
+        fpShowMessage(
+            "Your reset session expired. Request a new code.",
+            "error"
+        );
+
+        fpStep(1);
+
+        return;
+    }
+
+    const btn = fpEl("fpResetBtn");
+
+    const label = btn.textContent;
+
+    btn.disabled = true;
+
+    btn.textContent = "Updating...";
+
+    try{
+
+        const response = await fetch(
+            fpUrl("/api/auth/reset-password"),
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    reset_token: FP_STATE.resetToken,
+                    password: password
+                })
+            }
+        );
+
+        let data = {};
+
+        try{ data = await response.json(); }
+        catch(ignore){ /* non-JSON error page */ }
+
+
+        if(response.ok && data.success){
+
+            FP_STATE.resetToken = "";
+
+            clearInterval(FP_STATE.timer);
+
+            fpShowMessage("", "");
+
+            fpStep(4);
+
+        }
+        else{
+
+            fpShowMessage(
+                data.message || "Could not update the password.",
+                "error"
+            );
+
+        }
+
+    }
+    catch(error){
+
+        console.error("RESET PASSWORD ERROR:", error);
+
+        fpShowMessage(
+            "Cannot reach the CampusConnect backend.",
+            "error"
+        );
+
+    }
+    finally{
+
+        btn.disabled = false;
+
+        btn.textContent = label;
+
+    }
+
+}
+
+
+/* Close on backdrop click or Escape, and deep-link from ?forgot=1 */
+
+(function(){
+
+    const modal = fpEl("fpModal");
+
+    if(!modal) return;
+
+    modal.addEventListener("click", function(event){
+
+        if(event.target === modal) fpClose();
+
+    });
+
+    document.addEventListener("keydown", function(event){
+
+        if(event.key === "Escape" &&
+           modal.classList.contains("open")){
+
+            fpClose();
+
+        }
+
+    });
+
+    const params = new URLSearchParams(location.search);
+
+    if(params.get("forgot") === "1"){
+
+        setTimeout(function(){
+
+            forgotPassword();
+
+        }, 100);
+
+    }
+
+})();
+
+
+/* ==========================================
+   GOOGLE
+=========================================== */
+
+function googleLogin(){
+
+    showMessage(
+        "Google login will be connected later.",
+        "success"
+    );
+
+}
+
+</script>
+
+<script src="js/chatbot.js"></script>
+</body>
+</html>

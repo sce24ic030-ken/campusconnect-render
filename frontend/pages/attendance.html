@@ -1,0 +1,3084 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect | Attendance</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:#f4f6ff;
+    color:#17203a;
+    overflow:hidden;
+}
+
+button,input,select{
+    font-family:inherit;
+}
+
+/* =========================================================
+   SIDEBAR — SAME AS FACULTY
+========================================================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:268px;
+    min-width:268px;
+    background:linear-gradient(180deg,#172a70 0%,#28237d 48%,#5520a7 100%);
+    color:white;
+    overflow-y:auto;
+    overflow-x:hidden;
+    z-index:1000;
+    padding-bottom:20px;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(255,255,255,.25) transparent;
+}
+
+.brand{
+    height:120px;
+    display:flex;
+    align-items:center;
+    padding:22px 18px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.logo-box{
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    background:linear-gradient(135deg,#24b8ff,#7144f5);
+    box-shadow:0 10px 25px rgba(0,0,0,.20);
+}
+
+.brand-text{
+    margin-left:13px;
+}
+
+.brand-title{
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
+
+.brand-subtitle{
+    font-size:12px;
+    opacity:.72;
+    margin-top:3px;
+}
+
+.menu{
+    padding:25px 14px;
+}
+
+.menu-title{
+    font-size:12px;
+    font-weight:700;
+    color:rgba(255,255,255,.52);
+    letter-spacing:1px;
+    padding:0 11px 10px;
+}
+
+.menu-section{
+    margin-top:20px;
+}
+
+.nav-item{
+    width:100%;
+    display:flex;
+    align-items:center;
+    min-height:49px;
+    padding:0 14px;
+    margin:5px 0;
+    border-radius:13px;
+    color:rgba(255,255,255,.84);
+    text-decoration:none;
+    transition:transform .2s ease,background .2s ease,color .2s ease;
+}
+
+.nav-item:hover{
+    background:rgba(255,255,255,.12);
+    color:white;
+    transform:translateX(3px);
+}
+
+.nav-item.active{
+    color:white;
+    background:linear-gradient(90deg,#22b9f5,#6942f4);
+    box-shadow:0 9px 22px rgba(0,0,0,.18);
+}
+
+.nav-icon{
+    width:31px;
+    font-size:20px;
+    text-align:center;
+    margin-right:10px;
+}
+
+.nav-text{
+    font-size:15px;
+    font-weight:650;
+}
+
+.logout{
+    margin-top:14px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,.13);
+}
+
+/* =========================================================
+   MAIN AREA
+========================================================= */
+
+.main-area{
+    margin-left:268px;
+    width:auto;
+    height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    background:linear-gradient(180deg,#f8f9ff,#eef1fb);
+}
+
+.top-header{
+    height:120px;
+    background:rgba(255,255,255,.96);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 28px;
+    border-bottom:1px solid #e9ebf5;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.header-left h1{
+    font-size:30px;
+    line-height:1.05;
+    font-weight:800;
+}
+
+.header-left p{
+    margin-top:7px;
+    color:#8990a7;
+    font-size:14px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.time-box{
+    font-size:18px;
+    font-weight:750;
+    color:#59617d;
+}
+
+.notification{
+    width:48px;
+    height:48px;
+    background:#fff;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    box-shadow:0 5px 18px rgba(40,35,100,.10);
+    position:relative;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.notification:hover{
+    transform:scale(1.06);
+}
+
+.notification::after{
+    content:"";
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#ff4f8b;
+    position:absolute;
+    top:7px;
+    right:8px;
+}
+
+.profile-mini{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.profile-circle{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#25b8ee,#466cf1);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:800;
+}
+
+.profile-info strong{
+    display:block;
+    font-size:15px;
+}
+
+.profile-info span{
+    display:block;
+    color:#8d93a8;
+    font-size:12px;
+}
+
+.page-content{
+    padding:20px 24px 35px;
+    width:100%;
+}
+
+.page-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.page-heading h2{
+    font-size:24px;
+    font-weight:800;
+}
+
+.page-heading p{
+    margin-top:6px;
+    color:#8990a7;
+    font-size:13px;
+}
+
+.heading-btn{
+    border:none;
+    border-radius:11px;
+    padding:11px 16px;
+    color:white;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    box-shadow:0 8px 20px rgba(85,50,190,.25);
+    transition:.2s;
+}
+
+.heading-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* =========================================================
+   ATTENDANCE HERO
+========================================================= */
+
+.attendance-hero{
+    width:100%;
+    min-height:190px;
+    border-radius:20px;
+    padding:28px 32px;
+    color:white;
+    background:linear-gradient(120deg,#19398d,#4828c8 55%,#7738dd);
+    box-shadow:0 14px 35px rgba(55,44,150,.20);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.attendance-hero::before{
+    content:"";
+    position:absolute;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    right:-80px;
+    top:-110px;
+    background:rgba(255,255,255,.08);
+}
+
+.attendance-hero::after{
+    content:"";
+    position:absolute;
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    right:150px;
+    bottom:-100px;
+    background:rgba(255,255,255,.05);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero-content h3{
+    font-size:23px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.hero-content p{
+    font-size:12px;
+    color:rgba(255,255,255,.76);
+    max-width:520px;
+    line-height:1.7;
+}
+
+.hero-action{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.stat-box{
+    min-width:110px;
+    padding:17px 20px;
+    border-radius:15px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.15);
+    text-align:center;
+    backdrop-filter:blur(5px);
+}
+
+.stat-box strong{
+    display:block;
+    font-size:30px;
+    font-weight:800;
+}
+
+.stat-box span{
+    display:block;
+    font-size:10px;
+    margin-top:4px;
+    color:rgba(255,255,255,.72);
+}
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+.summary-grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+    margin-bottom:20px;
+}
+
+.summary-card{
+    background:white;
+    border:1px solid #e9ebf5;
+    border-radius:17px;
+    padding:18px;
+    min-height:120px;
+    box-shadow:0 8px 25px rgba(40,35,100,.06);
+    transition:.2s;
+    cursor:pointer;
+}
+
+.summary-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 35px rgba(40,35,100,.12);
+}
+
+.summary-top{
+    display:flex;
+    justify-content:space-between;
+}
+
+.summary-title{
+    color:#7f88a5;
+    font-size:12px;
+    font-weight:700;
+}
+
+.summary-icon{
+    width:43px;
+    height:43px;
+    border-radius:13px;
+    background:#f0f3ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+}
+
+.summary-number{
+    font-size:27px;
+    font-weight:800;
+    margin-top:9px;
+    color:#3063df;
+}
+
+.summary-small{
+    color:#9aa2b9;
+    font-size:10px;
+    margin-top:2px;
+}
+
+/* =========================================================
+   CONTENT CARD
+========================================================= */
+
+.content-card{
+    background:white;
+    border:1px solid #e9ebf5;
+    border-radius:17px;
+    padding:20px;
+    box-shadow:0 8px 25px rgba(40,35,100,.06);
+    margin-bottom:20px;
+}
+
+.card-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.card-heading h3{
+    font-size:17px;
+}
+
+.card-tools{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.search-box{
+    height:38px;
+    border:1px solid #e1e4ef;
+    border-radius:10px;
+    padding:0 12px;
+    color:#39425e;
+    background:white;
+    outline:none;
+    font-size:11px;
+    min-width:170px;
+    transition:.2s;
+}
+
+.search-box:focus{
+    border-color:#a99bf0;
+}
+
+.filter-select{
+    height:38px;
+    border:1px solid #e1e4ef;
+    border-radius:10px;
+    padding:0 11px;
+    color:#68728d;
+    background:white;
+    outline:none;
+    font-size:11px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.filter-select:hover{
+    border-color:#c9cee4;
+}
+
+/* =========================================================
+   SUBJECT ATTENDANCE GRID
+========================================================= */
+
+.attendance-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+}
+
+.attendance-card{
+    padding:17px;
+    border:1px solid #eceef5;
+    border-radius:15px;
+    background:#fafbff;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.attendance-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(40,35,100,.08);
+    border-color:#dcd6fb;
+}
+
+.attendance-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.subject-info{
+    min-width:0;
+}
+
+.subject-info strong{
+    display:block;
+    font-size:14px;
+    color:#27304b;
+}
+
+.subject-info span{
+    display:block;
+    margin-top:4px;
+    color:#9aa2b9;
+    font-size:10.5px;
+}
+
+.percentage{
+    font-size:22px;
+    font-weight:800;
+}
+
+.progress-track{
+    width:100%;
+    height:8px;
+    border-radius:20px;
+    background:#e9ecf6;
+    margin-top:14px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    border-radius:20px;
+    background:linear-gradient(90deg,#24b8ff,#7144f5);
+    transition:width .5s ease;
+}
+
+.attendance-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:9px;
+}
+
+.attendance-bottom span{
+    color:#9aa2b9;
+    font-size:9.5px;
+}
+
+.attendance-status{
+    padding:4px 9px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.attendance-status.good{
+    color:#159b66;
+    background:#e8fff4;
+}
+
+.attendance-status.warning{
+    color:#d68a18;
+    background:#fff5df;
+}
+
+.attendance-status.low{
+    color:#e04a6d;
+    background:#fff0f4;
+}
+
+/* =========================================================
+   ATTENDANCE TABLE
+========================================================= */
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+.attendance-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:11px;
+}
+
+.attendance-table th{
+    text-align:left;
+    padding:10px 8px;
+    color:#8b93aa;
+    font-size:10px;
+    text-transform:uppercase;
+    border-bottom:1px solid #eceef5;
+}
+
+.attendance-table td{
+    padding:12px 8px;
+    border-bottom:1px solid #f0f1f7;
+    color:#59617d;
+}
+
+.attendance-table tr:last-child td{
+    border-bottom:none;
+}
+
+.present{
+    color:#18a36b;
+    font-weight:700;
+}
+
+.absent{
+    color:#e05272;
+    font-weight:700;
+}
+
+.late{
+    color:#d89121;
+    font-weight:700;
+}
+
+/* =========================================================
+   FLOATING CHATBOT — SAME AS FACULTY
+========================================================= */
+
+.chat-bubble{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#6543e8,#a855f7);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    color:white;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 12px 30px rgba(101,67,232,.45);
+    z-index:9998;
+    transition:transform .2s ease;
+}
+
+.chat-bubble:hover{
+    transform:scale(1.08);
+}
+
+.chat-bubble::after{
+    content:"";
+    position:absolute;
+    top:4px;
+    right:4px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#ff4f8b;
+    border:2px solid white;
+}
+
+.chat-bubble.hide{
+    display:none;
+}
+
+.chatbot-panel{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:320px;
+    height:460px;
+    background:white;
+    border-radius:22px;
+    border:1px solid #e5e6f2;
+    box-shadow:0 20px 55px rgba(40,35,100,.25);
+    z-index:9999;
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    animation:panelIn .2s ease;
+}
+
+.chatbot-panel.open{
+    display:flex;
+}
+
+@keyframes panelIn{
+    from{
+        opacity:0;
+        transform:translateY(20px) scale(.96);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.chat-header{
+    min-height:70px;
+    flex-shrink:0;
+    padding:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:white;
+    background:linear-gradient(135deg,#29277d,#7137d8);
+}
+
+.chat-header-left{
+    display:flex;
+    align-items:center;
+}
+
+.robot-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:rgba(255,255,255,.15);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    margin-right:10px;
+}
+
+.chat-title strong{
+    display:block;
+    font-size:14px;
+}
+
+.chat-title span{
+    display:block;
+    font-size:9px;
+    margin-top:2px;
+    color:rgba(255,255,255,.78);
+}
+
+.online-dot{
+    display:inline-block;
+    width:7px;
+    height:7px;
+    background:#57e6a3;
+    border-radius:50%;
+    margin-right:4px;
+}
+
+.close-chat{
+    width:30px;
+    height:30px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.chat-body{
+    flex:1;
+    min-height:0;
+    padding:14px;
+    overflow-y:auto;
+    background:linear-gradient(180deg,#fafbff,#f4f5fb);
+}
+
+.bot-message{
+    background:white;
+    border:1px solid #e7e9f3;
+    border-radius:14px;
+    padding:11px;
+    margin-bottom:9px;
+    color:#65708d;
+    font-size:11px;
+    line-height:1.55;
+    box-shadow:0 5px 15px rgba(40,35,100,.04);
+}
+
+.user-message{
+    background:linear-gradient(135deg,#6241e8,#7b3ee0);
+    color:white;
+    padding:9px 12px;
+    border-radius:14px 14px 4px 14px;
+    margin:8px 0 8px 25px;
+    font-size:11px;
+    line-height:1.5;
+}
+
+.typing{
+    display:flex;
+    gap:4px;
+    width:52px;
+    padding:12px;
+    background:white;
+    border:1px solid #e7e9f3;
+    border-radius:14px;
+    margin-bottom:9px;
+}
+
+.typing i{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#b9bed4;
+    animation:blink 1s infinite;
+}
+
+.typing i:nth-child(2){
+    animation-delay:.2s;
+}
+
+.typing i:nth-child(3){
+    animation-delay:.4s;
+}
+
+@keyframes blink{
+    0%,100%{opacity:.3;}
+    50%{opacity:1;}
+}
+
+.quick-buttons{
+    display:flex;
+    gap:5px;
+    flex-wrap:wrap;
+    padding:8px 12px;
+    background:white;
+    border-top:1px solid #eceef5;
+}
+
+.quick-btn{
+    border:1px solid #e0e3f0;
+    background:white;
+    color:#6b54d9;
+    border-radius:20px;
+    padding:6px 9px;
+    font-size:9px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.quick-btn:hover{
+    background:#f0edff;
+}
+
+.chat-footer{
+    flex-shrink:0;
+    padding:10px;
+    background:white;
+    border-top:1px solid #eceef5;
+    display:flex;
+    gap:7px;
+}
+
+.chat-input{
+    flex:1;
+    min-width:0;
+    height:38px;
+    border:1px solid #e1e4ef;
+    border-radius:12px;
+    outline:none;
+    padding:0 11px;
+    font-size:11px;
+    color:#555e78;
+}
+
+.chat-input:focus{
+    border-color:#a99bf0;
+}
+
+.send-btn{
+    width:38px;
+    height:38px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    cursor:pointer;
+    font-size:16px;
+    transition:.2s;
+}
+
+.send-btn:hover{
+    transform:scale(1.05);
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(20,25,65,.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:30000;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:min(500px,95%);
+    max-height:88vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 25px 70px rgba(20,25,70,.25);
+    animation:modalIn .2s ease;
+}
+
+@keyframes modalIn{
+    from{
+        opacity:0;
+        transform:translateY(15px) scale(.97);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.modal-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.modal-top h3{
+    font-size:19px;
+}
+
+.close-btn{
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:#f0f2fa;
+    color:#68728d;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.modal-content{
+    color:#68728d;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.modal-content p{
+    margin-bottom:6px;
+}
+
+.tip-box{
+    margin-top:12px;
+    padding:11px 13px;
+    border-radius:12px;
+    background:#f4f2ff;
+    color:#5d4fbe;
+    font-size:11px;
+    line-height:1.6;
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:18px;
+}
+
+.modal-btn{
+    border:none;
+    border-radius:10px;
+    padding:10px 15px;
+    cursor:pointer;
+    font-size:11px;
+    font-weight:700;
+}
+
+.modal-cancel{
+    background:#f0f2fa;
+    color:#68728d;
+}
+
+.modal-ok{
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    color:white;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    transform:translateX(-50%) translateY(20px);
+    background:#29277d;
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    font-size:12px;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    z-index:40000;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+/* =========================================================
+   RESPONSIVE — SAME AS FACULTY
+========================================================= */
+
+@media(max-width:1150px){
+
+    .sidebar{
+        width:230px;
+        min-width:230px;
+    }
+
+    .main-area{
+        margin-left:230px;
+    }
+
+    .summary-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .attendance-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        width:80px;
+        min-width:80px;
+    }
+
+    .brand{
+        justify-content:center;
+        padding:15px;
+    }
+
+    .brand-text,
+    .menu-title,
+    .nav-text{
+        display:none;
+    }
+
+    .nav-item{
+        justify-content:center;
+        padding:0;
+    }
+
+    .nav-icon{
+        margin:0;
+    }
+
+    .main-area{
+        margin-left:80px;
+    }
+
+    .summary-grid{
+        grid-template-columns:1fr;
+    }
+
+    .attendance-hero{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+    }
+
+    .card-tools{
+        width:100%;
+    }
+
+    .search-box{
+        flex:1;
+        min-width:0;
+    }
+
+    .chatbot-panel{
+        width:92vw;
+        right:4vw;
+        left:4vw;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="logo-box">🎓</div>
+
+        <div class="brand-text">
+            <div class="brand-title">CampusConnect</div>
+            <div class="brand-subtitle">AI College Companion</div>
+        </div>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a class="nav-item" href="../dashboard.html">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+        <a class="nav-item" href="courses.html">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Courses</span>
+        </a>
+
+        <a class="nav-item" href="timetable.html">
+            <span class="nav-icon">🗓️</span>
+            <span class="nav-text">Timetable</span>
+        </a>
+
+        <a class="nav-item" href="assignments.html">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Assignments</span>
+        </a>
+
+        <a class="nav-item active" href="attendance.html">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Attendance</span>
+        </a>
+
+        <a class="nav-item" href="academics.html">
+            <span class="nav-icon">🎓</span>
+            <span class="nav-text">Academics</span>
+        </a>
+
+        <a class="nav-item" href="faculty.html">
+            <span class="nav-icon">👨‍🏫</span>
+            <span class="nav-text">Faculty</span>
+        </a>
+
+        <div class="menu-section">
+
+            <div class="menu-title">CAREER</div>
+
+            <a class="nav-item" href="placement.html">
+                <span class="nav-icon">💼</span>
+                <span class="nav-text">Placement</span>
+            </a>
+
+            <a class="nav-item" href="results.html">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Results</span>
+            </a>
+
+        </div>
+
+        <div class="menu-section">
+
+            <div class="menu-title">CAMPUS</div>
+
+            <a class="nav-item" href="documents.html">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Documents</span>
+            </a>
+
+            <a class="nav-item" href="complaints.html">
+                <span class="nav-icon">📢</span>
+                <span class="nav-text">Complaints</span>
+            </a>
+
+            <a class="nav-item" href="feedback.html">
+                <span class="nav-icon">💬</span>
+                <span class="nav-text">Feedback</span>
+            </a>
+
+            <a class="nav-item" href="lost_found.html">
+                <span class="nav-icon">🔎</span>
+                <span class="nav-text">Lost &amp; Found</span>
+            </a>
+
+            <a class="nav-item" href="campus.html">
+                <span class="nav-icon">🏫</span>
+                <span class="nav-text">Campus</span>
+            </a>
+
+            <a class="nav-item" href="events.html">
+                <span class="nav-icon">🎉</span>
+                <span class="nav-text">Events</span>
+            </a>
+
+            <a class="nav-item" href="exams.html">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Exams</span>
+            </a>
+
+            <a class="nav-item" href="notifications.html">
+                <span class="nav-icon">🔔</span>
+                <span class="nav-text">Notifications</span>
+            </a>
+
+        </div>
+
+        <div class="menu-section">
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <a class="nav-item" href="profile.html">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">Profile</span>
+            </a>
+
+            <a class="nav-item" href="settings.html">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+            <div class="logout">
+
+                <a class="nav-item" href="../index.html" onclick="return confirmLogout()">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</aside>
+
+<!-- =========================================================
+     MAIN AREA
+========================================================= -->
+
+<main class="main-area">
+
+    <header class="top-header">
+
+        <div class="header-left">
+
+            <h1>
+                Attendance<br>
+                Tracker
+            </h1>
+
+            <p>
+                Monitor your attendance and stay on track
+            </p>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="time-box" id="clock">
+                6:00 PM
+            </div>
+
+            <div class="notification" onclick="showNotifications()">
+                🔔
+            </div>
+
+            <div class="profile-mini">
+
+                <div class="profile-circle">
+                    P
+                </div>
+
+                <div class="profile-info">
+                    <strong>Student</strong>
+                    <span>BCA &bull; 5th Sem</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="page-content">
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+
+                <h2>
+                    📊 Attendance Overview
+                </h2>
+
+                <p>
+                    Check your subject-wise attendance and maintain the required percentage.
+                </p>
+
+            </div>
+
+            <button class="heading-btn" onclick="showAttendanceDetails()">
+                View Full Details
+            </button>
+
+        </div>
+
+        <!-- HERO -->
+
+        <section class="attendance-hero">
+
+            <div class="hero-content">
+
+                <h3 id="heroTitle">
+                    You're doing great! 🎯
+                </h3>
+
+                <p id="heroText">
+                    Keep attending your classes regularly to maintain your attendance.
+                    Check each subject below and avoid falling below the required percentage.
+                </p>
+
+            </div>
+
+            <div class="hero-action">
+
+                <div class="stat-box">
+
+                    <strong id="overallAttendance">
+                        0%
+                    </strong>
+
+                    <span>
+                        Overall Attendance
+                    </span>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <strong id="classesAttended">
+                        0
+                    </strong>
+
+                    <span>
+                        Classes Attended
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SUMMARY -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card"
+                 onclick="showToast(attendanceStats().total + ' total classes conducted 📚')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        TOTAL CLASSES
+                    </div>
+
+                    <div class="summary-icon">
+                        📚
+                    </div>
+
+                </div>
+
+                <div class="summary-number" id="statTotal">
+                    0
+                </div>
+
+                <div class="summary-small">
+                    Classes conducted
+                </div>
+
+            </div>
+
+
+            <div class="summary-card"
+                 onclick="showToast(attendanceStats().present + ' classes attended ✅')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        PRESENT
+                    </div>
+
+                    <div class="summary-icon">
+                        ✅
+                    </div>
+
+                </div>
+
+                <div class="summary-number" id="statPresent">
+                    0
+                </div>
+
+                <div class="summary-small">
+                    Classes attended
+                </div>
+
+            </div>
+
+
+            <div class="summary-card"
+                 onclick="showToast(attendanceStats().absent + ' classes missed ❌')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        ABSENT
+                    </div>
+
+                    <div class="summary-icon">
+                        ❌
+                    </div>
+
+                </div>
+
+                <div class="summary-number" id="statAbsent">
+                    0
+                </div>
+
+                <div class="summary-small">
+                    Classes missed
+                </div>
+
+            </div>
+
+
+            <div class="summary-card"
+                 onclick="showToast('Required attendance: ' + attendanceStats().required + '%')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        REQUIRED
+                    </div>
+
+                    <div class="summary-icon">
+                        🎯
+                    </div>
+
+                </div>
+
+                <div class="summary-number" id="statRequired">
+                    75%
+                </div>
+
+                <div class="summary-small">
+                    Minimum attendance
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SUBJECT ATTENDANCE -->
+
+        <section class="content-card">
+
+            <div class="card-heading">
+
+                <h3>
+                    Subject-wise Attendance
+                </h3>
+
+                <div class="card-tools">
+
+                    <input
+                        class="search-box"
+                        id="attendanceSearch"
+                        type="text"
+                        placeholder="Search subject..."
+                        oninput="renderAttendance()"
+                    >
+
+                    <select
+                        class="filter-select"
+                        id="attendanceFilter"
+                        onchange="renderAttendance()"
+                    >
+
+                        <option value="all">
+                            All Subjects
+                        </option>
+
+                        <option value="good">
+                            Good
+                        </option>
+
+                        <option value="warning">
+                            Warning
+                        </option>
+
+                        <option value="low">
+                            Low
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div
+                class="attendance-grid"
+                id="attendanceList">
+            </div>
+
+        </section>
+
+        <!-- RECENT RECORD -->
+
+        <section class="content-card">
+
+            <div class="card-heading">
+
+                <h3>
+                    Recent Attendance Record
+                </h3>
+
+                <button
+                    class="filter-select"
+                    onclick="showAttendanceDetails()"
+                >
+                    View Details
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table class="attendance-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Subject
+                            </th>
+
+                            <th>
+                                Faculty
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="recentAttendance">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ADMIN: ATTENDANCE MANAGEMENT -->
+
+        <section class="content-card" id="adminAttendanceSection" hidden>
+
+            <div class="card-heading">
+
+                <h3>Admin · Manage attendance</h3>
+
+                <span class="filter-select">Admin only</span>
+
+            </div>
+
+            <p style="margin:0 0 14px;color:#7b839d;font-size:13px;">
+                Pick a student to add, edit or delete their attendance records.
+            </p>
+
+            <div id="adminAttendanceManager"></div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<!-- =========================================================
+     CHATBOT
+========================================================= -->
+
+<button
+    class="chat-bubble"
+    id="chatBubble"
+    onclick="openChatPanel()">
+    🤖
+</button>
+
+<div
+    class="chatbot-panel"
+    id="chatbotPanel">
+
+    <div class="chat-header">
+
+        <div class="chat-header-left">
+
+            <div class="robot-icon">
+                🤖
+            </div>
+
+            <div class="chat-title">
+
+                <strong>
+                    AI College Companion
+                </strong>
+
+                <span>
+                    <i class="online-dot"></i>
+                    Online • Ready to help
+                </span>
+
+            </div>
+
+        </div>
+
+        <button
+            class="close-chat"
+            onclick="closeChatPanel()">
+            ×
+        </button>
+
+    </div>
+
+    <div
+        class="chat-body"
+        id="chatBody">
+
+        <div class="bot-message">
+
+            👋 Hi! I'm your
+            <strong>AI College Companion.</strong>
+
+            Ask me about your attendance,
+            subjects, missed classes or
+            required attendance.
+
+        </div>
+
+    </div>
+
+    <div class="quick-buttons">
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('What is my attendance?')">
+            My Attendance
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('Which subjects are low?')">
+            Low Attendance
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('How many classes did I miss?')">
+            Classes Missed
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('What attendance is required?')">
+            Required %
+        </button>
+
+    </div>
+
+    <div class="chat-footer">
+
+        <input
+            id="chatInput"
+            class="chat-input"
+            type="text"
+            placeholder="Ask your companion..."
+            onkeydown="handleChatKey(event)"
+        >
+
+        <button
+            class="send-btn"
+            onclick="sendChat()">
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     MODAL
+========================================================= -->
+
+<div
+    class="modal"
+    id="attendanceModal"
+    onclick="closeModalOutside(event)">
+
+    <div class="modal-box">
+
+        <div class="modal-top">
+
+            <h3 id="modalTitle">
+                📊 Attendance Details
+            </h3>
+
+            <button
+                class="close-btn"
+                onclick="closeModal()">
+                ×
+            </button>
+
+        </div>
+
+        <div
+            class="modal-content"
+            id="modalContent">
+        </div>
+
+        <div class="modal-buttons">
+
+            <button
+                class="modal-btn modal-cancel"
+                onclick="closeModal()">
+                Close
+            </button>
+
+            <button
+                class="modal-btn modal-ok"
+                onclick="downloadAttendance()">
+                Download Report
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast">
+    Done
+</div>
+
+
+<script>
+
+/* =========================================================
+   ATTENDANCE DATA
+========================================================= */
+
+const ATTENDANCE = [
+
+    {
+        id:"A1",
+        subject:"Database Management System",
+        code:"BCA501",
+        faculty:"Dr. Anita Sharma",
+        attended:42,
+        total:48,
+        status:"good"
+    },
+
+    {
+        id:"A2",
+        subject:"Web Programming",
+        code:"BCA502",
+        faculty:"Priya Iyer",
+        attended:38,
+        total:45,
+        status:"good"
+    },
+
+    {
+        id:"A3",
+        subject:"Software Engineering",
+        code:"BCA503",
+        faculty:"Rakesh Kumar",
+        attended:35,
+        total:43,
+        status:"good"
+    },
+
+    {
+        id:"A4",
+        subject:"Computer Networks",
+        code:"BCA504",
+        faculty:"Dr. Sunil Rao",
+        attended:31,
+        total:43,
+        status:"warning"
+    },
+
+    {
+        id:"A5",
+        subject:"Mathematics",
+        code:"BCA505",
+        faculty:"Kavita Mehta",
+        attended:39,
+        total:48,
+        status:"good"
+    },
+
+    {
+        id:"A6",
+        subject:"Artificial Intelligence",
+        code:"BCA506",
+        faculty:"Dr. Vikram Singh",
+        attended:28,
+        total:42,
+        status:"low"
+    }
+
+];
+
+
+/* =========================================================
+   RECENT ATTENDANCE
+========================================================= */
+
+const RECENT_RECORDS = [
+
+    {
+        date:"29 Sep 2026",
+        subject:"Database Management System",
+        faculty:"Dr. Anita Sharma",
+        status:"Present"
+    },
+
+    {
+        date:"29 Sep 2026",
+        subject:"Web Programming",
+        faculty:"Priya Iyer",
+        status:"Present"
+    },
+
+    {
+        date:"28 Sep 2026",
+        subject:"Artificial Intelligence",
+        faculty:"Dr. Vikram Singh",
+        status:"Absent"
+    },
+
+    {
+        date:"28 Sep 2026",
+        subject:"Mathematics",
+        faculty:"Kavita Mehta",
+        status:"Present"
+    },
+
+    {
+        date:"27 Sep 2026",
+        subject:"Computer Networks",
+        faculty:"Dr. Sunil Rao",
+        status:"Late"
+    },
+
+    {
+        date:"27 Sep 2026",
+        subject:"Software Engineering",
+        faculty:"Rakesh Kumar",
+        status:"Present"
+    }
+
+];
+
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+function percentage(attended,total){
+
+    if(!total) return 0;
+
+    return ((attended / total) * 100).toFixed(1);
+}
+
+
+function attendanceStats(){
+
+    let total = 0;
+    let present = 0;
+
+    ATTENDANCE.forEach(function(item){
+
+        total += item.total;
+        present += item.attended;
+
+    });
+
+    const absent = total - present;
+
+    const overall = total
+        ? ((present / total) * 100).toFixed(1)
+        : 0;
+
+    return {
+
+        total:total,
+        present:present,
+        absent:absent,
+        overall:overall,
+        required:75
+
+    };
+
+}
+
+
+function attendanceStatus(percent){
+
+    if(percent >= 75){
+        return "good";
+    }
+
+    if(percent >= 65){
+        return "warning";
+    }
+
+    return "low";
+
+}
+
+
+function attendanceStatusLabel(status){
+
+    return {
+
+        good:"Good Standing",
+        warning:"Needs Attention",
+        low:"Low Attendance"
+
+    }[status];
+
+}
+
+
+/* =========================================================
+   CLOCK
+========================================================= */
+
+function updateClock(){
+
+    const now = new Date();
+
+    let hours = now.getHours();
+
+    const minutes =
+        String(now.getMinutes()).padStart(2,"0");
+
+    const seconds =
+        String(now.getSeconds()).padStart(2,"0");
+
+    const ampm =
+        hours >= 12 ? "PM" : "AM";
+
+    hours = hours % 12 || 12;
+
+    document.getElementById("clock").textContent =
+        hours + ":" +
+        minutes + ":" +
+        seconds + " " +
+        ampm;
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+
+/* =========================================================
+   RENDER OVERVIEW
+========================================================= */
+
+function renderOverview(){
+
+    const stats = attendanceStats();
+
+    document.getElementById("overallAttendance").textContent =
+        stats.overall + "%";
+
+    document.getElementById("classesAttended").textContent =
+        stats.present;
+
+    document.getElementById("statTotal").textContent =
+        stats.total;
+
+    document.getElementById("statPresent").textContent =
+        stats.present;
+
+    document.getElementById("statAbsent").textContent =
+        stats.absent;
+
+    document.getElementById("statRequired").textContent =
+        stats.required + "%";
+
+
+    const title =
+        document.getElementById("heroTitle");
+
+    const text =
+        document.getElementById("heroText");
+
+
+    if(Number(stats.overall) >= 85){
+
+        title.textContent =
+            "Excellent attendance! 🎯";
+
+        text.textContent =
+            "You're maintaining a strong attendance percentage. Keep attending regularly and stay consistent.";
+
+    }
+
+    else if(Number(stats.overall) >= 75){
+
+        title.textContent =
+            "Your attendance is on track 👍";
+
+        text.textContent =
+            "You're meeting the minimum attendance requirement. Keep attending classes regularly.";
+
+    }
+
+    else{
+
+        title.textContent =
+            "Attendance needs attention ⚠️";
+
+        text.textContent =
+            "Your overall attendance is below the required percentage. Attend upcoming classes regularly to improve it.";
+
+    }
+
+}
+
+
+/* =========================================================
+   RENDER ATTENDANCE CARDS
+========================================================= */
+
+function renderAttendance(){
+
+    const search =
+        document.getElementById("attendanceSearch")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const filter =
+        document.getElementById("attendanceFilter")
+        .value;
+
+    const list =
+        document.getElementById("attendanceList");
+
+
+    let rows = ATTENDANCE.slice();
+
+
+    if(search){
+
+        rows = rows.filter(function(item){
+
+            return (
+
+                item.subject.toLowerCase().includes(search) ||
+
+                item.code.toLowerCase().includes(search) ||
+
+                item.faculty.toLowerCase().includes(search)
+
+            );
+
+        });
+
+    }
+
+
+    if(filter !== "all"){
+
+        rows = rows.filter(function(item){
+
+            const percent =
+                Number(percentage(item.attended,item.total));
+
+            return attendanceStatus(percent) === filter;
+
+        });
+
+    }
+
+
+    list.innerHTML = "";
+
+
+    if(rows.length === 0){
+
+        list.innerHTML =
+            '<div class="empty-note">No subjects match your search 🔍</div>';
+
+        return;
+
+    }
+
+
+    rows.forEach(function(item){
+
+        const percent =
+            Number(percentage(item.attended,item.total));
+
+        const status =
+            attendanceStatus(percent);
+
+        const card =
+            document.createElement("div");
+
+        card.className =
+            "attendance-card";
+
+
+        card.onclick = function(){
+
+            showSubjectDetails(item.id);
+
+        };
+
+
+        card.innerHTML =
+
+            '<div class="attendance-top">' +
+
+                '<div class="subject-info">' +
+
+                    '<strong>' +
+                    item.subject +
+                    '</strong>' +
+
+                    '<span>' +
+                    item.code +
+                    ' • ' +
+                    item.faculty +
+                    '</span>' +
+
+                '</div>' +
+
+                '<div class="percentage" style="color:' +
+                    (
+                        status === "good"
+                        ? "#159b66"
+                        : status === "warning"
+                        ? "#d68a18"
+                        : "#e04a6d"
+                    ) +
+                ';">' +
+
+                    percent +
+                    '%' +
+
+                '</div>' +
+
+            '</div>' +
+
+
+            '<div class="progress-track">' +
+
+                '<div class="progress-bar" style="width:' +
+                Math.min(percent,100) +
+                '%;"></div>' +
+
+            '</div>' +
+
+
+            '<div class="attendance-bottom">' +
+
+                '<span>' +
+                item.attended +
+                ' attended out of ' +
+                item.total +
+                '</span>' +
+
+                '<span class="attendance-status ' +
+                status +
+                '">' +
+
+                attendanceStatusLabel(status) +
+
+                '</span>' +
+
+            '</div>';
+
+
+        list.appendChild(card);
+
+    });
+
+}
+
+
+/* =========================================================
+   RECENT RECORDS
+========================================================= */
+
+function renderRecentRecords(){
+
+    const tbody =
+        document.getElementById("recentAttendance");
+
+    tbody.innerHTML = "";
+
+
+    RECENT_RECORDS.forEach(function(record){
+
+        const tr =
+            document.createElement("tr");
+
+
+        let statusClass =
+            record.status.toLowerCase();
+
+
+        tr.innerHTML =
+
+            '<td>' +
+            record.date +
+            '</td>' +
+
+            '<td>' +
+            record.subject +
+            '</td>' +
+
+            '<td>' +
+            record.faculty +
+            '</td>' +
+
+            '<td class="' +
+            statusClass +
+            '">' +
+
+            (
+                record.status === "Present"
+                ? "✓ "
+                : record.status === "Absent"
+                ? "✕ "
+                : "• "
+            ) +
+
+            record.status +
+
+            '</td>';
+
+
+        tbody.appendChild(tr);
+
+    });
+
+}
+
+
+/* =========================================================
+   SUBJECT DETAILS
+========================================================= */
+
+function showSubjectDetails(id){
+
+    const item =
+        ATTENDANCE.find(function(x){
+            return x.id === id;
+        });
+
+    if(!item) return;
+
+
+    const percent =
+        percentage(item.attended,item.total);
+
+    const missed =
+        item.total - item.attended;
+
+
+    openModal(
+
+        "📊 " + item.subject,
+
+        "<p><strong>Subject Code:</strong> " +
+        item.code +
+        "</p>" +
+
+        "<p><strong>Faculty:</strong> " +
+        item.faculty +
+        "</p>" +
+
+        "<p><strong>Attendance:</strong> " +
+        percent +
+        "%</p>" +
+
+        "<p><strong>Classes Attended:</strong> " +
+        item.attended +
+        "</p>" +
+
+        "<p><strong>Total Classes:</strong> " +
+        item.total +
+        "</p>" +
+
+        "<p><strong>Classes Missed:</strong> " +
+        missed +
+        "</p>" +
+
+        "<div class='tip-box'>" +
+
+        (
+            Number(percent) >= 75
+
+            ? "✅ Your attendance is currently above the required 75%."
+
+            : "⚠️ Your attendance is below 75%. Try to attend the upcoming classes regularly."
+
+        ) +
+
+        "</div>"
+
+    );
+
+}
+
+
+/* =========================================================
+   FULL ATTENDANCE DETAILS
+========================================================= */
+
+function showAttendanceDetails(){
+
+    const stats =
+        attendanceStats();
+
+
+    let rowsHtml =
+
+        "<table style='width:100%;border-collapse:collapse;margin-top:10px;font-size:11px;'>" +
+
+        "<tr>" +
+
+        "<th style='text-align:left;padding:8px 6px;color:#8b93aa;border-bottom:1px solid #f0f1f7;'>Subject</th>" +
+
+        "<th style='text-align:left;padding:8px 6px;color:#8b93aa;border-bottom:1px solid #f0f1f7;'>Attended</th>" +
+
+        "<th style='text-align:left;padding:8px 6px;color:#8b93aa;border-bottom:1px solid #f0f1f7;'>Total</th>" +
+
+        "<th style='text-align:left;padding:8px 6px;color:#8b93aa;border-bottom:1px solid #f0f1f7;'>%</th>" +
+
+        "</tr>";
+
+
+    ATTENDANCE.forEach(function(item){
+
+        rowsHtml +=
+
+            "<tr>" +
+
+            "<td style='padding:8px 6px;border-bottom:1px solid #f0f1f7;'>" +
+            item.subject +
+            "</td>" +
+
+            "<td style='padding:8px 6px;border-bottom:1px solid #f0f1f7;'>" +
+            item.attended +
+            "</td>" +
+
+            "<td style='padding:8px 6px;border-bottom:1px solid #f0f1f7;'>" +
+            item.total +
+            "</td>" +
+
+            "<td style='padding:8px 6px;border-bottom:1px solid #f0f1f7;'>" +
+            percentage(item.attended,item.total) +
+            "%</td>" +
+
+            "</tr>";
+
+    });
+
+
+    rowsHtml += "</table>";
+
+
+    openModal(
+
+        "📊 Attendance Report",
+
+        "<p><strong>Overall Attendance:</strong> " +
+        stats.overall +
+        "%</p>" +
+
+        "<p><strong>Total Classes:</strong> " +
+        stats.total +
+        "</p>" +
+
+        "<p><strong>Classes Attended:</strong> " +
+        stats.present +
+        "</p>" +
+
+        "<p><strong>Classes Missed:</strong> " +
+        stats.absent +
+        "</p>" +
+
+        "<p><strong>Required Attendance:</strong> " +
+        stats.required +
+        "%</p>" +
+
+        rowsHtml
+
+    );
+
+}
+
+
+/* =========================================================
+   NOTIFICATIONS
+========================================================= */
+
+function showNotifications(){
+
+    const stats =
+        attendanceStats();
+
+
+    const lowSubjects =
+        ATTENDANCE.filter(function(item){
+
+            return Number(
+                percentage(item.attended,item.total)
+            ) < 75;
+
+        });
+
+
+    let html =
+
+        "<p><strong>Attendance Update</strong></p>" +
+
+        "<p>📊 Overall attendance: " +
+        stats.overall +
+        "%</p>" +
+
+        "<p>📚 " +
+        stats.present +
+        " classes attended.</p>" +
+
+        "<p>❌ " +
+        stats.absent +
+        " classes missed.</p>";
+
+
+    if(lowSubjects.length){
+
+        html +=
+
+            "<p>⚠️ Subjects below 75%: " +
+
+            lowSubjects
+            .map(function(item){
+                return item.subject;
+            })
+            .join(", ") +
+
+            ".</p>";
+
+    }
+    else{
+
+        html +=
+            "<p>✅ All subjects are above the required attendance.</p>";
+
+    }
+
+
+    openModal(
+        "🔔 Attendance Notifications",
+        html
+    );
+
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+function openModal(title,html){
+
+    document.getElementById("modalTitle")
+        .textContent = title;
+
+    document.getElementById("modalContent")
+        .innerHTML = html;
+
+    document.getElementById("attendanceModal")
+        .classList.add("show");
+
+}
+
+
+function closeModal(){
+
+    document.getElementById("attendanceModal")
+        .classList.remove("show");
+
+}
+
+
+function closeModalOutside(event){
+
+    if(
+        event.target ===
+        document.getElementById("attendanceModal")
+    ){
+
+        closeModal();
+
+    }
+
+}
+
+
+/* =========================================================
+   DOWNLOAD ATTENDANCE
+========================================================= */
+
+function downloadAttendance(){
+
+    const stats =
+        attendanceStats();
+
+
+    let text =
+        "CampusConnect - Attendance Report\n" +
+        "====================================\n\n" +
+
+        "Overall Attendance : " +
+        stats.overall +
+        "%\n" +
+
+        "Total Classes      : " +
+        stats.total +
+        "\n" +
+
+        "Classes Attended   : " +
+        stats.present +
+        "\n" +
+
+        "Classes Missed     : " +
+        stats.absent +
+        "\n" +
+
+        "Required Attendance: " +
+        stats.required +
+        "%\n\n";
+
+
+    ATTENDANCE.forEach(function(item){
+
+        text +=
+
+            item.subject +
+            "\n" +
+
+            "Code       : " +
+            item.code +
+            "\n" +
+
+            "Faculty    : " +
+            item.faculty +
+            "\n" +
+
+            "Attended   : " +
+            item.attended +
+            "\n" +
+
+            "Total      : " +
+            item.total +
+            "\n" +
+
+            "Attendance : " +
+            percentage(item.attended,item.total) +
+            "%\n\n";
+
+    });
+
+
+    const blob =
+        new Blob(
+            [text],
+            {type:"text/plain"}
+        );
+
+
+    const link =
+        document.createElement("a");
+
+
+    link.href =
+        URL.createObjectURL(blob);
+
+    link.download =
+        "attendance-report.txt";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+
+
+    showToast(
+        "Attendance report downloaded 📄"
+    );
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent =
+        message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toast._timer);
+
+    toast._timer =
+        setTimeout(function(){
+
+            toast.classList.remove("show");
+
+        },2500);
+
+}
+
+
+/* =========================================================
+   CHATBOT
+========================================================= */
+
+function openChatPanel(){
+
+    document
+        .getElementById("chatbotPanel")
+        .classList.add("open");
+
+    document
+        .getElementById("chatBubble")
+        .classList.add("hide");
+
+}
+
+
+function closeChatPanel(){
+
+    document
+        .getElementById("chatbotPanel")
+        .classList.remove("open");
+
+    document
+        .getElementById("chatBubble")
+        .classList.remove("hide");
+
+}
+
+
+function quickChat(text){
+
+    document
+        .getElementById("chatInput")
+        .value = text;
+
+    sendChat();
+
+}
+
+
+function addMessage(cls,html){
+
+    const body =
+        document.getElementById("chatBody");
+
+    const msg =
+        document.createElement("div");
+
+    msg.className =
+        cls;
+
+    msg.innerHTML =
+        html;
+
+    body.appendChild(msg);
+
+    body.scrollTop =
+        body.scrollHeight;
+
+    return msg;
+
+}
+
+
+/* =========================================================
+   CHATBOT RESPONSE
+========================================================= */
+
+function botReply(text){
+
+    const stats =
+        attendanceStats();
+
+    const lower =
+        text.toLowerCase();
+
+
+    if(
+        /^(hi|hello|hey|hii|yo)\b/.test(lower)
+    ){
+
+        return "👋 Hey! Ask me about your attendance, missed classes, low-attendance subjects or required percentage.";
+
+    }
+
+
+    if(
+        lower.includes("what is my attendance") ||
+        lower.includes("my attendance") ||
+        lower.includes("overall attendance")
+    ){
+
+        return "📊 Your overall attendance is <strong>" +
+            stats.overall +
+            "%</strong>. You have attended " +
+            stats.present +
+            " out of " +
+            stats.total +
+            " classes.";
+
+    }
+
+
+    if(
+        lower.includes("low") ||
+        lower.includes("below") ||
+        lower.includes("shortage")
+    ){
+
+        const low =
+            ATTENDANCE.filter(function(item){
+
+                return Number(
+                    percentage(item.attended,item.total)
+                ) < 75;
+
+            });
+
+
+        if(!low.length){
+
+            return "✅ All your subjects are currently above the required 75%.";
+
+        }
+
+
+        return "⚠️ Subjects below 75%: " +
+
+            low.map(function(item){
+
+                return item.subject +
+                    " (" +
+                    percentage(item.attended,item.total) +
+                    "%)";
+
+            }).join(", ") +
+
+            ".";
+
+    }
+
+
+    if(
+        lower.includes("missed") ||
+        lower.includes("absent") ||
+        lower.includes("classes did i miss")
+    ){
+
+        return "❌ You have missed <strong>" +
+            stats.absent +
+            "</strong> classes in total.";
+
+    }
+
+
+    if(
+        lower.includes("required") ||
+        lower.includes("minimum") ||
+        lower.includes("75")
+    ){
+
+        return "🎯 The required attendance is <strong>" +
+            stats.required +
+            "%</strong>.";
+
+    }
+
+
+    if(
+        lower.includes("subject")
+    ){
+
+        return "📚 Your subjects are: " +
+
+            ATTENDANCE.map(function(item){
+
+                return item.subject;
+
+            }).join(", ") +
+
+            ".";
+
+    }
+
+
+    for(
+        let i = 0;
+        i < ATTENDANCE.length;
+        i++
+    ){
+
+        const item =
+            ATTENDANCE[i];
+
+
+        if(
+            lower.includes(
+                item.subject.toLowerCase()
+            ) ||
+            lower.includes(
+                item.code.toLowerCase()
+            )
+        ){
+
+            return item.subject +
+                " attendance is <strong>" +
+                percentage(
+                    item.attended,
+                    item.total
+                ) +
+                "%</strong>. You attended " +
+                item.attended +
+                " out of " +
+                item.total +
+                " classes.";
+
+        }
+
+    }
+
+
+    if(lower.includes("thank")){
+
+        return "😊 Anytime! Keep attending regularly and stay above the required percentage.";
+
+    }
+
+
+    return "😊 I can tell you your overall attendance, missed classes, required percentage, or subject-wise attendance. Try asking \"What is my attendance?\"";
+
+}
+
+
+function sendChat(){
+
+    const input =
+        document.getElementById("chatInput");
+
+    const text =
+        input.value.trim();
+
+
+    if(!text) return;
+
+
+    addMessage(
+        "user-message",
+        escapeHtml(text)
+    );
+
+
+    input.value = "";
+
+
+    const typing =
+        addMessage(
+            "typing",
+            "<i></i><i></i><i></i>"
+        );
+
+
+    setTimeout(function(){
+
+        typing.remove();
+
+        addMessage(
+            "bot-message",
+            botReply(text)
+        );
+
+    },600);
+
+}
+
+
+function handleChatKey(event){
+
+    if(event.key === "Enter"){
+
+        sendChat();
+
+    }
+
+}
+
+
+function escapeHtml(str){
+
+    return str
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;");
+
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+function confirmLogout(){
+
+    return confirm(
+        "Are you sure you want to logout?"
+    );
+
+}
+
+
+/* =========================================================
+   ESCAPE KEY
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Escape"){
+
+            closeModal();
+            closeChatPanel();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+renderOverview();
+
+renderAttendance();
+
+renderRecentRecords();
+
+
+setTimeout(function(){
+
+    addMessage(
+        "bot-message",
+        "Your overall attendance is <strong>" +
+        attendanceStats().overall +
+        "%</strong>. Tap the bubble anytime if you need help. 🤝"
+    );
+
+},1200);
+
+</script>
+
+<script src="../js/api-base.js"></script>
+<script src="../js/cc-session.js"></script>
+<script src="../js/admin-activity.js"></script>
+<script src="../js/program-scope.js"></script>
+<script src="../js/chatbot.js"></script>
+</body>
+</html>
+```

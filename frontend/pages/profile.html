@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect | Profile</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:#f4f6ff;
+    color:#17203a;
+    overflow:hidden;
+}
+
+button,input,select{
+    font-family:inherit;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:268px;
+    min-width:268px;
+    background:linear-gradient(180deg,#172a70 0%,#28237d 48%,#5520a7 100%);
+    color:white;
+    overflow-y:auto;
+    overflow-x:hidden;
+    z-index:1000;
+    padding-bottom:20px;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(255,255,255,.25) transparent;
+}
+
+.brand{
+    height:120px;
+    display:flex;
+    align-items:center;
+    padding:22px 18px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.logo-box{
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    background:linear-gradient(135deg,#24b8ff,#7144f5);
+    box-shadow:0 10px 25px rgba(0,0,0,.20);
+}
+
+.brand-text{
+    margin-left:13px;
+}
+
+.brand-title{
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
+
+.brand-subtitle{
+    font-size:12px;
+    opacity:.72;
+    margin-top:3px;
+}
+
+.menu{
+    padding:25px 14px;
+}
+
+.menu-title{
+    font-size:12px;
+    font-weight:700;
+    color:rgba(255,255,255,.52);
+    letter-spacing:1px;
+    padding:0 11px 10px;
+}
+
+.menu-section{
+    margin-top:20px;
+}
+
+.nav-item{
+    width:100%;
+    display:flex;
+    align-items:center;
+    min-height:49px;
+    padding:0 14px;
+    margin:5px 0;
+    border-radius:13px;
+    color:rgba(255,255,255,.84);
+    text-decoration:none;
+    transition:transform .2s ease,background .2s ease,color .2s ease;
+}
+
+.nav-item:hover{
+    background:rgba(255,255,255,.12);
+    color:white;
+    transform:translateX(3px);
+}
+
+.nav-item.active{
+    color:white;
+    background:linear-gradient(90deg,#22b9f5,#6942f4);
+    box-shadow:0 9px 22px rgba(0,0,0,.18);
+}
+
+.nav-icon{
+    width:31px;
+    font-size:20px;
+    text-align:center;
+    margin-right:10px;
+}
+
+.nav-text{
+    font-size:15px;
+    font-weight:650;
+}
+
+.logout{
+    margin-top:14px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,.13);
+}
+
+/* ================= MAIN AREA ================= */
+
+.main-area{
+    margin-left:268px;
+    width:auto;
+    height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    background:linear-gradient(180deg,#f8f9ff,#eef1fb);
+}
+
+/* ================= HEADER ================= */
+
+.top-header{
+    height:120px;
+    background:rgba(255,255,255,.96);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 28px;
+    border-bottom:1px solid #e9ebf5;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.header-left h1{
+    font-size:30px;
+    line-height:1.05;
+    font-weight:800;
+}
+
+.header-left p{
+    margin-top:7px;
+    color:#8990a7;
+    font-size:14px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.time-box{
+    font-size:18px;
+    font-weight:750;
+    color:#59617d;
+}
+
+.notification{
+    width:48px;
+    height:48px;
+    background:#fff;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    box-shadow:0 5px 18px rgba(40,35,100,.10);
+    position:relative;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.notification:hover{
+    transform:scale(1.06);
+}
+
+.notification::after{
+    content:"";
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#ff4f8b;
+    position:absolute;
+    top:7px;
+    right:8px;
+}
+
+.profile-mini{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.profile-circle{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#25b8ee,#466cf1);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:800;
+}
+
+.profile-info strong{
+    display:block;
+    font-size:15px;
+}
+
+.profile-info span{
+    display:block;
+    color:#8d93a8;
+    font-size:12px;
+}
+
+/* ================= PAGE ================= */
+
+.page-content{
+    padding:20px 24px 35px;
+    width:100%;
+}
+
+.page-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.page-heading h2{
+    font-size:24px;
+    font-weight:800;
+}
+
+.page-heading p{
+    margin-top:6px;
+    color:#8990a7;
+    font-size:13px;
+}
+
+.heading-btn{
+    border:none;
+    border-radius:11px;
+    padding:11px 16px;
+    color:white;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    box-shadow:0 8px 20px rgba(85,50,190,.25);
+    transition:.2s;
+}
+
+.heading-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* ================= PROFILE HERO ================= */
+
+.profile-hero{
+    width:100%;
+    min-height:210px;
+    border-radius:20px;
+    padding:28px 32px;
+    color:white;
+    background:linear-gradient(120deg,#19398d,#4828c8 55%,#7738dd);
+    box-shadow:0 14px 35px rgba(55,44,150,.20);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.profile-hero::before{
+    content:"";
+    position:absolute;
+    width:270px;
+    height:270px;
+    border-radius:50%;
+    right:-80px;
+    top:-120px;
+    background:rgba(255,255,255,.08);
+}
+
+.profile-hero::after{
+    content:"";
+    position:absolute;
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    right:180px;
+    bottom:-110px;
+    background:rgba(255,255,255,.05);
+}
+
+.hero-left{
+    display:flex;
+    align-items:center;
+    gap:22px;
+    position:relative;
+    z-index:2;
+}
+
+.big-avatar{
+    width:100px;
+    height:100px;
+    border-radius:28px;
+    background:linear-gradient(135deg,#25b8ee,#7144f5);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:38px;
+    font-weight:800;
+    border:4px solid rgba(255,255,255,.25);
+    box-shadow:0 12px 30px rgba(0,0,0,.20);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero-content h3{
+    font-size:25px;
+    font-weight:800;
+    margin-bottom:7px;
+}
+
+.hero-content p{
+    font-size:12px;
+    color:rgba(255,255,255,.78);
+    line-height:1.7;
+}
+
+.hero-tags{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+
+.hero-tag{
+    padding:6px 11px;
+    border-radius:20px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.15);
+    font-size:10px;
+}
+
+.hero-stats{
+    position:relative;
+    z-index:2;
+    display:flex;
+    gap:12px;
+}
+
+.stat-box{
+    min-width:115px;
+    padding:17px 20px;
+    border-radius:15px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.15);
+    text-align:center;
+    backdrop-filter:blur(5px);
+}
+
+.stat-box strong{
+    display:block;
+    font-size:27px;
+    font-weight:800;
+}
+
+.stat-box span{
+    display:block;
+    font-size:10px;
+    margin-top:4px;
+    color:rgba(255,255,255,.72);
+}
+
+/* ================= SUMMARY ================= */
+
+.summary-grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+    margin-bottom:20px;
+}
+
+.summary-card{
+    background:white;
+    border:1px solid #e9ebf5;
+    border-radius:17px;
+    padding:18px;
+    min-height:120px;
+    box-shadow:0 8px 25px rgba(40,35,100,.06);
+    transition:.2s;
+    cursor:pointer;
+}
+
+.summary-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 35px rgba(40,35,100,.12);
+}
+
+.summary-top{
+    display:flex;
+    justify-content:space-between;
+}
+
+.summary-title{
+    color:#7f88a5;
+    font-size:12px;
+    font-weight:700;
+}
+
+.summary-icon{
+    width:43px;
+    height:43px;
+    border-radius:13px;
+    background:#f0f3ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+}
+
+.summary-number{
+    font-size:27px;
+    font-weight:800;
+    margin-top:9px;
+    color:#3063df;
+}
+
+.summary-small{
+    color:#9aa2b9;
+    font-size:10px;
+    margin-top:2px;
+}
+
+/* ================= CONTENT CARD ================= */
+
+.content-card{
+    background:white;
+    border:1px solid #e9ebf5;
+    border-radius:17px;
+    padding:20px;
+    box-shadow:0 8px 25px rgba(40,35,100,.06);
+    margin-bottom:20px;
+}
+
+.card-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.card-heading h3{
+    font-size:17px;
+}
+
+/* ================= PROFILE INFORMATION ================= */
+
+.profile-layout{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:18px;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:13px;
+}
+
+.info-item{
+    padding:15px;
+    border:1px solid #eceef5;
+    border-radius:14px;
+    background:#fafbff;
+    transition:.2s;
+}
+
+.info-item:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(40,35,100,.07);
+}
+
+.info-label{
+    color:#9299ae;
+    font-size:10px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.4px;
+}
+
+.info-value{
+    margin-top:6px;
+    color:#303953;
+    font-size:13px;
+    font-weight:700;
+}
+
+.info-sub{
+    margin-top:3px;
+    color:#9aa2b9;
+    font-size:10px;
+}
+
+/* ================= ACCOUNT CARD ================= */
+
+.account-list{
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+}
+
+.account-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:13px;
+    border:1px solid #eceef5;
+    border-radius:13px;
+    background:#fafbff;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.account-row:hover{
+    transform:translateX(3px);
+    box-shadow:0 8px 20px rgba(40,35,100,.07);
+}
+
+.account-icon{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:#f0f3ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:19px;
+    flex-shrink:0;
+}
+
+.account-info{
+    flex:1;
+}
+
+.account-info strong{
+    display:block;
+    color:#303953;
+    font-size:12px;
+}
+
+.account-info span{
+    display:block;
+    color:#9aa2b9;
+    font-size:10px;
+    margin-top:3px;
+}
+
+.account-arrow{
+    color:#8c94ab;
+    font-size:17px;
+}
+
+/* ================= PROGRESS ================= */
+
+.progress-box{
+    padding:17px;
+    border:1px solid #eceef5;
+    border-radius:14px;
+    background:#fafbff;
+    margin-bottom:12px;
+}
+
+.progress-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:9px;
+}
+
+.progress-head strong{
+    font-size:12px;
+    color:#303953;
+}
+
+.progress-head span{
+    font-size:11px;
+    font-weight:800;
+    color:#5c48d8;
+}
+
+.progress-track{
+    width:100%;
+    height:8px;
+    border-radius:20px;
+    background:#e9ecf7;
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    border-radius:20px;
+    background:linear-gradient(90deg,#25b8ee,#7144f5);
+}
+
+/* ================= CHATBOT ================= */
+
+.chat-bubble{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#6543e8,#a855f7);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    color:white;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 12px 30px rgba(101,67,232,.45);
+    z-index:9998;
+    transition:transform .2s ease;
+}
+
+.chat-bubble:hover{
+    transform:scale(1.08);
+}
+
+.chat-bubble::after{
+    content:"";
+    position:absolute;
+    top:4px;
+    right:4px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#ff4f8b;
+    border:2px solid white;
+}
+
+.chat-bubble.hide{
+    display:none;
+}
+
+.chatbot-panel{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:320px;
+    height:460px;
+    background:white;
+    border-radius:22px;
+    border:1px solid #e5e6f2;
+    box-shadow:0 20px 55px rgba(40,35,100,.25);
+    z-index:9999;
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    animation:panelIn .2s ease;
+}
+
+.chatbot-panel.open{
+    display:flex;
+}
+
+@keyframes panelIn{
+    from{
+        opacity:0;
+        transform:translateY(20px) scale(.96);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.chat-header{
+    min-height:70px;
+    flex-shrink:0;
+    padding:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:white;
+    background:linear-gradient(135deg,#29277d,#7137d8);
+}
+
+.chat-header-left{
+    display:flex;
+    align-items:center;
+}
+
+.robot-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:rgba(255,255,255,.15);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    margin-right:10px;
+}
+
+.chat-title strong{
+    display:block;
+    font-size:14px;
+}
+
+.chat-title span{
+    display:block;
+    font-size:9px;
+    margin-top:2px;
+    color:rgba(255,255,255,.78);
+}
+
+.online-dot{
+    display:inline-block;
+    width:7px;
+    height:7px;
+    background:#57e6a3;
+    border-radius:50%;
+    margin-right:4px;
+}
+
+.close-chat{
+    width:30px;
+    height:30px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.chat-body{
+    flex:1;
+    min-height:0;
+    padding:14px;
+    overflow-y:auto;
+    background:linear-gradient(180deg,#fafbff,#f4f5fb);
+}
+
+.bot-message{
+    background:white;
+    border:1px solid #e7e9f3;
+    border-radius:14px;
+    padding:11px;
+    margin-bottom:9px;
+    color:#65708d;
+    font-size:11px;
+    line-height:1.55;
+    box-shadow:0 5px 15px rgba(40,35,100,.04);
+}
+
+.user-message{
+    background:linear-gradient(135deg,#6241e8,#7b3ee0);
+    color:white;
+    padding:9px 12px;
+    border-radius:14px 14px 4px 14px;
+    margin:8px 0 8px 25px;
+    font-size:11px;
+    line-height:1.5;
+}
+
+.typing{
+    display:flex;
+    gap:4px;
+    width:52px;
+    padding:12px;
+    background:white;
+    border:1px solid #e7e9f3;
+    border-radius:14px;
+    margin-bottom:9px;
+}
+
+.typing i{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#b9bed4;
+    animation:blink 1s infinite;
+}
+
+.typing i:nth-child(2){
+    animation-delay:.2s;
+}
+
+.typing i:nth-child(3){
+    animation-delay:.4s;
+}
+
+@keyframes blink{
+    0%,100%{opacity:.3;}
+    50%{opacity:1;}
+}
+
+.quick-buttons{
+    display:flex;
+    gap:5px;
+    flex-wrap:wrap;
+    padding:8px 12px;
+    background:white;
+    border-top:1px solid #eceef5;
+}
+
+.quick-btn{
+    border:1px solid #e0e3f0;
+    background:white;
+    color:#6b54d9;
+    border-radius:20px;
+    padding:6px 9px;
+    font-size:9px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.quick-btn:hover{
+    background:#f0edff;
+}
+
+.chat-footer{
+    flex-shrink:0;
+    padding:10px;
+    background:white;
+    border-top:1px solid #eceef5;
+    display:flex;
+    gap:7px;
+}
+
+.chat-input{
+    flex:1;
+    min-width:0;
+    height:38px;
+    border:1px solid #e1e4ef;
+    border-radius:12px;
+    outline:none;
+    padding:0 11px;
+    font-size:11px;
+    color:#555e78;
+}
+
+.chat-input:focus{
+    border-color:#a99bf0;
+}
+
+.send-btn{
+    width:38px;
+    height:38px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    cursor:pointer;
+    font-size:16px;
+    transition:.2s;
+}
+
+.send-btn:hover{
+    transform:scale(1.05);
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(20,25,65,.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:30000;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:min(520px,95%);
+    max-height:88vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 25px 70px rgba(20,25,70,.25);
+    animation:modalIn .2s ease;
+}
+
+@keyframes modalIn{
+    from{
+        opacity:0;
+        transform:translateY(15px) scale(.97);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.modal-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.modal-top h3{
+    font-size:19px;
+}
+
+.close-btn{
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:#f0f2fa;
+    color:#68728d;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.form-group{
+    margin-bottom:13px;
+}
+
+.form-group label{
+    display:block;
+    color:#7f88a5;
+    font-size:10px;
+    font-weight:700;
+    margin-bottom:6px;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    height:40px;
+    border:1px solid #e1e4ef;
+    border-radius:10px;
+    outline:none;
+    padding:0 11px;
+    color:#39425e;
+    font-size:11px;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border-color:#a99bf0;
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:18px;
+}
+
+.modal-btn{
+    border:none;
+    border-radius:10px;
+    padding:10px 15px;
+    cursor:pointer;
+    font-size:11px;
+    font-weight:700;
+}
+
+.modal-cancel{
+    background:#f0f2fa;
+    color:#68728d;
+}
+
+.modal-ok{
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    color:white;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    transform:translateX(-50%) translateY(20px);
+    background:#29277d;
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    font-size:12px;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    z-index:40000;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1150px){
+
+    .sidebar{
+        width:230px;
+        min-width:230px;
+    }
+
+    .main-area{
+        margin-left:230px;
+    }
+
+    .summary-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .profile-layout{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:800px){
+
+    .profile-hero{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+    }
+
+    .hero-stats{
+        width:100%;
+    }
+
+    .stat-box{
+        flex:1;
+    }
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        width:80px;
+        min-width:80px;
+    }
+
+    .brand{
+        justify-content:center;
+        padding:15px;
+    }
+
+    .brand-text,
+    .menu-title,
+    .nav-text{
+        display:none;
+    }
+
+    .nav-item{
+        justify-content:center;
+        padding:0;
+    }
+
+    .nav-icon{
+        margin:0;
+    }
+
+    .main-area{
+        margin-left:80px;
+    }
+
+    .summary-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero-left{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .header-right .profile-info{
+        display:none;
+    }
+
+    .page-heading{
+        align-items:flex-start;
+        gap:12px;
+    }
+
+    .chatbot-panel{
+        width:92vw;
+        right:4vw;
+        left:4vw;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="logo-box">🎓</div>
+
+        <div class="brand-text">
+            <div class="brand-title">CampusConnect</div>
+            <div class="brand-subtitle">AI College Companion</div>
+        </div>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a class="nav-item" href="../dashboard.html">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+        <a class="nav-item" href="courses.html">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Courses</span>
+        </a>
+
+        <a class="nav-item" href="timetable.html">
+            <span class="nav-icon">🗓️</span>
+            <span class="nav-text">Timetable</span>
+        </a>
+
+        <a class="nav-item" href="assignments.html">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Assignments</span>
+        </a>
+
+        <a class="nav-item" href="attendance.html">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Attendance</span>
+        </a>
+
+        <a class="nav-item" href="academics.html">
+            <span class="nav-icon">🎓</span>
+            <span class="nav-text">Academics</span>
+        </a>
+
+        <a class="nav-item" href="faculty.html">
+            <span class="nav-icon">👨‍🏫</span>
+            <span class="nav-text">Faculty</span>
+        </a>
+
+        <div class="menu-section">
+
+            <div class="menu-title">CAREER</div>
+
+            <a class="nav-item" href="placement.html">
+                <span class="nav-icon">💼</span>
+                <span class="nav-text">Placement</span>
+            </a>
+
+            <a class="nav-item" href="results.html">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Results</span>
+            </a>
+
+        </div>
+
+        <div class="menu-section">
+
+            <div class="menu-title">CAMPUS</div>
+
+            <a class="nav-item" href="documents.html">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Documents</span>
+            </a>
+
+            <a class="nav-item" href="complaints.html">
+                <span class="nav-icon">📢</span>
+                <span class="nav-text">Complaints</span>
+            </a>
+
+            <a class="nav-item" href="feedback.html">
+                <span class="nav-icon">💬</span>
+                <span class="nav-text">Feedback</span>
+            </a>
+
+            <a class="nav-item" href="lost_found.html">
+                <span class="nav-icon">🔎</span>
+                <span class="nav-text">Lost &amp; Found</span>
+            </a>
+
+            <a class="nav-item" href="campus.html">
+                <span class="nav-icon">🏫</span>
+                <span class="nav-text">Campus</span>
+            </a>
+
+            <a class="nav-item" href="events.html">
+                <span class="nav-icon">🎉</span>
+                <span class="nav-text">Events</span>
+            </a>
+
+            <a class="nav-item" href="exams.html">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Exams</span>
+            </a>
+
+            <a class="nav-item" href="notifications.html">
+                <span class="nav-icon">🔔</span>
+                <span class="nav-text">Notifications</span>
+            </a>
+
+        </div>
+
+        <div class="menu-section">
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <a class="nav-item active" href="profile.html">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">Profile</span>
+            </a>
+
+            <a class="nav-item" href="settings.html">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+            <div class="logout">
+
+                <a class="nav-item"
+                   href="../index.html"
+                   onclick="return confirmLogout()">
+
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main-area">
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+        <div class="header-left">
+
+            <h1>
+                My<br>
+                Profile
+            </h1>
+
+            <p>
+                Manage your personal information and student details
+            </p>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="time-box" id="clock">
+                6:00 PM
+            </div>
+
+            <div class="notification">
+                🔔
+            </div>
+
+            <div class="profile-mini">
+
+                <div class="profile-circle">
+                    S
+                </div>
+
+                <div class="profile-info">
+
+                    <strong id="miniName">
+                        Student
+                    </strong>
+
+                    <span id="miniCourse">
+                        —
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="page-content">
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+
+                <h2>
+                    👤 Profile Overview
+                </h2>
+
+                <p>
+                    View and manage your CampusConnect student profile.
+                </p>
+
+            </div>
+
+            <button class="heading-btn"
+                    onclick="openEditProfile()">
+
+                ✏️ Edit Profile
+
+            </button>
+
+        </div>
+
+
+        <!-- HERO -->
+
+        <section class="profile-hero">
+
+            <div class="hero-left">
+
+                <div class="big-avatar"
+                     id="heroAvatar">
+                    S
+                </div>
+
+                <div class="hero-content">
+
+                    <h3 id="heroName">
+                        Student
+                    </h3>
+
+                    <p id="heroDescription">
+                        Loading your profile…<br>
+                        CampusConnect Student Portal
+                    </p>
+
+                    <div class="hero-tags">
+
+                        <span class="hero-tag">
+                            🎓 —
+                        </span>
+
+                        <span class="hero-tag">
+                            📚 — Semester
+                        </span>
+
+                        <span class="hero-tag">
+                            🟢 Active Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-stats">
+
+                <div class="stat-box">
+
+                    <strong>
+                        —
+                    </strong>
+
+                    <span>
+                        Semester
+                    </span>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <strong>
+                        —
+                    </strong>
+
+                    <span>
+                        Current CGPA
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card"
+                 onclick="showToast('Programme details 🎓')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        PROGRAM
+                    </div>
+
+                    <div class="summary-icon">
+                        🎓
+                    </div>
+
+                </div>
+
+                <div class="summary-number"
+                     style="font-size:22px;">
+                    —
+                </div>
+
+                <div class="summary-small">
+                    Loading…
+                </div>
+
+            </div>
+
+
+            <div class="summary-card"
+                 onclick="showToast('Semester details 📚')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        SEMESTER
+                    </div>
+
+                    <div class="summary-icon">
+                        📚
+                    </div>
+
+                </div>
+
+                <div class="summary-number">
+                    —
+                </div>
+
+                <div class="summary-small">
+                    Current semester
+                </div>
+
+            </div>
+
+
+            <div class="summary-card"
+                 onclick="showToast('CGPA is still loading')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        CGPA
+                    </div>
+
+                    <div class="summary-icon">
+                        ⭐
+                    </div>
+
+                </div>
+
+                <div class="summary-number">
+                    —
+                </div>
+
+                <div class="summary-small">
+                    Current academic performance
+                </div>
+
+            </div>
+
+
+            <div class="summary-card"
+                 onclick="showToast('Student account is active ✅')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        STATUS
+                    </div>
+
+                    <div class="summary-icon">
+                        ✅
+                    </div>
+
+                </div>
+
+                <div class="summary-number"
+                     style="font-size:21px;">
+                    Active
+                </div>
+
+                <div class="summary-small">
+                    Student account status
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE INFORMATION -->
+
+        <div class="profile-layout">
+
+            <section class="content-card">
+
+                <div class="card-heading">
+
+                    <h3>
+                        Personal Information
+                    </h3>
+
+                    <button class="heading-btn"
+                            onclick="openEditProfile()">
+
+                        Edit
+
+                    </button>
+
+                </div>
+
+
+                <div class="info-grid">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Full Name
+                        </div>
+
+                        <div class="info-value"
+                             id="infoName">
+                            Student
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Student ID
+                        </div>
+
+                        <div class="info-value">
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Email
+                        </div>
+
+                        <div class="info-value"
+                             id="infoEmail">
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Phone
+                        </div>
+
+                        <div class="info-value"
+                             id="infoPhone">
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Date of Birth
+                        </div>
+
+                        <div class="info-value"
+                             id="infoDob">
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Gender
+                        </div>
+
+                        <div class="info-value"
+                             id="infoGender">
+                            —
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ACCOUNT DETAILS -->
+
+            <section class="content-card">
+
+                <div class="card-heading">
+
+                    <h3>
+                        Account Details
+                    </h3>
+
+                </div>
+
+
+                <div class="account-list">
+
+                    <div class="account-row"
+                         onclick="showToast('Email verified successfully ✅')">
+
+                        <div class="account-icon">
+                            📧
+                        </div>
+
+                        <div class="account-info">
+
+                            <strong>
+                                Email Verification
+                            </strong>
+
+                            <span>
+                                Verified campus email
+                            </span>
+
+                        </div>
+
+                        <div class="account-arrow">
+                            ✓
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-row"
+                         onclick="showToast('Student account is active 🟢')">
+
+                        <div class="account-icon">
+                            🟢
+                        </div>
+
+                        <div class="account-info">
+
+                            <strong>
+                                Account Status
+                            </strong>
+
+                            <span>
+                                Active student account
+                            </span>
+
+                        </div>
+
+                        <div class="account-arrow">
+                            ✓
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-row"
+                         onclick="showToast('Profile last updated today')">
+
+                        <div class="account-icon">
+                            🕐
+                        </div>
+
+                        <div class="account-info">
+
+                            <strong>
+                                Last Updated
+                            </strong>
+
+                            <span>
+                                Profile information is up to date
+                            </span>
+
+                        </div>
+
+                        <div class="account-arrow">
+                            →
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-row"
+                         onclick="showToast('Your account is protected 🔐')">
+
+                        <div class="account-icon">
+                            🔐
+                        </div>
+
+                        <div class="account-info">
+
+                            <strong>
+                                Account Security
+                            </strong>
+
+                            <span>
+                                Your student account is protected
+                            </span>
+
+                        </div>
+
+                        <div class="account-arrow">
+                            →
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ACADEMIC INFORMATION -->
+
+        <section class="content-card">
+
+            <div class="card-heading">
+
+                <h3>
+                    Academic Progress
+                </h3>
+
+                <button class="heading-btn"
+                        onclick="goToAcademics()">
+
+                    View Academics
+
+                </button>
+
+            </div>
+
+
+            <div class="progress-box">
+
+                <div class="progress-head">
+
+                    <strong>
+                        Overall Academic Progress
+                    </strong>
+
+                    <span>
+                        —
+                    </span>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="progress-fill"
+                         style="width:0%;">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="progress-box">
+
+                <div class="progress-head">
+
+                    <strong>
+                        Attendance
+                    </strong>
+
+                    <span>
+                        —
+                    </span>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="progress-fill"
+                         style="width:0%;">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="progress-box">
+
+                <div class="progress-head">
+
+                    <strong>
+                        Assignment Completion
+                    </strong>
+
+                    <span>
+                        —
+                    </span>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="progress-fill"
+                         style="width:0%;">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- ================= CHATBOT ================= -->
+
+<button class="chat-bubble"
+        id="chatBubble"
+        onclick="openChatPanel()">
+    🤖
+</button>
+
+
+<div class="chatbot-panel"
+     id="chatbotPanel">
+
+    <div class="chat-header">
+
+        <div class="chat-header-left">
+
+            <div class="robot-icon">
+                🤖
+            </div>
+
+            <div class="chat-title">
+
+                <strong>
+                    AI College Companion
+                </strong>
+
+                <span>
+                    <i class="online-dot"></i>
+                    Online • Ready to help
+                </span>
+
+            </div>
+
+        </div>
+
+        <button class="close-chat"
+                onclick="closeChatPanel()">
+            ×
+        </button>
+
+    </div>
+
+
+    <div class="chat-body"
+         id="chatBody">
+
+        <div class="bot-message">
+
+            👋 Hi! I'm your
+            <strong>AI College Companion.</strong>
+
+            I can help you with your profile,
+            academics, attendance, courses and
+            other CampusConnect features.
+
+        </div>
+
+    </div>
+
+
+    <div class="quick-buttons">
+
+        <button class="quick-btn"
+                onclick="quickChat('Show my profile')">
+            My Profile
+        </button>
+
+        <button class="quick-btn"
+                onclick="quickChat('What is my CGPA?')">
+            My CGPA
+        </button>
+
+        <button class="quick-btn"
+                onclick="quickChat('What is my semester?')">
+            Semester
+        </button>
+
+        <button class="quick-btn"
+                onclick="quickChat('Show my attendance')">
+            Attendance
+        </button>
+
+    </div>
+
+
+    <div class="chat-footer">
+
+        <input
+            id="chatInput"
+            class="chat-input"
+            type="text"
+            placeholder="Ask your companion..."
+            onkeydown="handleChatKey(event)"
+        >
+
+        <button class="send-btn"
+                onclick="sendChat()">
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= EDIT PROFILE MODAL ================= -->
+
+<div class="modal"
+     id="profileModal"
+     onclick="closeModalOutside(event)">
+
+    <div class="modal-box">
+
+        <div class="modal-top">
+
+            <h3>
+                ✏️ Edit Profile
+            </h3>
+
+            <button class="close-btn"
+                    onclick="closeModal()">
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                FULL NAME
+            </label>
+
+            <input
+                type="text"
+                id="editName"
+                value=""
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                EMAIL
+            </label>
+
+            <input
+                type="email"
+                id="editEmail"
+                value=""
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                PHONE
+            </label>
+
+            <input
+                type="text"
+                id="editPhone"
+                value=""
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                DATE OF BIRTH
+            </label>
+
+            <input
+                type="text"
+                id="editDob"
+                value=""
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                GENDER
+            </label>
+
+            <select id="editGender">
+
+                <option value="">
+                    Select
+                </option>
+
+                <option value="Female">
+                    Female
+                </option>
+
+                <option value="Male">
+                    Male
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="modal-buttons">
+
+            <button class="modal-btn modal-cancel"
+                    onclick="closeModal()">
+                Cancel
+            </button>
+
+            <button class="modal-btn modal-ok"
+                    onclick="saveProfile()">
+                Save Changes
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div class="toast"
+     id="toast">
+    Done
+</div>
+
+
+<script>
+
+/* ================= CLOCK ================= */
+
+function updateClock(){
+
+    const now = new Date();
+
+    let hours = now.getHours();
+
+    const minutes =
+        String(now.getMinutes()).padStart(2,"0");
+
+    const seconds =
+        String(now.getSeconds()).padStart(2,"0");
+
+    const ampm =
+        hours >= 12 ? "PM" : "AM";
+
+    hours = hours % 12 || 12;
+
+    document.getElementById("clock").textContent =
+        hours + ":" +
+        minutes + ":" +
+        seconds + " " +
+        ampm;
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+
+/* ================= EDIT PROFILE ================= */
+
+function openEditProfile(){
+    /* prefill from the scoped profile values instead of the demo defaults */
+    try {
+        const u = (window.CC && CC.user()) || {};
+        const nameEl = document.getElementById("infoName");
+        const mailEl = document.getElementById("infoEmail");
+        const phoneEl = document.getElementById("infoPhone");
+
+        if (u.name || nameEl) {
+            document.getElementById("editName").value =
+                u.name || nameEl.textContent.trim();
+        }
+        if (mailEl) {
+            document.getElementById("editEmail").value = mailEl.textContent.trim();
+        }
+        if (phoneEl) {
+            document.getElementById("editPhone").value = phoneEl.textContent.trim();
+        }
+    } catch(e) {
+        /* keep whatever the form already shows */
+    }
+
+
+    document.getElementById("profileModal")
+        .classList.add("show");
+
+}
+
+
+function closeModal(){
+
+    document.getElementById("profileModal")
+        .classList.remove("show");
+
+}
+
+
+function closeModalOutside(event){
+
+    if(
+        event.target ===
+        document.getElementById("profileModal")
+    ){
+        closeModal();
+    }
+
+}
+
+
+function saveProfile(){
+
+    const name =
+        document.getElementById("editName").value.trim();
+
+    const email =
+        document.getElementById("editEmail").value.trim();
+
+    const phone =
+        document.getElementById("editPhone").value.trim();
+
+    const dob =
+        document.getElementById("editDob").value.trim();
+
+    const gender =
+        document.getElementById("editGender").value;
+
+    if(!name){
+
+        showToast("Please enter your name");
+
+        return;
+    }
+
+    const applyLocally = () => {
+
+        document.getElementById("heroName").textContent = name;
+
+        document.getElementById("infoName").textContent = name;
+
+        document.getElementById("infoEmail").textContent =
+            email || "Not provided";
+
+        document.getElementById("infoPhone").textContent =
+            phone || "Not provided";
+
+        document.getElementById("infoDob").textContent =
+            dob || "—";
+
+        document.getElementById("infoGender").textContent =
+            gender || "—";
+
+        document.getElementById("miniName").textContent =
+            name.split(" ")[0];
+
+        const initials =
+            name.trim().split(/\s+/)
+                .map(word => word.charAt(0))
+                .join("").slice(0, 2).toUpperCase();
+
+        document.getElementById("heroAvatar").textContent =
+            initials || "S";
+
+        document.querySelector(".profile-circle").textContent =
+            initials.charAt(0) || "S";
+
+        /* keep the shared topbar and the next page load in sync */
+        try {
+            /* mergeUser writes back to whichever storage held the session, so
+               a "remember me" login stays persistent and a session-only login
+               stays session-only. */
+            if (window.CC && CC.mergeUser) {
+                CC.mergeUser(phone
+                    ? { name: name, phone: phone }
+                    : { name: name });
+            }
+        } catch (e) { /* the page still updates */ }
+
+        try {
+            const raw = localStorage.getItem("campusconnect_user");
+
+            /* Only touch the persistent copy when it already exists, otherwise
+               a session-only login would get a partial localStorage record
+               that shadows the real session on the next page. */
+            if (raw) {
+                const stored = JSON.parse(raw) || {};
+                stored.name = name;
+                if (phone) { stored.phone = phone; }
+                localStorage.setItem("campusconnect_user", JSON.stringify(stored));
+            }
+
+            localStorage.setItem("campusConnectUser", name);
+        } catch (e) {
+            /* storage unavailable - the page still updates */
+        }
+    };
+
+    const token =
+        (window.CC && CC.token && CC.token()) ||
+        localStorage.getItem("token");
+
+    /* name and phone are the only fields the API accepts for self-service */
+    if (!token) {
+
+        applyLocally();
+        closeModal();
+        showToast("Profile updated ✅");
+        return;
+    }
+
+    fetch((window.CC_API_BASE || "") + "/api/students/me", {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify(phone ? { name: name, phone: phone } : { name: name })
+    })
+    .then(response =>
+        response.json().then(body => ({ ok: response.ok, body: body }))
+    )
+    .then(result => {
+
+        applyLocally();
+        closeModal();
+
+        showToast(result.ok
+            ? "Profile updated successfully ✅"
+            : "Saved on this page, but the server could not be updated");
+    })
+    .catch(() => {
+
+        applyLocally();
+        closeModal();
+        showToast("Saved on this page, but the server could not be reached");
+    });
+}
+
+
+/* ================= TOAST ================= */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toast._timer);
+
+    toast._timer =
+        setTimeout(function(){
+
+            toast.classList.remove("show");
+
+        },2500);
+}
+
+
+/* ================= ACADEMICS ================= */
+
+function goToAcademics(){
+
+    window.location.href =
+        "academics.html";
+
+}
+
+
+/* ================= CHAT ================= */
+
+function openChatPanel(){
+
+    document.getElementById("chatbotPanel")
+        .classList.add("open");
+
+    document.getElementById("chatBubble")
+        .classList.add("hide");
+
+}
+
+
+function closeChatPanel(){
+
+    document.getElementById("chatbotPanel")
+        .classList.remove("open");
+
+    document.getElementById("chatBubble")
+        .classList.remove("hide");
+
+}
+
+
+function quickChat(text){
+
+    document.getElementById("chatInput").value =
+        text;
+
+    sendChat();
+
+}
+
+
+function addMessage(cls,html){
+
+    const body =
+        document.getElementById("chatBody");
+
+    const msg =
+        document.createElement("div");
+
+    msg.className = cls;
+
+    msg.innerHTML = html;
+
+    body.appendChild(msg);
+
+    body.scrollTop =
+        body.scrollHeight;
+
+    return msg;
+
+}
+
+
+/* programme-aware text for the profile assistant (values come from cc-session.js / program-scope.js) */
+function ccLabel(){
+    try { if (window.CC) { return CC.programInfo().label; } } catch(e){}
+    try {
+        const u = window.CC && CC.user();
+        if (u && u.course) { return u.course; }
+    } catch(e){}
+    return "your programme";
+}
+function ccSem(){
+    try {
+        const s = window.CC ? CC.semester() : null;
+        if (s !== null && s !== undefined && s !== "") { return s; }
+    } catch(e){}
+    return "—";
+}
+function ccCgpa(){
+    try {
+        if (window.PS && window.PS.cgpa !== null && window.PS.cgpa !== undefined) {
+            return Number(window.PS.cgpa).toFixed(2);
+        }
+    } catch(e){}
+    return "not available yet";
+}
+function ccName(){ try { return (window.CC && CC.user() && CC.user().name) || "Student"; } catch(e){ return "Student"; } }
+function ccProgress(label){
+    let value = null;
+    document.querySelectorAll(".progress-box").forEach(function(box){
+        const strong = box.querySelector(".progress-head strong");
+        const pct = box.querySelector(".progress-head span");
+        if (strong && pct &&
+                strong.textContent.trim().toLowerCase() === label) {
+            value = pct.textContent.trim();
+        }
+    });
+    return value;
+}
+function ccProgressText(label){
+    const v = ccProgress(label);
+    return (v && v !== "—") ? v : "not available yet";
+}
+
+
+function botReply(text){
+
+    const lower =
+        text.toLowerCase();
+
+    if(
+        lower.includes("profile") ||
+        lower.includes("my details") ||
+        lower.includes("my information")
+    ){
+
+        return "👤 Your profile shows " + ccName() + ", " + ccLabel() + ", Semester " + ccSem() + ". Your current CGPA is " + ccCgpa() + " and your student account is active.";
+
+    }
+
+
+    if(
+        lower.includes("cgpa") ||
+        lower.includes("marks") ||
+        lower.includes("performance")
+    ){
+
+        return "⭐ Your current CGPA is " + ccCgpa() + ". Your academic progress shown on the profile reflects your semester results.";
+
+    }
+
+
+    if(
+        lower.includes("semester") ||
+        lower.includes("course") ||
+        lower.includes("program")
+    ){
+
+        return "🎓 You are currently studying " + ccLabel() + " in Semester " + ccSem() + ".";
+
+    }
+
+
+    if(
+        lower.includes("attendance")
+    ){
+
+        return "📊 Your current attendance shown on the profile is " + ccProgressText("attendance") + ".";
+
+    }
+
+
+    if(
+        lower.includes("assignment")
+    ){
+
+        return "📝 Your assignment completion shown on the profile is " + ccProgressText("assignment completion") + ".";
+
+    }
+
+
+    if(
+        lower.includes("email") ||
+        lower.includes("phone") ||
+        lower.includes("contact")
+    ){
+
+        return "📧 Your profile contains your registered email and phone number. Open the Personal Information section to view them.";
+
+    }
+
+
+    if(
+        lower.includes("edit") ||
+        lower.includes("change")
+    ){
+
+        return "✏️ Click the Edit Profile button to update your name, email, phone, date of birth or gender.";
+
+    }
+
+
+    if(
+        lower.includes("hello") ||
+        lower.includes("hi") ||
+        lower.includes("hey")
+    ){
+
+        return "👋 Hi! I can help you with your profile, CGPA, semester, attendance and academic information.";
+
+    }
+
+
+    if(
+        lower.includes("thank")
+    ){
+
+        return "😊 You're welcome! I'm always here to help.";
+
+    }
+
+
+    return "😊 I can help you with your profile, CGPA, semester, attendance, assignments or editing your profile. Try asking: \"What is my CGPA?\"";
+
+}
+
+
+function sendChat(){
+
+    const input =
+        document.getElementById("chatInput");
+
+    const text =
+        input.value.trim();
+
+    if(!text) return;
+
+    addMessage(
+        "user-message",
+        escapeHtml(text)
+    );
+
+    input.value = "";
+
+    const typing =
+        addMessage(
+            "typing",
+            "<i></i><i></i><i></i>"
+        );
+
+    setTimeout(function(){
+
+        typing.remove();
+
+        addMessage(
+            "bot-message",
+            botReply(text)
+        );
+
+    },600);
+
+}
+
+
+function handleChatKey(event){
+
+    if(event.key === "Enter"){
+        sendChat();
+    }
+
+}
+
+
+function escapeHtml(str){
+
+    return str
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;");
+
+}
+
+
+/* ================= LOGOUT ================= */
+
+function confirmLogout(){
+
+    return confirm(
+        "Are you sure you want to logout?"
+    );
+
+}
+
+
+/* ================= ESCAPE ================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Escape"){
+
+            closeModal();
+            closeChatPanel();
+
+        }
+
+    }
+);
+
+
+/* ================= INITIAL CHAT MESSAGE ================= */
+
+setTimeout(function(){
+
+    const who = ccName();
+    const cgpa = ccCgpa();
+
+    const extra = cgpa === "not available yet"
+        ? ""
+        : " Your current CGPA is <strong>" + escapeHtml(cgpa) + "</strong>.";
+
+    addMessage(
+        "bot-message",
+        "👋 Welcome to your profile, <strong>" + escapeHtml(who) + "</strong>!" +
+        extra +
+        " Ask me anything about your student profile."
+    );
+
+},1200);
+
+
+/* ================= SESSION GUARD ================= */
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    /* The profile is private. Guests are sent to the sign-in page instead of
+       being shown the placeholder identity. */
+    try {
+        if (window.CC && CC.requireLogin) { CC.requireLogin(); }
+    } catch(e) { /* never block the page on the guard */ }
+
+});
+
+</script>
+
+<script src="../js/api-base.js"></script>
+<script src="../js/cc-session.js"></script>
+<script src="../js/program-scope.js"></script>
+<script src="../js/chatbot.js"></script>
+</body>
+</html>

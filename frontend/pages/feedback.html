@@ -1,0 +1,2781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect | Feedback</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:#f4f6ff;
+    color:#17203a;
+    overflow:hidden;
+}
+
+button,input,select,textarea{
+    font-family:inherit;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:268px;
+    min-width:268px;
+    background:linear-gradient(180deg,#172a70 0%,#28237d 48%,#5520a7 100%);
+    color:white;
+    overflow-y:auto;
+    overflow-x:hidden;
+    z-index:1000;
+    padding-bottom:20px;
+    scrollbar-width:none;
+}
+
+.sidebar::-webkit-scrollbar{
+    width:0;
+    display:none;
+}
+
+.brand{
+    height:120px;
+    display:flex;
+    align-items:center;
+    padding:22px 18px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.logo-box{
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    background:linear-gradient(135deg,#24b8ff,#7144f5);
+    box-shadow:0 10px 25px rgba(0,0,0,.20);
+}
+
+.brand-text{
+    margin-left:13px;
+}
+
+.brand-title{
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
+
+.brand-subtitle{
+    font-size:12px;
+    opacity:.72;
+    margin-top:3px;
+}
+
+.menu{
+    padding:25px 14px;
+}
+
+.menu-title{
+    font-size:12px;
+    font-weight:700;
+    color:rgba(255,255,255,.52);
+    letter-spacing:1px;
+    padding:0 11px 10px;
+}
+
+.menu-section{
+    margin-top:20px;
+}
+
+.nav-item{
+    width:100%;
+    display:flex;
+    align-items:center;
+    min-height:49px;
+    padding:0 14px;
+    margin:5px 0;
+    border-radius:13px;
+    color:rgba(255,255,255,.84);
+    text-decoration:none;
+    transition:transform .2s ease,background .2s ease,color .2s ease;
+}
+
+.nav-item:hover{
+    background:rgba(255,255,255,.12);
+    color:white;
+    transform:translateX(3px);
+}
+
+.nav-item.active{
+    color:white;
+    background:linear-gradient(90deg,#22b9f5,#6942f4);
+    box-shadow:0 9px 22px rgba(0,0,0,.18);
+}
+
+.nav-icon{
+    width:31px;
+    font-size:20px;
+    text-align:center;
+    margin-right:10px;
+    flex-shrink:0;
+}
+
+.nav-text{
+    font-size:15px;
+    font-weight:650;
+    white-space:nowrap;
+}
+
+.logout{
+    margin-top:14px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,.13);
+}
+
+/* ================= MAIN AREA ================= */
+
+.main-area{
+    margin-left:268px;
+    width:auto;
+    height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    background:linear-gradient(180deg,#f8f9ff,#eef1fb);
+}
+
+.top-header{
+    height:120px;
+    background:rgba(255,255,255,.96);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 28px;
+    border-bottom:1px solid #e9ebf5;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.header-left h1{
+    font-size:30px;
+    line-height:1.05;
+    font-weight:800;
+}
+
+.header-left p{
+    margin-top:7px;
+    color:#8990a7;
+    font-size:14px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.time-box{
+    font-size:18px;
+    font-weight:750;
+    color:#59617d;
+}
+
+.notification{
+    width:48px;
+    height:48px;
+    background:#fff;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    box-shadow:0 5px 18px rgba(40,35,100,.10);
+    position:relative;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.notification:hover{
+    transform:scale(1.06);
+}
+
+.notification::after{
+    content:"";
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#ff4f8b;
+    position:absolute;
+    top:7px;
+    right:8px;
+}
+
+.profile-mini{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.profile-circle{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#25b8ee,#466cf1);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:800;
+}
+
+.profile-info strong{
+    display:block;
+    font-size:15px;
+}
+
+.profile-info span{
+    display:block;
+    color:#8d93a8;
+    font-size:12px;
+}
+
+/* ================= PAGE CONTENT ================= */
+
+.page-content{
+    padding:20px 24px 35px;
+    width:100%;
+}
+
+.page-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.page-heading h2{
+    font-size:24px;
+    font-weight:800;
+}
+
+.page-heading p{
+    margin-top:6px;
+    color:#8990a7;
+    font-size:13px;
+}
+
+.heading-btn{
+    border:none;
+    border-radius:11px;
+    padding:11px 16px;
+    color:white;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    box-shadow:0 8px 20px rgba(85,50,190,.25);
+    transition:.2s;
+}
+
+.heading-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* ================= HERO ================= */
+
+.feedback-hero{
+    width:100%;
+    min-height:190px;
+    border-radius:20px;
+    padding:28px 32px;
+    color:white;
+    background:linear-gradient(120deg,#19398d,#4828c8 55%,#7738dd);
+    box-shadow:0 14px 35px rgba(55,44,150,.20);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.feedback-hero::before{
+    content:"";
+    position:absolute;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    right:-80px;
+    top:-110px;
+    background:rgba(255,255,255,.08);
+}
+
+.feedback-hero::after{
+    content:"";
+    position:absolute;
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    right:150px;
+    bottom:-100px;
+    background:rgba(255,255,255,.05);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero-content h3{
+    font-size:23px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.hero-content p{
+    font-size:12px;
+    color:rgba(255,255,255,.76);
+    max-width:520px;
+    line-height:1.7;
+}
+
+.hero-action{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.stat-box{
+    min-width:110px;
+    padding:17px 20px;
+    border-radius:15px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.15);
+    text-align:center;
+    backdrop-filter:blur(5px);
+}
+
+.stat-box strong{
+    display:block;
+    font-size:30px;
+    font-weight:800;
+}
+
+.stat-box span{
+    display:block;
+    font-size:10px;
+    margin-top:4px;
+    color:rgba(255,255,255,.72);
+}
+
+/* ================= SUMMARY ================= */
+
+.summary-grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+    margin-bottom:20px;
+}
+
+.summary-card{
+    background:white;
+    border:1px solid #e9ebf5;
+    border-radius:17px;
+    padding:18px;
+    min-height:120px;
+    box-shadow:0 8px 25px rgba(40,35,100,.06);
+    transition:.2s;
+    cursor:pointer;
+}
+
+.summary-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 35px rgba(40,35,100,.12);
+}
+
+.summary-top{
+    display:flex;
+    justify-content:space-between;
+}
+
+.summary-title{
+    color:#7f88a5;
+    font-size:12px;
+    font-weight:700;
+}
+
+.summary-icon{
+    width:43px;
+    height:43px;
+    border-radius:13px;
+    background:#f0f3ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+}
+
+.summary-number{
+    font-size:27px;
+    font-weight:800;
+    margin-top:9px;
+    color:#3063df;
+}
+
+.summary-small{
+    color:#9aa2b9;
+    font-size:10px;
+    margin-top:2px;
+}
+
+/* ================= CONTENT CARD ================= */
+
+.content-card{
+    background:white;
+    border:1px solid #e9ebf5;
+    border-radius:17px;
+    padding:20px;
+    box-shadow:0 8px 25px rgba(40,35,100,.06);
+    margin-bottom:20px;
+}
+
+.card-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.card-heading h3{
+    font-size:17px;
+}
+
+.card-tools{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.search-box{
+    height:38px;
+    border:1px solid #e1e4ef;
+    border-radius:10px;
+    padding:0 12px;
+    color:#39425e;
+    background:white;
+    outline:none;
+    font-size:11px;
+    min-width:190px;
+    transition:.2s;
+}
+
+.search-box:focus{
+    border-color:#a99bf0;
+}
+
+.filter-select{
+    height:38px;
+    border:1px solid #e1e4ef;
+    border-radius:10px;
+    padding:0 11px;
+    color:#68728d;
+    background:white;
+    outline:none;
+    font-size:11px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.filter-select:hover{
+    border-color:#c9cee4;
+}
+
+/* ================= FEEDBACK CARDS ================= */
+
+.feedback-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+}
+
+.feedback-card{
+    border:1px solid #eceef5;
+    border-radius:15px;
+    background:#fafbff;
+    padding:17px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.feedback-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(40,35,100,.08);
+    border-color:#dcd6fb;
+}
+
+.feedback-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.feedback-icon{
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#25b8ee,#7144f5);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:23px;
+    flex-shrink:0;
+}
+
+.feedback-info{
+    flex:1;
+    min-width:0;
+}
+
+.feedback-info strong{
+    display:block;
+    font-size:13.5px;
+    color:#27304b;
+}
+
+.feedback-info span{
+    display:block;
+    margin-top:3px;
+    color:#9aa2b9;
+    font-size:10.5px;
+}
+
+.feedback-rating{
+    display:flex;
+    gap:2px;
+    color:#f5b83d;
+    font-size:13px;
+    white-space:nowrap;
+}
+
+.feedback-description{
+    margin-top:12px;
+    color:#7e879f;
+    font-size:11px;
+    line-height:1.6;
+}
+
+.feedback-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:13px;
+}
+
+.feedback-tag{
+    padding:4px 9px;
+    border-radius:20px;
+    background:#edf8ff;
+    color:#238acb;
+    font-size:9px;
+    font-weight:700;
+}
+
+.feedback-action{
+    color:#6747dc;
+    font-size:10px;
+    font-weight:700;
+}
+
+.empty-note{
+    padding:25px 5px;
+    text-align:center;
+    color:#9aa2b9;
+    font-size:12px;
+    grid-column:1/-1;
+}
+
+/* ================= RATING AREA ================= */
+
+.rating-area{
+    display:flex;
+    gap:8px;
+    margin-top:12px;
+}
+
+.rating-star{
+    width:34px;
+    height:34px;
+    border:none;
+    border-radius:9px;
+    background:#f0f2fa;
+    color:#c5cada;
+    font-size:18px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.rating-star:hover{
+    transform:translateY(-2px);
+    background:#fff3d7;
+    color:#f5b83d;
+}
+
+.rating-star.selected{
+    background:#fff1cc;
+    color:#f2ad22;
+}
+
+/* ================= FEEDBACK FORM ================= */
+
+.feedback-form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+.form-group label{
+    color:#69738f;
+    font-size:11px;
+    font-weight:700;
+}
+
+.form-control{
+    width:100%;
+    min-height:40px;
+    border:1px solid #e1e4ef;
+    border-radius:10px;
+    outline:none;
+    padding:9px 11px;
+    color:#39425e;
+    background:white;
+    font-size:11px;
+    transition:.2s;
+}
+
+textarea.form-control{
+    min-height:95px;
+    resize:vertical;
+}
+
+.form-control:focus{
+    border-color:#a99bf0;
+    box-shadow:0 0 0 3px rgba(105,67,232,.06);
+}
+
+.submit-row{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:15px;
+}
+
+.submit-btn{
+    border:none;
+    border-radius:11px;
+    padding:11px 18px;
+    color:white;
+    font-size:11px;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    box-shadow:0 8px 20px rgba(85,50,190,.22);
+    transition:.2s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* ================= CHATBOT ================= */
+
+.chat-bubble{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#6543e8,#a855f7);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    color:white;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 12px 30px rgba(101,67,232,.45);
+    z-index:9998;
+    transition:transform .2s ease;
+}
+
+.chat-bubble:hover{
+    transform:scale(1.08);
+}
+
+.chat-bubble::after{
+    content:"";
+    position:absolute;
+    top:4px;
+    right:4px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#ff4f8b;
+    border:2px solid white;
+}
+
+.chat-bubble.hide{
+    display:none;
+}
+
+.chatbot-panel{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:320px;
+    height:460px;
+    background:white;
+    border-radius:22px;
+    border:1px solid #e5e6f2;
+    box-shadow:0 20px 55px rgba(40,35,100,.25);
+    z-index:9999;
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    animation:panelIn .2s ease;
+}
+
+.chatbot-panel.open{
+    display:flex;
+}
+
+@keyframes panelIn{
+    from{
+        opacity:0;
+        transform:translateY(20px) scale(.96);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.chat-header{
+    min-height:70px;
+    flex-shrink:0;
+    padding:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:white;
+    background:linear-gradient(135deg,#29277d,#7137d8);
+}
+
+.chat-header-left{
+    display:flex;
+    align-items:center;
+}
+
+.robot-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:rgba(255,255,255,.15);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    margin-right:10px;
+}
+
+.chat-title strong{
+    display:block;
+    font-size:14px;
+}
+
+.chat-title span{
+    display:block;
+    font-size:9px;
+    margin-top:2px;
+    color:rgba(255,255,255,.78);
+}
+
+.online-dot{
+    display:inline-block;
+    width:7px;
+    height:7px;
+    background:#57e6a3;
+    border-radius:50%;
+    margin-right:4px;
+}
+
+.close-chat{
+    width:30px;
+    height:30px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.chat-body{
+    flex:1;
+    min-height:0;
+    padding:14px;
+    overflow-y:auto;
+    background:linear-gradient(180deg,#fafbff,#f4f5fb);
+}
+
+.bot-message{
+    background:white;
+    border:1px solid #e7e9f3;
+    border-radius:14px;
+    padding:11px;
+    margin-bottom:9px;
+    color:#65708d;
+    font-size:11px;
+    line-height:1.55;
+    box-shadow:0 5px 15px rgba(40,35,100,.04);
+}
+
+.user-message{
+    background:linear-gradient(135deg,#6241e8,#7b3ee0);
+    color:white;
+    padding:9px 12px;
+    border-radius:14px 14px 4px 14px;
+    margin:8px 0 8px 25px;
+    font-size:11px;
+    line-height:1.5;
+}
+
+.typing{
+    display:flex;
+    gap:4px;
+    width:52px;
+    padding:12px;
+    background:white;
+    border:1px solid #e7e9f3;
+    border-radius:14px;
+    margin-bottom:9px;
+}
+
+.typing i{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#b9bed4;
+    animation:blink 1s infinite;
+}
+
+.typing i:nth-child(2){
+    animation-delay:.2s;
+}
+
+.typing i:nth-child(3){
+    animation-delay:.4s;
+}
+
+@keyframes blink{
+    0%,100%{opacity:.3;}
+    50%{opacity:1;}
+}
+
+.quick-buttons{
+    display:flex;
+    gap:5px;
+    flex-wrap:wrap;
+    padding:8px 12px;
+    background:white;
+    border-top:1px solid #eceef5;
+}
+
+.quick-btn{
+    border:1px solid #e0e3f0;
+    background:white;
+    color:#6b54d9;
+    border-radius:20px;
+    padding:6px 9px;
+    font-size:9px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.quick-btn:hover{
+    background:#f0edff;
+}
+
+.chat-footer{
+    flex-shrink:0;
+    padding:10px;
+    background:white;
+    border-top:1px solid #eceef5;
+    display:flex;
+    gap:7px;
+}
+
+.chat-input{
+    flex:1;
+    min-width:0;
+    height:38px;
+    border:1px solid #e1e4ef;
+    border-radius:12px;
+    outline:none;
+    padding:0 11px;
+    font-size:11px;
+    color:#555e78;
+}
+
+.chat-input:focus{
+    border-color:#a99bf0;
+}
+
+.send-btn{
+    width:38px;
+    height:38px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    cursor:pointer;
+    font-size:16px;
+    transition:.2s;
+}
+
+.send-btn:hover{
+    transform:scale(1.05);
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(20,25,65,.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:30000;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:min(500px,95%);
+    max-height:88vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 25px 70px rgba(20,25,70,.25);
+    animation:modalIn .2s ease;
+}
+
+@keyframes modalIn{
+    from{
+        opacity:0;
+        transform:translateY(15px) scale(.97);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.modal-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.modal-top h3{
+    font-size:19px;
+}
+
+.close-btn{
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:#f0f2fa;
+    color:#68728d;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.modal-content{
+    color:#68728d;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.modal-content p{
+    margin-bottom:7px;
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:18px;
+}
+
+.modal-btn{
+    border:none;
+    border-radius:10px;
+    padding:10px 15px;
+    cursor:pointer;
+    font-size:11px;
+    font-weight:700;
+}
+
+.modal-cancel{
+    background:#f0f2fa;
+    color:#68728d;
+}
+
+.modal-ok{
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    color:white;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    transform:translateX(-50%) translateY(20px);
+    background:#29277d;
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    font-size:12px;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    z-index:40000;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1150px){
+
+    .sidebar{
+        width:230px;
+        min-width:230px;
+    }
+
+    .main-area{
+        margin-left:230px;
+    }
+
+    .summary-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .feedback-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        width:80px;
+        min-width:80px;
+    }
+
+    .brand{
+        justify-content:center;
+        padding:15px;
+    }
+
+    .brand-text,
+    .menu-title,
+    .nav-text{
+        display:none;
+    }
+
+    .nav-item{
+        justify-content:center;
+        padding:0;
+    }
+
+    .nav-icon{
+        margin:0;
+    }
+
+    .main-area{
+        margin-left:80px;
+    }
+
+    .summary-grid{
+        grid-template-columns:1fr;
+    }
+
+    .feedback-hero{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+    }
+
+    .feedback-form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+
+    .card-tools{
+        width:100%;
+    }
+
+    .search-box{
+        flex:1;
+        min-width:0;
+    }
+
+    .chatbot-panel{
+        width:92vw;
+        right:4vw;
+        left:4vw;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="logo-box">🎓</div>
+
+        <div class="brand-text">
+            <div class="brand-title">CampusConnect</div>
+            <div class="brand-subtitle">AI College Companion</div>
+        </div>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a class="nav-item" href="../dashboard.html">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+        <a class="nav-item" href="courses.html">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Courses</span>
+        </a>
+
+        <a class="nav-item" href="timetable.html">
+            <span class="nav-icon">🗓️</span>
+            <span class="nav-text">Timetable</span>
+        </a>
+
+        <a class="nav-item" href="assignments.html">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Assignments</span>
+        </a>
+
+        <a class="nav-item" href="attendance.html">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Attendance</span>
+        </a>
+
+        <a class="nav-item" href="academics.html">
+            <span class="nav-icon">🎓</span>
+            <span class="nav-text">Academics</span>
+        </a>
+
+        <a class="nav-item" href="faculty.html">
+            <span class="nav-icon">👨‍🏫</span>
+            <span class="nav-text">Faculty</span>
+        </a>
+
+        <div class="menu-section">
+
+            <div class="menu-title">CAREER</div>
+
+            <a class="nav-item" href="placement.html">
+                <span class="nav-icon">💼</span>
+                <span class="nav-text">Placement</span>
+            </a>
+
+            <a class="nav-item" href="results.html">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Results</span>
+            </a>
+
+        </div>
+
+        <div class="menu-section">
+
+            <div class="menu-title">CAMPUS</div>
+
+            <a class="nav-item" href="documents.html">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Documents</span>
+            </a>
+
+            <a class="nav-item" href="complaints.html">
+                <span class="nav-icon">📢</span>
+                <span class="nav-text">Complaints</span>
+            </a>
+
+            <a class="nav-item active" href="feedback.html">
+                <span class="nav-icon">💬</span>
+                <span class="nav-text">Feedback</span>
+            </a>
+
+            <a class="nav-item" href="lost_found.html">
+                <span class="nav-icon">🔎</span>
+                <span class="nav-text">Lost &amp; Found</span>
+            </a>
+
+            <a class="nav-item" href="campus.html">
+                <span class="nav-icon">🏫</span>
+                <span class="nav-text">Campus</span>
+            </a>
+
+            <a class="nav-item" href="events.html">
+                <span class="nav-icon">🎉</span>
+                <span class="nav-text">Events</span>
+            </a>
+
+            <a class="nav-item" href="exams.html">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Exams</span>
+            </a>
+
+            <a class="nav-item" href="notifications.html">
+                <span class="nav-icon">🔔</span>
+                <span class="nav-text">Notifications</span>
+            </a>
+
+        </div>
+
+        <div class="menu-section">
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <a class="nav-item" href="profile.html">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">Profile</span>
+            </a>
+
+            <a class="nav-item" href="settings.html">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+            <div class="logout">
+
+                <a class="nav-item" href="../index.html" onclick="return confirmLogout()">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+<!-- ================= MAIN AREA ================= -->
+
+<main class="main-area">
+
+    <header class="top-header">
+
+        <div class="header-left">
+
+            <h1>Student<br>Feedback</h1>
+
+            <p>Share your thoughts and help improve your campus experience</p>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="time-box" id="clock">6:00 PM</div>
+
+            <div class="notification" onclick="showNotifications()">
+                🔔
+            </div>
+
+            <div class="profile-mini">
+
+                <div class="profile-circle">P</div>
+
+                <div class="profile-info">
+                    <strong>Student</strong>
+                    <span>BCA • 5th Sem</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="page-content">
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+
+                <h2>💬 Feedback Overview</h2>
+
+                <p>
+                    Tell us what you think about your college experience and services.
+                </p>
+
+            </div>
+
+            <button class="heading-btn" onclick="scrollToFeedbackForm()">
+                Give Feedback
+            </button>
+
+        </div>
+
+        <!-- HERO -->
+
+        <section class="feedback-hero">
+
+            <div class="hero-content">
+
+                <h3 id="heroTitle">
+                    Your voice helps us improve 🤝
+                </h3>
+
+                <p id="heroText">
+                    Share honest feedback about academics, campus facilities,
+                    faculty, placements and student services. Your feedback
+                    helps make CampusConnect better for everyone.
+                </p>
+
+            </div>
+
+            <div class="hero-action">
+
+                <div class="stat-box">
+                    <strong id="totalFeedback">0</strong>
+                    <span>Feedback Topics</span>
+                </div>
+
+                <div class="stat-box">
+                    <strong id="avgRating">0</strong>
+                    <span>Average Rating</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SUMMARY -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card" onclick="showToast(feedbackData.length + ' feedback categories available')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        CATEGORIES
+                    </div>
+
+                    <div class="summary-icon">
+                        💬
+                    </div>
+
+                </div>
+
+                <div class="summary-number" id="statCategories">
+                    0
+                </div>
+
+                <div class="summary-small">
+                    Areas you can review
+                </div>
+
+            </div>
+
+
+            <div class="summary-card" onclick="showToast('Academic feedback helps improve learning')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        ACADEMICS
+                    </div>
+
+                    <div class="summary-icon">
+                        🎓
+                    </div>
+
+                </div>
+
+                <div class="summary-number">
+                    4.5
+                </div>
+
+                <div class="summary-small">
+                    Current rating
+                </div>
+
+            </div>
+
+
+            <div class="summary-card" onclick="showToast('Campus services feedback is important')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        CAMPUS
+                    </div>
+
+                    <div class="summary-icon">
+                        🏫
+                    </div>
+
+                </div>
+
+                <div class="summary-number">
+                    4.3
+                </div>
+
+                <div class="summary-small">
+                    Current rating
+                </div>
+
+            </div>
+
+
+            <div class="summary-card" onclick="scrollToFeedbackForm()">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        YOUR RATING
+                    </div>
+
+                    <div class="summary-icon">
+                        ⭐
+                    </div>
+
+                </div>
+
+                <div class="summary-number" id="yourRating">
+                    0
+                </div>
+
+                <div class="summary-small">
+                    Select below
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEEDBACK CATEGORIES -->
+
+        <section class="content-card">
+
+            <div class="card-heading">
+
+                <h3>Feedback Categories</h3>
+
+                <div class="card-tools">
+
+                    <input
+                        class="search-box"
+                        id="feedbackSearch"
+                        type="text"
+                        placeholder="Search feedback..."
+                        oninput="renderFeedback()"
+                    >
+
+                    <select
+                        class="filter-select"
+                        id="categoryFilter"
+                        onchange="renderFeedback()"
+                    >
+
+                        <option value="all">
+                            All Categories
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div
+                class="feedback-grid"
+                id="feedbackList"
+            ></div>
+
+        </section>
+
+
+        <!-- FEEDBACK FORM -->
+
+        <section
+            class="content-card"
+            id="feedbackFormSection"
+        >
+
+            <div class="card-heading">
+
+                <div>
+
+                    <h3>Share Your Feedback</h3>
+
+                </div>
+
+            </div>
+
+            <div class="feedback-form-grid">
+
+                <div class="form-group">
+
+                    <label for="feedbackCategory">
+                        CATEGORY
+                    </label>
+
+                    <select
+                        class="form-control"
+                        id="feedbackCategory"
+                    >
+
+                        <option value="">
+                            Select a category
+                        </option>
+
+                        <option value="Academics">
+                            Academics
+                        </option>
+
+                        <option value="Faculty">
+                            Faculty
+                        </option>
+
+                        <option value="Campus Facilities">
+                            Campus Facilities
+                        </option>
+
+                        <option value="Placement">
+                            Placement
+                        </option>
+
+                        <option value="Library">
+                            Library
+                        </option>
+
+                        <option value="Student Services">
+                            Student Services
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        YOUR RATING
+                    </label>
+
+                    <div class="rating-area">
+
+                        <button
+                            class="rating-star"
+                            onclick="selectRating(1)"
+                            id="star1"
+                        >
+                            ★
+                        </button>
+
+                        <button
+                            class="rating-star"
+                            onclick="selectRating(2)"
+                            id="star2"
+                        >
+                            ★
+                        </button>
+
+                        <button
+                            class="rating-star"
+                            onclick="selectRating(3)"
+                            id="star3"
+                        >
+                            ★
+                        </button>
+
+                        <button
+                            class="rating-star"
+                            onclick="selectRating(4)"
+                            id="star4"
+                        >
+                            ★
+                        </button>
+
+                        <button
+                            class="rating-star"
+                            onclick="selectRating(5)"
+                            id="star5"
+                        >
+                            ★
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label for="feedbackMessage">
+                        YOUR FEEDBACK
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        id="feedbackMessage"
+                        placeholder="Write your feedback here..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="submit-row">
+
+                <button
+                    class="submit-btn"
+                    onclick="submitFeedback()"
+                >
+                    Submit Feedback
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- ================= CHAT BUBBLE ================= -->
+
+<button
+    class="chat-bubble"
+    id="chatBubble"
+    onclick="openChatPanel()"
+>
+    🤖
+</button>
+
+
+<div
+    class="chatbot-panel"
+    id="chatbotPanel"
+>
+
+    <div class="chat-header">
+
+        <div class="chat-header-left">
+
+            <div class="robot-icon">
+                🤖
+            </div>
+
+            <div class="chat-title">
+
+                <strong>
+                    AI College Companion
+                </strong>
+
+                <span>
+                    <i class="online-dot"></i>
+                    Online • Ready to help
+                </span>
+
+            </div>
+
+        </div>
+
+        <button
+            class="close-chat"
+            onclick="closeChatPanel()"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+    <div
+        class="chat-body"
+        id="chatBody"
+    >
+
+        <div class="bot-message">
+
+            👋 Hi! I'm your
+            <strong>AI College Companion.</strong>
+
+            I can help you understand the feedback categories,
+            submit feedback and choose a rating.
+
+        </div>
+
+    </div>
+
+
+    <div class="quick-buttons">
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('How do I give feedback?')"
+        >
+            How to Give
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('What can I give feedback about?')"
+        >
+            Categories
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('How do I rate something?')"
+        >
+            Rating
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('Why is feedback important?')"
+        >
+            Why Feedback
+        </button>
+
+    </div>
+
+
+    <div class="chat-footer">
+
+        <input
+            id="chatInput"
+            class="chat-input"
+            type="text"
+            placeholder="Ask your companion..."
+            onkeydown="handleChatKey(event)"
+        >
+
+        <button
+            class="send-btn"
+            onclick="sendChat()"
+        >
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MODAL ================= -->
+
+<div
+    class="modal"
+    id="feedbackModal"
+    onclick="closeModalOutside(event)"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-top">
+
+            <h3 id="modalTitle">
+                💬 Feedback Details
+            </h3>
+
+            <button
+                class="close-btn"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div
+            class="modal-content"
+            id="modalContent"
+        ></div>
+
+        <div class="modal-buttons">
+
+            <button
+                class="modal-btn modal-cancel"
+                onclick="closeModal()"
+            >
+                Close
+            </button>
+
+            <button
+                class="modal-btn modal-ok"
+                onclick="scrollToFeedbackForm(); closeModal();"
+            >
+                Give Feedback
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div
+    class="toast"
+    id="toast"
+>
+    Done
+</div>
+
+
+<script>
+
+/* ================= FEEDBACK DATA ================= */
+
+const feedbackData = [
+
+    {
+        id:"FB1",
+        title:"Academic Experience",
+        category:"Academics",
+        icon:"🎓",
+        rating:4.5,
+        description:"Share your thoughts about classes, curriculum, learning materials and academic support."
+    },
+
+    {
+        id:"FB2",
+        title:"Faculty & Teaching",
+        category:"Faculty",
+        icon:"👨‍🏫",
+        rating:4.6,
+        description:"Tell us about teaching quality, faculty interaction, guidance and classroom experience."
+    },
+
+    {
+        id:"FB3",
+        title:"Campus Facilities",
+        category:"Campus Facilities",
+        icon:"🏫",
+        rating:4.3,
+        description:"Give feedback about classrooms, laboratories, campus infrastructure and facilities."
+    },
+
+    {
+        id:"FB4",
+        title:"Placement Support",
+        category:"Placement",
+        icon:"💼",
+        rating:4.4,
+        description:"Share your experience about placement training, company visits and career support."
+    },
+
+    {
+        id:"FB5",
+        title:"Library Services",
+        category:"Library",
+        icon:"📚",
+        rating:4.2,
+        description:"Tell us about library resources, study spaces, books and digital learning resources."
+    },
+
+    {
+        id:"FB6",
+        title:"Student Services",
+        category:"Student Services",
+        icon:"🧑‍🎓",
+        rating:4.1,
+        description:"Share your experience with student support, administration and campus services."
+    }
+
+];
+
+
+/* ================= CLOCK ================= */
+
+function updateClock(){
+
+    const now = new Date();
+
+    let hours = now.getHours();
+
+    const minutes =
+        String(now.getMinutes()).padStart(2,"0");
+
+    const seconds =
+        String(now.getSeconds()).padStart(2,"0");
+
+    const ampm =
+        hours >= 12 ? "PM" : "AM";
+
+    hours = hours % 12 || 12;
+
+    document.getElementById("clock").textContent =
+        hours + ":" + minutes + ":" + seconds + " " + ampm;
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+
+/* ================= STATISTICS ================= */
+
+function calculateAverage(){
+
+    if(!feedbackData.length){
+        return 0;
+    }
+
+    const total =
+        feedbackData.reduce(
+            (sum,item) => sum + item.rating,
+            0
+        );
+
+    return (total / feedbackData.length).toFixed(1);
+}
+
+
+/* ================= CATEGORY FILTER ================= */
+
+function populateCategoryFilter(){
+
+    const select =
+        document.getElementById("categoryFilter");
+
+    const categories =
+        [...new Set(
+            feedbackData.map(item => item.category)
+        )];
+
+    categories.forEach(function(category){
+
+        const option =
+            document.createElement("option");
+
+        option.value = category;
+
+        option.textContent = category;
+
+        select.appendChild(option);
+
+    });
+}
+
+
+/* ================= OVERVIEW ================= */
+
+function renderOverview(){
+
+    document.getElementById("totalFeedback").textContent =
+        feedbackData.length;
+
+    document.getElementById("avgRating").textContent =
+        calculateAverage();
+
+    document.getElementById("statCategories").textContent =
+        feedbackData.length;
+
+    document.getElementById("heroTitle").textContent =
+        "Your voice helps us improve 🤝";
+
+}
+
+
+/* ================= STAR DISPLAY ================= */
+
+function createStars(rating){
+
+    const rounded =
+        Math.round(rating);
+
+    let stars = "";
+
+    for(let i = 1; i <= 5; i++){
+
+        if(i <= rounded){
+            stars += "★";
+        }else{
+            stars += "☆";
+        }
+
+    }
+
+    return stars;
+}
+
+
+/* ================= RENDER FEEDBACK ================= */
+
+function renderFeedback(){
+
+    const search =
+        document
+        .getElementById("feedbackSearch")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const category =
+        document.getElementById("categoryFilter").value;
+
+    const list =
+        document.getElementById("feedbackList");
+
+    let rows =
+        feedbackData.slice();
+
+
+    if(category !== "all"){
+
+        rows =
+            rows.filter(
+                item => item.category === category
+            );
+
+    }
+
+
+    if(search){
+
+        rows =
+            rows.filter(item =>
+                item.title.toLowerCase().includes(search) ||
+                item.category.toLowerCase().includes(search) ||
+                item.description.toLowerCase().includes(search)
+            );
+
+    }
+
+
+    list.innerHTML = "";
+
+
+    if(rows.length === 0){
+
+        list.innerHTML =
+            '<div class="empty-note">No feedback category found 🔍</div>';
+
+        return;
+
+    }
+
+
+    rows.forEach(function(item){
+
+        const card =
+            document.createElement("div");
+
+        card.className =
+            "feedback-card";
+
+        card.onclick = function(){
+
+            showFeedbackDetails(item.id);
+
+        };
+
+
+        card.innerHTML =
+
+            '<div class="feedback-top">' +
+
+                '<div class="feedback-icon">' +
+                    item.icon +
+                '</div>' +
+
+                '<div class="feedback-info">' +
+
+                    '<strong>' +
+                        item.title +
+                    '</strong>' +
+
+                    '<span>' +
+                        item.category +
+                    '</span>' +
+
+                '</div>' +
+
+                '<div class="feedback-rating">' +
+                    createStars(item.rating) +
+                '</div>' +
+
+            '</div>' +
+
+            '<div class="feedback-description">' +
+                item.description +
+            '</div>' +
+
+            '<div class="feedback-bottom">' +
+
+                '<span class="feedback-tag">' +
+                    item.category +
+                '</span>' +
+
+                '<span class="feedback-action">' +
+                    'Give Feedback →' +
+                '</span>' +
+
+            '</div>';
+
+
+        list.appendChild(card);
+
+    });
+
+}
+
+
+/* ================= SHOW FEEDBACK DETAILS ================= */
+
+function showFeedbackDetails(id){
+
+    const item =
+        feedbackData.find(
+            x => x.id === id
+        );
+
+    if(!item){
+        return;
+    }
+
+
+    openModal(
+
+        item.icon + " " + item.title,
+
+        "<p><strong>Category:</strong> " +
+            item.category +
+        "</p>" +
+
+        "<p><strong>Current Rating:</strong> " +
+            item.rating +
+            " / 5.0 ⭐</p>" +
+
+        "<p>" +
+            item.description +
+        "</p>" +
+
+        "<div style='margin-top:12px;padding:12px;border-radius:12px;background:#f4f2ff;color:#5d4fbe;font-size:11px;line-height:1.6;'>" +
+
+            "Your feedback helps the college understand what students need and improve services over time." +
+
+        "</div>"
+
+    );
+
+}
+
+
+/* ================= MODAL ================= */
+
+function openModal(title,html){
+
+    document.getElementById("modalTitle").textContent =
+        title;
+
+    document.getElementById("modalContent").innerHTML =
+        html;
+
+    document
+        .getElementById("feedbackModal")
+        .classList.add("show");
+
+}
+
+
+function closeModal(){
+
+    document
+        .getElementById("feedbackModal")
+        .classList.remove("show");
+
+}
+
+
+function closeModalOutside(event){
+
+    if(
+        event.target ===
+        document.getElementById("feedbackModal")
+    ){
+
+        closeModal();
+
+    }
+
+}
+
+
+/* ================= RATING ================= */
+
+let selectedRating = 0;
+
+
+function selectRating(rating){
+
+    selectedRating = rating;
+
+
+    for(let i = 1; i <= 5; i++){
+
+        const star =
+            document.getElementById("star" + i);
+
+        if(i <= rating){
+
+            star.classList.add("selected");
+
+        }else{
+
+            star.classList.remove("selected");
+
+        }
+
+    }
+
+
+    document.getElementById("yourRating").textContent =
+        rating + "/5";
+
+
+    showToast(
+        "You selected " + rating + " star" +
+        (rating === 1 ? "" : "s")
+    );
+
+}
+
+
+/* ================= SUBMIT FEEDBACK ================= */
+
+function submitFeedback(){
+
+    const category =
+        document.getElementById("feedbackCategory").value;
+
+    const message =
+        document.getElementById("feedbackMessage").value.trim();
+
+
+    if(!category){
+
+        showToast("Please select a category");
+
+        return;
+
+    }
+
+
+    if(selectedRating === 0){
+
+        showToast("Please select a rating");
+
+        return;
+
+    }
+
+
+    if(!message){
+
+        showToast("Please write your feedback");
+
+        return;
+
+    }
+
+
+    openModal(
+
+        "✅ Feedback Submitted",
+
+        "<p><strong>Category:</strong> " +
+            category +
+        "</p>" +
+
+        "<p><strong>Your Rating:</strong> " +
+            selectedRating +
+            " / 5.0 ⭐</p>" +
+
+        "<p><strong>Your Feedback:</strong></p>" +
+
+        "<div style='padding:12px;background:#f7f8fc;border-radius:12px;margin-top:8px;'>" +
+            escapeHtml(message) +
+        "</div>" +
+
+        "<div style='margin-top:12px;padding:11px;background:#f0fff7;border-radius:12px;color:#27875b;font-size:11px;'>" +
+            "Thank you for sharing your feedback. Your response has been recorded for this demo." +
+        "</div>"
+
+    );
+
+
+    document.getElementById("feedbackCategory").value = "";
+
+    document.getElementById("feedbackMessage").value = "";
+
+    selectedRating = 0;
+
+
+    for(let i = 1; i <= 5; i++){
+
+        document
+            .getElementById("star" + i)
+            .classList.remove("selected");
+
+    }
+
+
+    document.getElementById("yourRating").textContent =
+        "0";
+
+}
+
+
+/* ================= SCROLL TO FORM ================= */
+
+function scrollToFeedbackForm(){
+
+    const section =
+        document.getElementById("feedbackFormSection");
+
+    section.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+
+}
+
+
+/* ================= NOTIFICATIONS ================= */
+
+function showNotifications(){
+
+    openModal(
+
+        "🔔 Notifications",
+
+        "<p><strong>Feedback Center</strong></p>" +
+
+        "<p>💬 You can submit feedback about academics, faculty, campus facilities, placements, library and student services.</p>" +
+
+        "<p>⭐ Remember to select a rating before submitting.</p>" +
+
+        "<p>✅ Your feedback helps improve the student experience.</p>"
+
+    );
+
+}
+
+
+/* ================= TOAST ================= */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent =
+        message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toast._timer);
+
+    toast._timer =
+        setTimeout(
+            () => toast.classList.remove("show"),
+            2500
+        );
+
+}
+
+
+/* ================= CHATBOT ================= */
+
+function openChatPanel(){
+
+    document
+        .getElementById("chatbotPanel")
+        .classList.add("open");
+
+    document
+        .getElementById("chatBubble")
+        .classList.add("hide");
+
+}
+
+
+function closeChatPanel(){
+
+    document
+        .getElementById("chatbotPanel")
+        .classList.remove("open");
+
+    document
+        .getElementById("chatBubble")
+        .classList.remove("hide");
+
+}
+
+
+/* ================= QUICK CHAT ================= */
+
+function quickChat(text){
+
+    document.getElementById("chatInput").value =
+        text;
+
+    sendChat();
+
+}
+
+
+/* ================= ADD CHAT MESSAGE ================= */
+
+function addMessage(cls,html){
+
+    const body =
+        document.getElementById("chatBody");
+
+    const msg =
+        document.createElement("div");
+
+    msg.className =
+        cls;
+
+    msg.innerHTML =
+        html;
+
+    body.appendChild(msg);
+
+    body.scrollTop =
+        body.scrollHeight;
+
+    return msg;
+
+}
+
+
+/* ================= BOT REPLY ================= */
+
+function botReply(text){
+
+    const lower =
+        text.toLowerCase();
+
+
+    if(
+        /^(hi|hello|hey|hii|yo)\b/.test(lower)
+    ){
+
+        return "👋 Hi! I can help you with feedback categories, ratings and submitting feedback.";
+
+    }
+
+
+    if(
+        lower.includes("how") &&
+        (
+            lower.includes("give") ||
+            lower.includes("submit")
+        )
+    ){
+
+        return "💬 Choose a feedback category, select your rating, write your comments and click Submit Feedback.";
+
+    }
+
+
+    if(
+        lower.includes("category") ||
+        lower.includes("categories") ||
+        lower.includes("what can")
+    ){
+
+        return "📋 You can give feedback about Academics, Faculty, Campus Facilities, Placement, Library and Student Services.";
+
+    }
+
+
+    if(
+        lower.includes("rating") ||
+        lower.includes("star")
+    ){
+
+        return "⭐ Select between 1 and 5 stars. Five stars represents the highest rating.";
+
+    }
+
+
+    if(
+        lower.includes("important") ||
+        lower.includes("why feedback")
+    ){
+
+        return "🤝 Feedback helps the college understand student experiences and identify areas that can be improved.";
+
+    }
+
+
+    if(
+        lower.includes("academic")
+    ){
+
+        return "🎓 Academic feedback can cover classes, curriculum, learning materials, assignments and academic support.";
+
+    }
+
+
+    if(
+        lower.includes("faculty") ||
+        lower.includes("teacher")
+    ){
+
+        return "👨‍🏫 Faculty feedback can cover teaching quality, interaction, guidance and classroom experience.";
+
+    }
+
+
+    if(
+        lower.includes("campus") ||
+        lower.includes("facility")
+    ){
+
+        return "🏫 Campus feedback can cover classrooms, laboratories, infrastructure and other facilities.";
+
+    }
+
+
+    if(
+        lower.includes("placement")
+    ){
+
+        return "💼 Placement feedback can cover training, company visits, career guidance and placement support.";
+
+    }
+
+
+    if(
+        lower.includes("thank")
+    ){
+
+        return "😊 You're welcome! I'm always here to help.";
+
+    }
+
+
+    return "😊 I can help with feedback categories, ratings, submitting feedback and explaining why student feedback is useful.";
+
+}
+
+
+/* ================= SEND CHAT ================= */
+
+function sendChat(){
+
+    const input =
+        document.getElementById("chatInput");
+
+    const text =
+        input.value.trim();
+
+
+    if(!text){
+        return;
+    }
+
+
+    addMessage(
+        "user-message",
+        escapeHtml(text)
+    );
+
+
+    input.value = "";
+
+
+    const typing =
+        addMessage(
+            "typing",
+            "<i></i><i></i><i></i>"
+        );
+
+
+    setTimeout(function(){
+
+        typing.remove();
+
+        addMessage(
+            "bot-message",
+            botReply(text)
+        );
+
+    },600);
+
+}
+
+
+function handleChatKey(event){
+
+    if(event.key === "Enter"){
+
+        sendChat();
+
+    }
+
+}
+
+
+/* ================= ESCAPE HTML ================= */
+
+function escapeHtml(str){
+
+    return str
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+/* ================= LOGOUT ================= */
+
+function confirmLogout(){
+
+    return confirm(
+        "Are you sure you want to logout?"
+    );
+
+}
+
+
+/* ================= ESCAPE KEY ================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Escape"){
+
+            closeModal();
+
+            closeChatPanel();
+
+        }
+
+    }
+);
+
+
+/* ================= INITIALIZE ================= */
+
+populateCategoryFilter();
+
+renderOverview();
+
+renderFeedback();
+
+
+setTimeout(function(){
+
+    addMessage(
+        "bot-message",
+        "There are <strong>" +
+        feedbackData.length +
+        "</strong> feedback categories available. Tap the bubble anytime if you need help. 🤝"
+    );
+
+},1200);
+
+</script>
+
+<script src="../js/api-base.js"></script>
+<script src="../js/cc-session.js"></script>
+<script src="../js/admin-edit.js"></script>
+<script src="../js/chatbot.js"></script>
+</body>
+</html>

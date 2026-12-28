@@ -1,0 +1,3152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect | Settings</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:#f4f6ff;
+    color:#17203a;
+    overflow:hidden;
+}
+
+button,input,select{
+    font-family:inherit;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:268px;
+    min-width:268px;
+    background:linear-gradient(180deg,#172a70 0%,#28237d 48%,#5520a7 100%);
+    color:white;
+    overflow-y:auto;
+    overflow-x:hidden;
+    z-index:1000;
+    padding-bottom:20px;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(255,255,255,.25) transparent;
+}
+
+.brand{
+    height:120px;
+    display:flex;
+    align-items:center;
+    padding:22px 18px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.logo-box{
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    background:linear-gradient(135deg,#24b8ff,#7144f5);
+    box-shadow:0 10px 25px rgba(0,0,0,.20);
+}
+
+.brand-text{
+    margin-left:13px;
+}
+
+.brand-title{
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
+
+.brand-subtitle{
+    font-size:12px;
+    opacity:.72;
+    margin-top:3px;
+}
+
+.menu{
+    padding:25px 14px;
+}
+
+.menu-title{
+    font-size:12px;
+    font-weight:700;
+    color:rgba(255,255,255,.52);
+    letter-spacing:1px;
+    padding:0 11px 10px;
+}
+
+.menu-section{
+    margin-top:20px;
+}
+
+.nav-item{
+    width:100%;
+    display:flex;
+    align-items:center;
+    min-height:49px;
+    padding:0 14px;
+    margin:5px 0;
+    border-radius:13px;
+    color:rgba(255,255,255,.84);
+    text-decoration:none;
+    transition:transform .2s ease,background .2s ease,color .2s ease;
+}
+
+.nav-item:hover{
+    background:rgba(255,255,255,.12);
+    color:white;
+    transform:translateX(3px);
+}
+
+.nav-item.active{
+    color:white;
+    background:linear-gradient(90deg,#22b9f5,#6942f4);
+    box-shadow:0 9px 22px rgba(0,0,0,.18);
+}
+
+.nav-icon{
+    width:31px;
+    font-size:20px;
+    text-align:center;
+    margin-right:10px;
+}
+
+.nav-text{
+    font-size:15px;
+    font-weight:650;
+}
+
+.logout{
+    margin-top:14px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,.13);
+}
+
+/* ================= MAIN AREA ================= */
+
+.main-area{
+    margin-left:268px;
+    width:auto;
+    height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    background:linear-gradient(180deg,#f8f9ff,#eef1fb);
+}
+
+.top-header{
+    height:120px;
+    background:rgba(255,255,255,.96);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 28px;
+    border-bottom:1px solid #e9ebf5;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.header-left h1{
+    font-size:30px;
+    line-height:1.05;
+    font-weight:800;
+}
+
+.header-left p{
+    margin-top:7px;
+    color:#8990a7;
+    font-size:14px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.time-box{
+    font-size:18px;
+    font-weight:750;
+    color:#59617d;
+}
+
+.notification{
+    width:48px;
+    height:48px;
+    background:#fff;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    box-shadow:0 5px 18px rgba(40,35,100,.10);
+    position:relative;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.notification:hover{
+    transform:scale(1.06);
+}
+
+.notification::after{
+    content:"";
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#ff4f8b;
+    position:absolute;
+    top:7px;
+    right:8px;
+}
+
+.profile-mini{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.profile-circle{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#25b8ee,#466cf1);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:800;
+}
+
+.profile-info strong{
+    display:block;
+    font-size:15px;
+}
+
+.profile-info span{
+    display:block;
+    color:#8d93a8;
+    font-size:12px;
+}
+
+/* ================= PAGE ================= */
+
+.page-content{
+    padding:20px 24px 35px;
+    width:100%;
+}
+
+.page-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.page-heading h2{
+    font-size:24px;
+    font-weight:800;
+}
+
+.page-heading p{
+    margin-top:6px;
+    color:#8990a7;
+    font-size:13px;
+}
+
+.heading-btn{
+    border:none;
+    border-radius:11px;
+    padding:11px 16px;
+    color:white;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    box-shadow:0 8px 20px rgba(85,50,190,.25);
+    transition:.2s;
+}
+
+.heading-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* ================= HERO ================= */
+
+.settings-hero{
+    width:100%;
+    min-height:190px;
+    border-radius:20px;
+    padding:28px 32px;
+    color:white;
+    background:linear-gradient(120deg,#19398d,#4828c8 55%,#7738dd);
+    box-shadow:0 14px 35px rgba(55,44,150,.20);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.settings-hero::before{
+    content:"";
+    position:absolute;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    right:-80px;
+    top:-110px;
+    background:rgba(255,255,255,.08);
+}
+
+.settings-hero::after{
+    content:"";
+    position:absolute;
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    right:150px;
+    bottom:-100px;
+    background:rgba(255,255,255,.05);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero-content h3{
+    font-size:23px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.hero-content p{
+    font-size:12px;
+    color:rgba(255,255,255,.76);
+    max-width:560px;
+    line-height:1.7;
+}
+
+.hero-action{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.stat-box{
+    min-width:115px;
+    padding:17px 20px;
+    border-radius:15px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.15);
+    text-align:center;
+    backdrop-filter:blur(5px);
+}
+
+.stat-box strong{
+    display:block;
+    font-size:27px;
+    font-weight:800;
+}
+
+.stat-box span{
+    display:block;
+    font-size:10px;
+    margin-top:4px;
+    color:rgba(255,255,255,.72);
+}
+
+/* ================= SUMMARY ================= */
+
+.summary-grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+    margin-bottom:20px;
+}
+
+.summary-card{
+    background:white;
+    border:1px solid #e9ebf5;
+    border-radius:17px;
+    padding:18px;
+    min-height:120px;
+    box-shadow:0 8px 25px rgba(40,35,100,.06);
+    transition:.2s;
+    cursor:pointer;
+}
+
+.summary-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 35px rgba(40,35,100,.12);
+}
+
+.summary-top{
+    display:flex;
+    justify-content:space-between;
+}
+
+.summary-title{
+    color:#7f88a5;
+    font-size:12px;
+    font-weight:700;
+}
+
+.summary-icon{
+    width:43px;
+    height:43px;
+    border-radius:13px;
+    background:#f0f3ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+}
+
+.summary-number{
+    font-size:27px;
+    font-weight:800;
+    margin-top:9px;
+    color:#3063df;
+}
+
+.summary-small{
+    color:#9aa2b9;
+    font-size:10px;
+    margin-top:2px;
+}
+
+/* ================= SETTINGS GRID ================= */
+
+.settings-layout{
+    display:grid;
+    grid-template-columns:1.35fr .9fr;
+    gap:20px;
+    align-items:start;
+}
+
+.content-card{
+    background:white;
+    border:1px solid #e9ebf5;
+    border-radius:17px;
+    padding:20px;
+    box-shadow:0 8px 25px rgba(40,35,100,.06);
+    margin-bottom:20px;
+}
+
+.card-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:17px;
+    gap:10px;
+}
+
+.card-heading h3{
+    font-size:17px;
+}
+
+.card-heading p{
+    color:#9aa2b9;
+    font-size:10px;
+    margin-top:4px;
+}
+
+/* SETTINGS ROW */
+
+.setting-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding:16px 0;
+    border-bottom:1px solid #eef0f6;
+}
+
+.setting-row:last-child{
+    border-bottom:none;
+}
+
+.setting-left{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    min-width:0;
+}
+
+.setting-icon{
+    width:45px;
+    height:45px;
+    border-radius:13px;
+    background:#f0f3ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+    flex-shrink:0;
+}
+
+.setting-info{
+    min-width:0;
+}
+
+.setting-info strong{
+    display:block;
+    color:#2d3550;
+    font-size:13px;
+}
+
+.setting-info span{
+    display:block;
+    margin-top:4px;
+    color:#9aa2b9;
+    font-size:10px;
+    line-height:1.5;
+}
+
+/* TOGGLE */
+
+.switch{
+    position:relative;
+    width:48px;
+    height:26px;
+    flex-shrink:0;
+}
+
+.switch input{
+    opacity:0;
+    width:0;
+    height:0;
+}
+
+.slider{
+    position:absolute;
+    inset:0;
+    background:#d9ddea;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.slider::before{
+    content:"";
+    position:absolute;
+    width:20px;
+    height:20px;
+    left:3px;
+    top:3px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 2px 5px rgba(0,0,0,.18);
+    transition:.25s;
+}
+
+.switch input:checked + .slider{
+    background:linear-gradient(135deg,#6543e8,#843de0);
+}
+
+.switch input:checked + .slider::before{
+    transform:translateX(22px);
+}
+
+/* SELECT */
+
+.setting-select{
+    height:38px;
+    min-width:135px;
+    border:1px solid #e1e4ef;
+    border-radius:10px;
+    padding:0 10px;
+    color:#68728d;
+    background:white;
+    outline:none;
+    font-size:11px;
+    cursor:pointer;
+}
+
+.setting-select:focus{
+    border-color:#a99bf0;
+}
+
+/* PROFILE SETTINGS */
+
+.profile-box{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:16px;
+    background:#fafbff;
+    border:1px solid #eceef5;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.profile-big{
+    width:58px;
+    height:58px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#25b8ee,#7144f5);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:23px;
+    font-weight:800;
+}
+
+.profile-details strong{
+    display:block;
+    font-size:15px;
+    color:#27304b;
+}
+
+.profile-details span{
+    display:block;
+    color:#9aa2b9;
+    font-size:10px;
+    margin-top:4px;
+}
+
+.account-item{
+    padding:13px 0;
+    border-bottom:1px solid #eef0f6;
+}
+
+.account-item:last-child{
+    border-bottom:none;
+}
+
+.account-label{
+    font-size:10px;
+    color:#9299ae;
+    font-weight:700;
+    text-transform:uppercase;
+}
+
+.account-value{
+    font-size:12px;
+    color:#39425e;
+    font-weight:650;
+    margin-top:4px;
+}
+
+/* BUTTONS */
+
+.action-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:9px;
+    margin-top:18px;
+}
+
+.action-btn{
+    border:none;
+    border-radius:10px;
+    padding:10px 15px;
+    cursor:pointer;
+    font-size:11px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.action-btn:hover{
+    transform:translateY(-2px);
+}
+
+.reset-btn{
+    background:#f0f2fa;
+    color:#68728d;
+}
+
+.save-btn{
+    color:white;
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    box-shadow:0 7px 18px rgba(85,50,190,.22);
+}
+
+/* DANGER CARD */
+
+.danger-card{
+    border:1px solid #f0dce2;
+    background:#fffafb;
+}
+
+.danger-title{
+    color:#d34d6f;
+}
+
+.danger-text{
+    color:#9b7b84;
+    font-size:10px;
+    line-height:1.6;
+    margin-top:7px;
+}
+
+.danger-btn{
+    margin-top:13px;
+    border:none;
+    border-radius:9px;
+    padding:9px 13px;
+    background:#fff0f3;
+    color:#d34d6f;
+    font-size:10px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* ================= CHATBOT ================= */
+
+.chat-bubble{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#6543e8,#a855f7);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    color:white;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 12px 30px rgba(101,67,232,.45);
+    z-index:9998;
+    transition:transform .2s ease;
+}
+
+.chat-bubble:hover{
+    transform:scale(1.08);
+}
+
+.chat-bubble::after{
+    content:"";
+    position:absolute;
+    top:4px;
+    right:4px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#ff4f8b;
+    border:2px solid white;
+}
+
+.chat-bubble.hide{
+    display:none;
+}
+
+.chatbot-panel{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:320px;
+    height:460px;
+    background:white;
+    border-radius:22px;
+    border:1px solid #e5e6f2;
+    box-shadow:0 20px 55px rgba(40,35,100,.25);
+    z-index:9999;
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    animation:panelIn .2s ease;
+}
+
+.chatbot-panel.open{
+    display:flex;
+}
+
+@keyframes panelIn{
+    from{
+        opacity:0;
+        transform:translateY(20px) scale(.96);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.chat-header{
+    min-height:70px;
+    flex-shrink:0;
+    padding:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:white;
+    background:linear-gradient(135deg,#29277d,#7137d8);
+}
+
+.chat-header-left{
+    display:flex;
+    align-items:center;
+}
+
+.robot-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:rgba(255,255,255,.15);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    margin-right:10px;
+}
+
+.chat-title strong{
+    display:block;
+    font-size:14px;
+}
+
+.chat-title span{
+    display:block;
+    font-size:9px;
+    margin-top:2px;
+    color:rgba(255,255,255,.78);
+}
+
+.online-dot{
+    display:inline-block;
+    width:7px;
+    height:7px;
+    background:#57e6a3;
+    border-radius:50%;
+    margin-right:4px;
+}
+
+.close-chat{
+    width:30px;
+    height:30px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.chat-body{
+    flex:1;
+    min-height:0;
+    padding:14px;
+    overflow-y:auto;
+    background:linear-gradient(180deg,#fafbff,#f4f5fb);
+}
+
+.bot-message{
+    background:white;
+    border:1px solid #e7e9f3;
+    border-radius:14px;
+    padding:11px;
+    margin-bottom:9px;
+    color:#65708d;
+    font-size:11px;
+    line-height:1.55;
+    box-shadow:0 5px 15px rgba(40,35,100,.04);
+}
+
+.user-message{
+    background:linear-gradient(135deg,#6241e8,#7b3ee0);
+    color:white;
+    padding:9px 12px;
+    border-radius:14px 14px 4px 14px;
+    margin:8px 0 8px 25px;
+    font-size:11px;
+    line-height:1.5;
+}
+
+.typing{
+    display:flex;
+    gap:4px;
+    width:52px;
+    padding:12px;
+    background:white;
+    border:1px solid #e7e9f3;
+    border-radius:14px;
+    margin-bottom:9px;
+}
+
+.typing i{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#b9bed4;
+    animation:blink 1s infinite;
+}
+
+.typing i:nth-child(2){
+    animation-delay:.2s;
+}
+
+.typing i:nth-child(3){
+    animation-delay:.4s;
+}
+
+@keyframes blink{
+    0%,100%{opacity:.3;}
+    50%{opacity:1;}
+}
+
+.quick-buttons{
+    display:flex;
+    gap:5px;
+    flex-wrap:wrap;
+    padding:8px 12px;
+    background:white;
+    border-top:1px solid #eceef5;
+}
+
+.quick-btn{
+    border:1px solid #e0e3f0;
+    background:white;
+    color:#6b54d9;
+    border-radius:20px;
+    padding:6px 9px;
+    font-size:9px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.quick-btn:hover{
+    background:#f0edff;
+}
+
+.chat-footer{
+    flex-shrink:0;
+    padding:10px;
+    background:white;
+    border-top:1px solid #eceef5;
+    display:flex;
+    gap:7px;
+}
+
+.chat-input{
+    flex:1;
+    min-width:0;
+    height:38px;
+    border:1px solid #e1e4ef;
+    border-radius:12px;
+    outline:none;
+    padding:0 11px;
+    font-size:11px;
+    color:#555e78;
+}
+
+.chat-input:focus{
+    border-color:#a99bf0;
+}
+
+.send-btn{
+    width:38px;
+    height:38px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    cursor:pointer;
+    font-size:16px;
+    transition:.2s;
+}
+
+.send-btn:hover{
+    transform:scale(1.05);
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(20,25,65,.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:30000;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:min(470px,95%);
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 25px 70px rgba(20,25,70,.25);
+    animation:modalIn .2s ease;
+}
+
+@keyframes modalIn{
+    from{
+        opacity:0;
+        transform:translateY(15px) scale(.97);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.modal-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+}
+
+.modal-top h3{
+    font-size:19px;
+}
+
+.close-btn{
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:#f0f2fa;
+    color:#68728d;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.modal-content{
+    color:#68728d;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:18px;
+}
+
+.modal-btn{
+    border:none;
+    border-radius:10px;
+    padding:10px 15px;
+    cursor:pointer;
+    font-size:11px;
+    font-weight:700;
+}
+
+.modal-cancel{
+    background:#f0f2fa;
+    color:#68728d;
+}
+
+.modal-ok{
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    color:white;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    transform:translateX(-50%) translateY(20px);
+    background:#29277d;
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    font-size:12px;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    z-index:40000;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1150px){
+
+    .sidebar{
+        width:230px;
+        min-width:230px;
+    }
+
+    .main-area{
+        margin-left:230px;
+    }
+
+    .summary-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .settings-layout{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        width:80px;
+        min-width:80px;
+    }
+
+    .brand{
+        justify-content:center;
+        padding:15px;
+    }
+
+    .brand-text,
+    .menu-title,
+    .nav-text{
+        display:none;
+    }
+
+    .nav-item{
+        justify-content:center;
+        padding:0;
+    }
+
+    .nav-icon{
+        margin:0;
+    }
+
+    .main-area{
+        margin-left:80px;
+    }
+
+    .summary-grid{
+        grid-template-columns:1fr;
+    }
+
+    .settings-hero{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+    }
+
+    .setting-row{
+        align-items:flex-start;
+    }
+
+    .setting-left{
+        align-items:flex-start;
+    }
+
+    .chatbot-panel{
+        width:92vw;
+        right:4vw;
+        left:4vw;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="logo-box">🎓</div>
+
+        <div class="brand-text">
+            <div class="brand-title">CampusConnect</div>
+            <div class="brand-subtitle">AI College Companion</div>
+        </div>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a class="nav-item" href="../dashboard.html">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+        <a class="nav-item" href="courses.html">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Courses</span>
+        </a>
+
+        <a class="nav-item" href="timetable.html">
+            <span class="nav-icon">🗓️</span>
+            <span class="nav-text">Timetable</span>
+        </a>
+
+        <a class="nav-item" href="assignments.html">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Assignments</span>
+        </a>
+
+        <a class="nav-item" href="attendance.html">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Attendance</span>
+        </a>
+
+        <a class="nav-item" href="academics.html">
+            <span class="nav-icon">🎓</span>
+            <span class="nav-text">Academics</span>
+        </a>
+
+        <a class="nav-item" href="faculty.html">
+            <span class="nav-icon">👨‍🏫</span>
+            <span class="nav-text">Faculty</span>
+        </a>
+
+        <div class="menu-section">
+
+            <div class="menu-title">CAREER</div>
+
+            <a class="nav-item" href="placement.html">
+                <span class="nav-icon">💼</span>
+                <span class="nav-text">Placement</span>
+            </a>
+
+            <a class="nav-item" href="results.html">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Results</span>
+            </a>
+
+        </div>
+
+        <div class="menu-section">
+
+            <div class="menu-title">CAMPUS</div>
+
+            <a class="nav-item" href="documents.html">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Documents</span>
+            </a>
+
+            <a class="nav-item" href="complaints.html">
+                <span class="nav-icon">📢</span>
+                <span class="nav-text">Complaints</span>
+            </a>
+
+            <a class="nav-item" href="feedback.html">
+                <span class="nav-icon">💬</span>
+                <span class="nav-text">Feedback</span>
+            </a>
+
+            <a class="nav-item" href="lost_found.html">
+                <span class="nav-icon">🔎</span>
+                <span class="nav-text">Lost &amp; Found</span>
+            </a>
+
+            <a class="nav-item" href="campus.html">
+                <span class="nav-icon">🏫</span>
+                <span class="nav-text">Campus</span>
+            </a>
+
+            <a class="nav-item" href="events.html">
+                <span class="nav-icon">🎉</span>
+                <span class="nav-text">Events</span>
+            </a>
+
+            <a class="nav-item" href="exams.html">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Exams</span>
+            </a>
+
+            <a class="nav-item" href="notifications.html">
+                <span class="nav-icon">🔔</span>
+                <span class="nav-text">Notifications</span>
+            </a>
+
+        </div>
+
+        <div class="menu-section">
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <a class="nav-item" href="profile.html">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">Profile</span>
+            </a>
+
+            <a class="nav-item active" href="settings.html">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+            <div class="logout">
+
+                <a class="nav-item" href="../index.html" onclick="return confirmLogout()">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- ================= MAIN AREA ================= -->
+
+<main class="main-area">
+
+    <header class="top-header">
+
+        <div class="header-left">
+
+            <h1>Account<br>Settings</h1>
+
+            <p>Manage your preferences and CampusConnect experience</p>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="time-box" id="clock">
+                6:00 PM
+            </div>
+
+            <div class="notification" onclick="showNotifications()">
+                🔔
+            </div>
+
+            <div class="profile-mini">
+
+                <div class="profile-circle">
+                    P
+                </div>
+
+                <div class="profile-info">
+                    <strong>Student</strong>
+                    <span>BCA • 5th Sem</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="page-content">
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+
+                <h2>⚙️ Settings Overview</h2>
+
+                <p>
+                    Customize notifications, appearance, privacy and your account preferences.
+                </p>
+
+            </div>
+
+            <button class="heading-btn" onclick="saveSettings()">
+                Save Settings
+            </button>
+
+        </div>
+
+
+        <!-- HERO -->
+
+        <section class="settings-hero">
+
+            <div class="hero-content">
+
+                <h3 id="heroTitle">
+                    Make CampusConnect work for you ⚙️
+                </h3>
+
+                <p id="heroText">
+                    Manage your notifications, appearance, privacy and study preferences
+                    from one place. Your settings are saved locally on this device.
+                </p>
+
+            </div>
+
+            <div class="hero-action">
+
+                <div class="stat-box">
+                    <strong id="enabledCount">4</strong>
+                    <span>Settings Enabled</span>
+                </div>
+
+                <div class="stat-box">
+                    <strong id="themeValue">Light</strong>
+                    <span>Appearance</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card" onclick="focusSection('notificationsCard')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        NOTIFICATIONS
+                    </div>
+
+                    <div class="summary-icon">
+                        🔔
+                    </div>
+
+                </div>
+
+                <div class="summary-number" id="notificationStatus">
+                    ON
+                </div>
+
+                <div class="summary-small">
+                    App notifications
+                </div>
+
+            </div>
+
+
+            <div class="summary-card" onclick="focusSection('appearanceCard')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        APPEARANCE
+                    </div>
+
+                    <div class="summary-icon">
+                        🎨
+                    </div>
+
+                </div>
+
+                <div class="summary-number" id="appearanceStatus">
+                    Light
+                </div>
+
+                <div class="summary-small">
+                    Current theme
+                </div>
+
+            </div>
+
+
+            <div class="summary-card" onclick="focusSection('privacyCard')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        PRIVACY
+                    </div>
+
+                    <div class="summary-icon">
+                        🔒
+                    </div>
+
+                </div>
+
+                <div class="summary-number" id="privacyStatus">
+                    Secure
+                </div>
+
+                <div class="summary-small">
+                    Account privacy
+                </div>
+
+            </div>
+
+
+            <div class="summary-card" onclick="showToast('Settings are saved locally on this device')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        SAVED
+                    </div>
+
+                    <div class="summary-icon">
+                        ✅
+                    </div>
+
+                </div>
+
+                <div class="summary-number" id="saveStatus">
+                    Ready
+                </div>
+
+                <div class="summary-small">
+                    Preferences status
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS CONTENT -->
+
+        <div class="settings-layout">
+
+            <!-- LEFT COLUMN -->
+
+            <div>
+
+                <!-- NOTIFICATIONS -->
+
+                <section class="content-card" id="notificationsCard">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>🔔 Notification Preferences</h3>
+
+                            <p>
+                                Choose which updates you want to receive.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-left">
+
+                            <div class="setting-icon">
+                                🔔
+                            </div>
+
+                            <div class="setting-info">
+
+                                <strong>Push Notifications</strong>
+
+                                <span>
+                                    Receive important CampusConnect updates and alerts.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="pushNotifications"
+                                checked
+                                onchange="updateSettingsPreview()"
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-left">
+
+                            <div class="setting-icon">
+                                📚
+                            </div>
+
+                            <div class="setting-info">
+
+                                <strong>Assignment Reminders</strong>
+
+                                <span>
+                                    Get reminders about upcoming assignments.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="assignmentReminders"
+                                checked
+                                onchange="updateSettingsPreview()"
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-left">
+
+                            <div class="setting-icon">
+                                📋
+                            </div>
+
+                            <div class="setting-info">
+
+                                <strong>Exam Reminders</strong>
+
+                                <span>
+                                    Receive notifications before scheduled exams.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="examReminders"
+                                checked
+                                onchange="updateSettingsPreview()"
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-left">
+
+                            <div class="setting-icon">
+                                📢
+                            </div>
+
+                            <div class="setting-info">
+
+                                <strong>Campus Announcements</strong>
+
+                                <span>
+                                    Stay updated with important college announcements.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="campusAnnouncements"
+                                checked
+                                onchange="updateSettingsPreview()"
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+
+                <!-- APPEARANCE -->
+
+                <section class="content-card" id="appearanceCard">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>🎨 Appearance</h3>
+
+                            <p>
+                                Personalize how CampusConnect looks.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-left">
+
+                            <div class="setting-icon">
+                                🌓
+                            </div>
+
+                            <div class="setting-info">
+
+                                <strong>Theme</strong>
+
+                                <span>
+                                    Select your preferred interface appearance.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <select
+                            class="setting-select"
+                            id="themeSelect"
+                            onchange="updateTheme()"
+                        >
+
+                            <option value="light">
+                                Light
+                            </option>
+
+                            <option value="dark">
+                                Dark
+                            </option>
+
+                            <option value="system">
+                                System
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-left">
+
+                            <div class="setting-icon">
+                                🔤
+                            </div>
+
+                            <div class="setting-info">
+
+                                <strong>Font Size</strong>
+
+                                <span>
+                                    Adjust the text size across the portal.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <select
+                            class="setting-select"
+                            id="fontSizeSelect"
+                            onchange="updateFontSize()"
+                        >
+
+                            <option value="normal">
+                                Normal
+                            </option>
+
+                            <option value="large">
+                                Large
+                            </option>
+
+                            <option value="small">
+                                Small
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STUDY PREFERENCES -->
+
+                <section class="content-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>🎓 Study Preferences</h3>
+
+                            <p>
+                                Configure your academic experience.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-left">
+
+                            <div class="setting-icon">
+                                📅
+                            </div>
+
+                            <div class="setting-info">
+
+                                <strong>Week Starts On</strong>
+
+                                <span>
+                                    Select the first day shown in your timetable.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <select class="setting-select" id="weekStart">
+
+                            <option value="monday">
+                                Monday
+                            </option>
+
+                            <option value="sunday">
+                                Sunday
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-left">
+
+                            <div class="setting-icon">
+                                ⏰
+                            </div>
+
+                            <div class="setting-info">
+
+                                <strong>Reminder Time</strong>
+
+                                <span>
+                                    Default time for academic reminders.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <select class="setting-select" id="reminderTime">
+
+                            <option value="1">
+                                1 Hour Before
+                            </option>
+
+                            <option value="3">
+                                3 Hours Before
+                            </option>
+
+                            <option value="12">
+                                12 Hours Before
+                            </option>
+
+                            <option value="24">
+                                1 Day Before
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN -->
+
+            <div>
+
+                <!-- PROFILE -->
+
+                <section class="content-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>👤 Account</h3>
+
+                            <p>
+                                Your CampusConnect account information.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-box">
+
+                        <div class="profile-big">
+                            P
+                        </div>
+
+                        <div class="profile-details">
+
+                            <strong>Student</strong>
+
+                            <span>
+                                BCA • 5th Semester
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-item">
+
+                        <div class="account-label">
+                            Student ID
+                        </div>
+
+                        <div class="account-value">
+                            CC-BCA-2026
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-item">
+
+                        <div class="account-label">
+                            Email
+                        </div>
+
+                        <div class="account-value">
+                            Not provided
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-item">
+
+                        <div class="account-label">
+                            Phone
+                        </div>
+
+                        <div class="account-value">
+                            Not provided
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-item">
+
+                        <div class="account-label">
+                            Program
+                        </div>
+
+                        <div class="account-value">
+                            Bachelor of Computer Applications
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-item">
+
+                        <div class="account-label">
+                            Current Semester
+                        </div>
+
+                        <div class="account-value">
+                            5th Semester
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PRIVACY -->
+
+                <section class="content-card" id="privacyCard">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>🔒 Privacy &amp; Security</h3>
+
+                            <p>
+                                Control your account privacy preferences.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-left">
+
+                            <div class="setting-icon">
+                                👁️
+                            </div>
+
+                            <div class="setting-info">
+
+                                <strong>Profile Visibility</strong>
+
+                                <span>
+                                    Allow other students to view basic profile information.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="profileVisibility"
+                                checked
+                                onchange="updateSettingsPreview()"
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-left">
+
+                            <div class="setting-icon">
+                                🛡️
+                            </div>
+
+                            <div class="setting-info">
+
+                                <strong>Secure Session</strong>
+
+                                <span>
+                                    Keep your session protected while using CampusConnect.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="secureSession"
+                                checked
+                                onchange="updateSettingsPreview()"
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DANGER -->
+
+                <section class="content-card danger-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3 class="danger-title">
+                                ⚠️ Account Actions
+                            </h3>
+
+                            <p>
+                                Manage actions that affect your current session.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="danger-text">
+
+                        Logging out will end your current CampusConnect session
+                        on this device.
+
+                    </div>
+
+
+                    <button
+                        class="danger-btn"
+                        onclick="logoutFromSettings()"
+                    >
+                        Logout From This Device
+                    </button>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- SAVE BUTTONS -->
+
+        <section class="content-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <h3>💾 Save Preferences</h3>
+
+                    <p>
+                        Save your current settings for your next CampusConnect visit.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="action-buttons">
+
+                <button
+                    class="action-btn reset-btn"
+                    onclick="resetSettings()"
+                >
+                    Reset
+                </button>
+
+                <button
+                    class="action-btn save-btn"
+                    onclick="saveSettings()"
+                >
+                    Save Settings
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- ================= CHATBOT ================= -->
+
+<button
+    class="chat-bubble"
+    id="chatBubble"
+    onclick="openChatPanel()"
+>
+    🤖
+</button>
+
+
+<div
+    class="chatbot-panel"
+    id="chatbotPanel"
+>
+
+    <div class="chat-header">
+
+        <div class="chat-header-left">
+
+            <div class="robot-icon">
+                🤖
+            </div>
+
+            <div class="chat-title">
+
+                <strong>
+                    AI College Companion
+                </strong>
+
+                <span>
+                    <i class="online-dot"></i>
+                    Online • Ready to help
+                </span>
+
+            </div>
+
+        </div>
+
+        <button
+            class="close-chat"
+            onclick="closeChatPanel()"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+    <div
+        class="chat-body"
+        id="chatBody"
+    >
+
+        <div class="bot-message">
+
+            👋 Hi! I'm your
+            <strong>AI College Companion.</strong>
+
+            I can help you understand your CampusConnect settings,
+            notifications, appearance and privacy options.
+
+        </div>
+
+    </div>
+
+
+    <div class="quick-buttons">
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('How do I change notifications?')"
+        >
+            Notifications
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('How do I change the theme?')"
+        >
+            Theme
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('Tell me about privacy settings')"
+        >
+            Privacy
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('How do I save settings?')"
+        >
+            Save Settings
+        </button>
+
+    </div>
+
+
+    <div class="chat-footer">
+
+        <input
+            id="chatInput"
+            class="chat-input"
+            type="text"
+            placeholder="Ask your companion..."
+            onkeydown="handleChatKey(event)"
+        >
+
+        <button
+            class="send-btn"
+            onclick="sendChat()"
+        >
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MODAL ================= -->
+
+<div
+    class="modal"
+    id="settingsModal"
+    onclick="closeModalOutside(event)"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-top">
+
+            <h3 id="modalTitle">
+                🔔 Notifications
+            </h3>
+
+            <button
+                class="close-btn"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div
+            class="modal-content"
+            id="modalContent"
+        ></div>
+
+        <div class="modal-buttons">
+
+            <button
+                class="modal-btn modal-cancel"
+                onclick="closeModal()"
+            >
+                Close
+            </button>
+
+            <button
+                class="modal-btn modal-ok"
+                onclick="saveSettings();closeModal()"
+            >
+                Save
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div
+    class="toast"
+    id="toast"
+>
+    Done
+</div>
+
+
+<script>
+
+/* ================= CLOCK ================= */
+
+function updateClock(){
+
+    const now = new Date();
+
+    let hours = now.getHours();
+
+    const minutes =
+        String(now.getMinutes()).padStart(2,"0");
+
+    const seconds =
+        String(now.getSeconds()).padStart(2,"0");
+
+    const ampm =
+        hours >= 12 ? "PM" : "AM";
+
+    hours = hours % 12 || 12;
+
+    document.getElementById("clock").textContent =
+        hours + ":" +
+        minutes + ":" +
+        seconds + " " +
+        ampm;
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+
+/* ================= STORAGE ================= */
+
+const DEFAULT_SETTINGS = {
+
+    pushNotifications:true,
+
+    assignmentReminders:true,
+
+    examReminders:true,
+
+    campusAnnouncements:true,
+
+    profileVisibility:true,
+
+    secureSession:true,
+
+    theme:"light",
+
+    fontSize:"normal",
+
+    weekStart:"monday",
+
+    reminderTime:"1"
+
+};
+
+
+/* ================= LOAD SETTINGS ================= */
+
+function loadSettings(){
+
+    let saved =
+        localStorage.getItem("campusConnectSettings");
+
+    if(saved){
+
+        try{
+
+            return {
+                ...DEFAULT_SETTINGS,
+                ...JSON.parse(saved)
+            };
+
+        }catch(error){
+
+            return {...DEFAULT_SETTINGS};
+
+        }
+
+    }
+
+    return {...DEFAULT_SETTINGS};
+}
+
+
+let settings = loadSettings();
+
+
+/* ================= APPLY SETTINGS ================= */
+
+function applySettings(){
+
+    document.getElementById("pushNotifications").checked =
+        settings.pushNotifications;
+
+    document.getElementById("assignmentReminders").checked =
+        settings.assignmentReminders;
+
+    document.getElementById("examReminders").checked =
+        settings.examReminders;
+
+    document.getElementById("campusAnnouncements").checked =
+        settings.campusAnnouncements;
+
+    document.getElementById("profileVisibility").checked =
+        settings.profileVisibility;
+
+    document.getElementById("secureSession").checked =
+        settings.secureSession;
+
+    document.getElementById("themeSelect").value =
+        settings.theme;
+
+    document.getElementById("fontSizeSelect").value =
+        settings.fontSize;
+
+    document.getElementById("weekStart").value =
+        settings.weekStart;
+
+    document.getElementById("reminderTime").value =
+        settings.reminderTime;
+
+    applySavedAppearance();
+
+    updateSettingsPreview();
+
+}
+
+
+/* Re-apply the saved theme + font size (cc-session already does this on
+   every page; this keeps Settings correct even without that layer). */
+
+function applySavedAppearance(){
+
+    if(window.CC && CC.applyAppearance){
+
+        CC.applyAppearance();
+
+        return;
+
+    }
+
+    document.documentElement.setAttribute(
+        "data-theme",
+        settings.theme === "dark" ? "dark" : "light"
+    );
+
+    document.documentElement.style.fontSize =
+        settings.fontSize === "large"
+        ? "17px"
+        : settings.fontSize === "small"
+        ? "14px"
+        : "16px";
+
+}
+
+
+/* ================= GET CURRENT SETTINGS ================= */
+
+function collectSettings(){
+
+    settings.pushNotifications =
+        document.getElementById("pushNotifications").checked;
+
+    settings.assignmentReminders =
+        document.getElementById("assignmentReminders").checked;
+
+    settings.examReminders =
+        document.getElementById("examReminders").checked;
+
+    settings.campusAnnouncements =
+        document.getElementById("campusAnnouncements").checked;
+
+    settings.profileVisibility =
+        document.getElementById("profileVisibility").checked;
+
+    settings.secureSession =
+        document.getElementById("secureSession").checked;
+
+    settings.theme =
+        document.getElementById("themeSelect").value;
+
+    settings.fontSize =
+        document.getElementById("fontSizeSelect").value;
+
+    settings.weekStart =
+        document.getElementById("weekStart").value;
+
+    settings.reminderTime =
+        document.getElementById("reminderTime").value;
+
+}
+
+
+/* ================= HELPERS ================= */
+
+function capitalize(value){
+
+    const text =
+        String(value === null || value === undefined ? "" : value);
+
+    return text.charAt(0).toUpperCase() + text.slice(1);
+
+}
+
+
+/* ================= PREVIEW ================= */
+
+function updateSettingsPreview(){
+
+    collectSettings();
+
+    const notificationOn =
+        settings.pushNotifications ||
+        settings.assignmentReminders ||
+        settings.examReminders ||
+        settings.campusAnnouncements;
+
+    document.getElementById("notificationStatus").textContent =
+        notificationOn ? "ON" : "OFF";
+
+    document.getElementById("appearanceStatus").textContent =
+        capitalize(settings.theme);
+
+    document.getElementById("themeValue").textContent =
+        capitalize(settings.theme);
+
+    document.getElementById("privacyStatus").textContent =
+        settings.secureSession ? "Secure" : "Basic";
+
+    const enabled = [
+
+        settings.pushNotifications,
+        settings.assignmentReminders,
+        settings.examReminders,
+        settings.campusAnnouncements,
+        settings.profileVisibility,
+        settings.secureSession
+
+    ].filter(Boolean).length;
+
+    document.getElementById("enabledCount").textContent =
+        enabled;
+
+}
+
+
+/* ================= SAVE ================= */
+
+function saveSettings(){
+
+    collectSettings();
+
+    localStorage.setItem(
+        "campusConnectSettings",
+        JSON.stringify(settings)
+    );
+
+    document.getElementById("saveStatus").textContent =
+        "Saved";
+
+    showToast("Settings saved successfully ✅");
+
+    updateSettingsPreview();
+
+}
+
+
+/* ================= RESET ================= */
+
+function resetSettings(){
+
+    const confirmReset =
+        confirm("Reset all settings to their default values?");
+
+    if(!confirmReset){
+        return;
+    }
+
+    settings = {...DEFAULT_SETTINGS};
+
+    localStorage.removeItem(
+        "campusConnectSettings"
+    );
+
+    applySettings();
+
+    document.getElementById("saveStatus").textContent =
+        "Ready";
+
+    showToast("Settings restored to default");
+
+}
+
+
+/* ================= THEME ================= */
+
+function updateTheme(){
+
+    const theme =
+        document.getElementById("themeSelect").value;
+
+    settings.theme = theme;
+
+    /* Apply at once and persist, so the choice survives a reload and
+       follows the student to every other page. */
+    if(window.CC && CC.setTheme){
+
+        CC.setTheme(theme);
+
+    }
+    else{
+
+        document.documentElement.setAttribute(
+            "data-theme",
+            theme === "dark" ? "dark" : "light"
+        );
+
+        localStorage.setItem(
+            "campusConnectSettings",
+            JSON.stringify(settings)
+        );
+
+    }
+
+    document.getElementById("themeValue").textContent =
+        capitalize(theme);
+
+    document.getElementById("appearanceStatus").textContent =
+        capitalize(theme);
+
+    showToast("Appearance changed to " + capitalize(theme));
+
+}
+
+
+/* ================= FONT SIZE ================= */
+
+function updateFontSize(){
+
+    const value =
+        document.getElementById("fontSizeSelect").value;
+
+    settings.fontSize = value;
+
+    /* Same deal as the theme: apply now and remember it. */
+    if(window.CC && CC.setFontSize){
+
+        CC.setFontSize(value);
+
+    }
+    else{
+
+        document.documentElement.style.fontSize =
+            value === "large"
+            ? "17px"
+            : value === "small"
+            ? "14px"
+            : "16px";
+
+        localStorage.setItem(
+            "campusConnectSettings",
+            JSON.stringify(settings)
+        );
+
+    }
+
+    showToast("Font size updated");
+
+}
+
+
+/* ================= SUMMARY CARD ================= */
+
+function focusSection(id){
+
+    const section =
+        document.getElementById(id);
+
+    if(section){
+
+        section.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+
+        section.style.boxShadow =
+            "0 0 0 3px rgba(101,67,232,.16)";
+
+        setTimeout(function(){
+
+            section.style.boxShadow =
+                "0 8px 25px rgba(40,35,100,.06)";
+
+        },1200);
+
+    }
+
+}
+
+
+/* ================= NOTIFICATIONS ================= */
+
+function showNotifications(){
+
+    const enabled = [
+
+        settings.pushNotifications,
+        settings.assignmentReminders,
+        settings.examReminders,
+        settings.campusAnnouncements
+
+    ].filter(Boolean).length;
+
+    openModal(
+        "🔔 Notification Settings",
+        "<p><strong>Enabled notification categories:</strong> " +
+        enabled +
+        "</p>" +
+
+        "<p>Push Notifications: " +
+        (settings.pushNotifications ? "Enabled" : "Disabled") +
+        "</p>" +
+
+        "<p>Assignment Reminders: " +
+        (settings.assignmentReminders ? "Enabled" : "Disabled") +
+        "</p>" +
+
+        "<p>Exam Reminders: " +
+        (settings.examReminders ? "Enabled" : "Disabled") +
+        "</p>" +
+
+        "<p>Campus Announcements: " +
+        (settings.campusAnnouncements ? "Enabled" : "Disabled") +
+        "</p>"
+    );
+
+}
+
+
+/* ================= MODAL ================= */
+
+function openModal(title,html){
+
+    document.getElementById("modalTitle").textContent =
+        title;
+
+    document.getElementById("modalContent").innerHTML =
+        html;
+
+    document.getElementById("settingsModal")
+        .classList.add("show");
+
+}
+
+
+function closeModal(){
+
+    document.getElementById("settingsModal")
+        .classList.remove("show");
+
+}
+
+
+function closeModalOutside(event){
+
+    if(
+        event.target ===
+        document.getElementById("settingsModal")
+    ){
+
+        closeModal();
+
+    }
+
+}
+
+
+/* ================= TOAST ================= */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent =
+        message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toast._timer);
+
+    toast._timer =
+        setTimeout(function(){
+
+            toast.classList.remove("show");
+
+        },2500);
+
+}
+
+
+/* ================= CHATBOT ================= */
+
+function openChatPanel(){
+
+    document.getElementById("chatbotPanel")
+        .classList.add("open");
+
+    document.getElementById("chatBubble")
+        .classList.add("hide");
+
+}
+
+
+function closeChatPanel(){
+
+    document.getElementById("chatbotPanel")
+        .classList.remove("open");
+
+    document.getElementById("chatBubble")
+        .classList.remove("hide");
+
+}
+
+
+function quickChat(text){
+
+    document.getElementById("chatInput").value =
+        text;
+
+    sendChat();
+
+}
+
+
+function addMessage(cls,html){
+
+    const body =
+        document.getElementById("chatBody");
+
+    const msg =
+        document.createElement("div");
+
+    msg.className =
+        cls;
+
+    msg.innerHTML =
+        html;
+
+    body.appendChild(msg);
+
+    body.scrollTop =
+        body.scrollHeight;
+
+    return msg;
+
+}
+
+
+function botReply(text){
+
+    const lower =
+        text.toLowerCase();
+
+    if(
+        lower.includes("notification") ||
+        lower.includes("alert")
+    ){
+
+        return "🔔 You can turn push notifications, assignment reminders, exam reminders and campus announcements on or off from the Notification Preferences section.";
+
+    }
+
+
+    if(
+        lower.includes("theme") ||
+        lower.includes("appearance") ||
+        lower.includes("dark") ||
+        lower.includes("light")
+    ){
+
+        return "🎨 Open Appearance settings and choose Light, Dark or System from the Theme dropdown.";
+
+    }
+
+
+    if(
+        lower.includes("privacy") ||
+        lower.includes("security")
+    ){
+
+        return "🔒 Privacy settings let you control profile visibility and secure your CampusConnect session.";
+
+    }
+
+
+    if(
+        lower.includes("save") ||
+        lower.includes("settings")
+    ){
+
+        return "💾 Change your preferences and press Save Settings. Your preferences are stored locally on this device.";
+
+    }
+
+
+    if(
+        lower.includes("font") ||
+        lower.includes("text size")
+    ){
+
+        return "🔤 You can choose Small, Normal or Large text from the Appearance section.";
+
+    }
+
+
+    if(
+        lower.includes("reminder") ||
+        lower.includes("exam")
+    ){
+
+        return "⏰ You can enable exam reminders and choose how early you want to receive reminders.";
+
+    }
+
+
+    if(
+        lower.includes("hello") ||
+        lower.includes("hi") ||
+        lower.includes("hey")
+    ){
+
+        return "👋 Hi! I can help you with notifications, appearance, privacy and other CampusConnect settings.";
+
+    }
+
+
+    if(lower.includes("thank")){
+
+        return "😊 You're welcome! I'm always here to help.";
+
+    }
+
+
+    return "😊 I can help you with notifications, themes, font size, privacy, reminders and saving your settings.";
+
+}
+
+
+function sendChat(){
+
+    const input =
+        document.getElementById("chatInput");
+
+    const text =
+        input.value.trim();
+
+    if(!text){
+        return;
+    }
+
+    addMessage(
+        "user-message",
+        escapeHtml(text)
+    );
+
+    input.value = "";
+
+    const typing =
+        addMessage(
+            "typing",
+            "<i></i><i></i><i></i>"
+        );
+
+    setTimeout(function(){
+
+        typing.remove();
+
+        addMessage(
+            "bot-message",
+            botReply(text)
+        );
+
+    },600);
+
+}
+
+
+function handleChatKey(event){
+
+    if(event.key === "Enter"){
+        sendChat();
+    }
+
+}
+
+
+function escapeHtml(str){
+
+    return str
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+/* ================= LOGOUT ================= */
+
+function confirmLogout(){
+
+    return confirm(
+        "Are you sure you want to logout?"
+    );
+
+}
+
+
+function logoutFromSettings(){
+
+    if(confirmLogout()){
+
+        window.location.href =
+            "../index.html";
+
+    }
+
+}
+
+
+/* ================= ESCAPE KEY ================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Escape"){
+
+            closeModal();
+            closeChatPanel();
+
+        }
+
+    }
+);
+
+
+/* ================= INIT ================= */
+
+applySettings();
+
+setTimeout(function(){
+
+    addMessage(
+        "bot-message",
+        "⚙️ Your settings are ready. Ask me anything about notifications, appearance or privacy."
+    );
+
+},1200);
+
+</script>
+
+<script src="../js/api-base.js"></script>
+<script src="../js/cc-session.js"></script>
+<script src="../js/chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,3108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect | Results</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:#f4f6ff;
+    color:#17203a;
+    overflow:hidden;
+}
+
+button,input,select{
+    font-family:inherit;
+}
+
+/* =====================================================
+   SIDEBAR - SAME AS FACULTY
+===================================================== */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:268px;
+    min-width:268px;
+    background:linear-gradient(
+        180deg,
+        #172a70 0%,
+        #28237d 48%,
+        #5520a7 100%
+    );
+    color:white;
+    overflow-y:auto;
+    overflow-x:hidden;
+    z-index:1000;
+    padding-bottom:20px;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(255,255,255,.25) transparent;
+}
+
+.brand{
+    height:120px;
+    display:flex;
+    align-items:center;
+    padding:22px 18px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.logo-box{
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    background:linear-gradient(135deg,#24b8ff,#7144f5);
+    box-shadow:0 10px 25px rgba(0,0,0,.20);
+}
+
+.brand-text{
+    margin-left:13px;
+}
+
+.brand-title{
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
+
+.brand-subtitle{
+    font-size:12px;
+    opacity:.72;
+    margin-top:3px;
+}
+
+.menu{
+    padding:25px 14px;
+}
+
+.menu-title{
+    font-size:12px;
+    font-weight:700;
+    color:rgba(255,255,255,.52);
+    letter-spacing:1px;
+    padding:0 11px 10px;
+}
+
+.menu-section{
+    margin-top:20px;
+}
+
+.nav-item{
+    width:100%;
+    display:flex;
+    align-items:center;
+    min-height:49px;
+    padding:0 14px;
+    margin:5px 0;
+    border-radius:13px;
+    color:rgba(255,255,255,.84);
+    text-decoration:none;
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        color .2s ease;
+}
+
+.nav-item:hover{
+    background:rgba(255,255,255,.12);
+    color:white;
+    transform:translateX(3px);
+}
+
+.nav-item.active{
+    color:white;
+    background:linear-gradient(
+        90deg,
+        #22b9f5,
+        #6942f4
+    );
+    box-shadow:0 9px 22px rgba(0,0,0,.18);
+}
+
+.nav-icon{
+    width:31px;
+    font-size:20px;
+    text-align:center;
+    margin-right:10px;
+}
+
+.nav-text{
+    font-size:15px;
+    font-weight:650;
+}
+
+.logout{
+    margin-top:14px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,.13);
+}
+
+/* =====================================================
+   MAIN AREA
+===================================================== */
+
+.main-area{
+    margin-left:268px;
+    width:auto;
+    height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    background:linear-gradient(
+        180deg,
+        #f8f9ff,
+        #eef1fb
+    );
+}
+
+/* =====================================================
+   HEADER - SAME AS FACULTY
+===================================================== */
+
+.top-header{
+    height:120px;
+    background:rgba(255,255,255,.96);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 28px;
+    border-bottom:1px solid #e9ebf5;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.header-left h1{
+    font-size:30px;
+    line-height:1.05;
+    font-weight:800;
+}
+
+.header-left p{
+    margin-top:7px;
+    color:#8990a7;
+    font-size:14px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.time-box{
+    font-size:18px;
+    font-weight:750;
+    color:#59617d;
+}
+
+.notification{
+    width:48px;
+    height:48px;
+    background:#fff;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    box-shadow:0 5px 18px rgba(40,35,100,.10);
+    position:relative;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.notification:hover{
+    transform:scale(1.06);
+}
+
+.notification::after{
+    content:"";
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#ff4f8b;
+    position:absolute;
+    top:7px;
+    right:8px;
+}
+
+.profile-mini{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.profile-circle{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#25b8ee,#466cf1);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:800;
+}
+
+.profile-info strong{
+    display:block;
+    font-size:15px;
+}
+
+.profile-info span{
+    display:block;
+    color:#8d93a8;
+    font-size:12px;
+}
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.page-content{
+    padding:20px 24px 35px;
+    width:100%;
+}
+
+.page-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.page-heading h2{
+    font-size:24px;
+    font-weight:800;
+}
+
+.page-heading p{
+    margin-top:6px;
+    color:#8990a7;
+    font-size:13px;
+}
+
+.heading-btn{
+    border:none;
+    border-radius:11px;
+    padding:11px 16px;
+    color:white;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(
+        135deg,
+        #6543e8,
+        #843de0
+    );
+    box-shadow:0 8px 20px rgba(85,50,190,.25);
+    transition:.2s;
+}
+
+.heading-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* =====================================================
+   HERO - SAME FACULTY STYLE
+===================================================== */
+
+.faculty-hero{
+    width:100%;
+    min-height:190px;
+    border-radius:20px;
+    padding:28px 32px;
+    color:white;
+    background:linear-gradient(
+        120deg,
+        #19398d,
+        #4828c8 55%,
+        #7738dd
+    );
+    box-shadow:0 14px 35px rgba(55,44,150,.20);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.faculty-hero::before{
+    content:"";
+    position:absolute;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    right:-80px;
+    top:-110px;
+    background:rgba(255,255,255,.08);
+}
+
+.faculty-hero::after{
+    content:"";
+    position:absolute;
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    right:150px;
+    bottom:-100px;
+    background:rgba(255,255,255,.05);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero-content h3{
+    font-size:23px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.hero-content p{
+    font-size:12px;
+    color:rgba(255,255,255,.76);
+    max-width:520px;
+    line-height:1.7;
+}
+
+.hero-action{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.stat-box{
+    min-width:110px;
+    padding:17px 20px;
+    border-radius:15px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.15);
+    text-align:center;
+    backdrop-filter:blur(5px);
+}
+
+.stat-box strong{
+    display:block;
+    font-size:30px;
+    font-weight:800;
+}
+
+.stat-box span{
+    display:block;
+    font-size:10px;
+    margin-top:4px;
+    color:rgba(255,255,255,.72);
+}
+
+/* =====================================================
+   SUMMARY CARDS - SAME AS FACULTY
+===================================================== */
+
+.summary-grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+    margin-bottom:20px;
+}
+
+.summary-card{
+    background:white;
+    border:1px solid #e9ebf5;
+    border-radius:17px;
+    padding:18px;
+    min-height:120px;
+    box-shadow:0 8px 25px rgba(40,35,100,.06);
+    transition:.2s;
+    cursor:pointer;
+}
+
+.summary-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 35px rgba(40,35,100,.12);
+}
+
+.summary-top{
+    display:flex;
+    justify-content:space-between;
+}
+
+.summary-title{
+    color:#7f88a5;
+    font-size:12px;
+    font-weight:700;
+}
+
+.summary-icon{
+    width:43px;
+    height:43px;
+    border-radius:13px;
+    background:#f0f3ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+}
+
+.summary-number{
+    font-size:27px;
+    font-weight:800;
+    margin-top:9px;
+    color:#3063df;
+}
+
+.summary-small{
+    color:#9aa2b9;
+    font-size:10px;
+    margin-top:2px;
+}
+
+/* =====================================================
+   CONTENT CARD
+===================================================== */
+
+.content-card{
+    background:white;
+    border:1px solid #e9ebf5;
+    border-radius:17px;
+    padding:20px;
+    box-shadow:0 8px 25px rgba(40,35,100,.06);
+    margin-bottom:20px;
+}
+
+.card-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.card-heading h3{
+    font-size:17px;
+}
+
+.card-tools{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.filter-select{
+    height:38px;
+    border:1px solid #e1e4ef;
+    border-radius:10px;
+    padding:0 11px;
+    color:#68728d;
+    background:white;
+    outline:none;
+    font-size:11px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.filter-select:hover{
+    border-color:#c9cee4;
+}
+
+/* =====================================================
+   RESULTS CARDS
+===================================================== */
+
+.results-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+}
+
+.result-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:16px;
+    border:1px solid #eceef5;
+    border-radius:15px;
+    background:#fafbff;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.result-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(40,35,100,.08);
+    border-color:#dcd6fb;
+}
+
+.result-icon{
+    width:54px;
+    height:54px;
+    border-radius:16px;
+    background:linear-gradient(135deg,#25b8ee,#7144f5);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:23px;
+    flex-shrink:0;
+}
+
+.result-info{
+    flex:1;
+    min-width:0;
+}
+
+.result-info strong{
+    display:block;
+    font-size:13.5px;
+    color:#27304b;
+}
+
+.result-info span{
+    display:block;
+    margin-top:3px;
+    color:#9aa2b9;
+    font-size:10.5px;
+}
+
+.result-meta{
+    display:flex;
+    gap:6px;
+    margin-top:8px;
+    flex-wrap:wrap;
+}
+
+.result-tag{
+    padding:4px 9px;
+    border-radius:20px;
+    background:#edf8ff;
+    color:#238acb;
+    font-size:9px;
+    font-weight:700;
+}
+
+.grade-box{
+    width:60px;
+    text-align:center;
+    flex-shrink:0;
+    padding:9px 6px;
+    border-radius:13px;
+    background:#f0f3ff;
+}
+
+.grade-box strong{
+    display:block;
+    color:#3063df;
+    font-size:21px;
+    font-weight:800;
+}
+
+.grade-box span{
+    display:block;
+    color:#9aa2b9;
+    font-size:8.5px;
+    margin-top:3px;
+}
+
+/* =====================================================
+   PERFORMANCE CARDS
+===================================================== */
+
+.performance-grid{
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:12px;
+}
+
+.performance-card{
+    padding:15px;
+    border:1px solid #eceef5;
+    border-radius:13px;
+    background:#fafbff;
+    transition:.2s;
+    cursor:pointer;
+}
+
+.performance-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(40,35,100,.08);
+}
+
+.performance-card > span{
+    display:block;
+    color:#9299ae;
+    font-size:10px;
+}
+
+.performance-card > strong{
+    display:block;
+    margin-top:5px;
+    color:#39425e;
+    font-size:23px;
+}
+
+.performance-card small{
+    display:block;
+    margin-top:6px;
+    color:#9aa2b9;
+    font-size:9px;
+}
+
+.performance-bar{
+    height:7px;
+    background:#e9ecf7;
+    border-radius:20px;
+    margin-top:10px;
+    overflow:hidden;
+}
+
+.performance-bar i{
+    display:block;
+    height:100%;
+    border-radius:20px;
+    background:linear-gradient(
+        90deg,
+        #22b9f5,
+        #6942f4
+    );
+}
+
+.empty-note{
+    padding:25px 5px;
+    text-align:center;
+    color:#9aa2b9;
+    font-size:12px;
+    grid-column:1/-1;
+}
+
+/* =====================================================
+   CHATBOT - EXACT FACULTY STYLE
+===================================================== */
+
+.chat-bubble{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    background:linear-gradient(
+        135deg,
+        #6543e8,
+        #a855f7
+    );
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    color:white;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 12px 30px rgba(101,67,232,.45);
+    z-index:9998;
+    transition:transform .2s ease;
+}
+
+.chat-bubble:hover{
+    transform:scale(1.08);
+}
+
+.chat-bubble::after{
+    content:"";
+    position:absolute;
+    top:4px;
+    right:4px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#ff4f8b;
+    border:2px solid white;
+}
+
+.chat-bubble.hide{
+    display:none;
+}
+
+.chatbot-panel{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:320px;
+    height:460px;
+    background:white;
+    border-radius:22px;
+    border:1px solid #e5e6f2;
+    box-shadow:0 20px 55px rgba(40,35,100,.25);
+    z-index:9999;
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    animation:panelIn .2s ease;
+}
+
+.chatbot-panel.open{
+    display:flex;
+}
+
+@keyframes panelIn{
+    from{
+        opacity:0;
+        transform:translateY(20px) scale(.96);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.chat-header{
+    min-height:70px;
+    flex-shrink:0;
+    padding:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:white;
+    background:linear-gradient(
+        135deg,
+        #29277d,
+        #7137d8
+    );
+}
+
+.chat-header-left{
+    display:flex;
+    align-items:center;
+}
+
+.robot-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:rgba(255,255,255,.15);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    margin-right:10px;
+}
+
+.chat-title strong{
+    display:block;
+    font-size:14px;
+}
+
+.chat-title span{
+    display:block;
+    font-size:9px;
+    margin-top:2px;
+    color:rgba(255,255,255,.78);
+}
+
+.online-dot{
+    display:inline-block;
+    width:7px;
+    height:7px;
+    background:#57e6a3;
+    border-radius:50%;
+    margin-right:4px;
+}
+
+.close-chat{
+    width:30px;
+    height:30px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.chat-body{
+    flex:1;
+    min-height:0;
+    padding:14px;
+    overflow-y:auto;
+    background:linear-gradient(
+        180deg,
+        #fafbff,
+        #f4f5fb
+    );
+}
+
+.bot-message{
+    background:white;
+    border:1px solid #e7e9f3;
+    border-radius:14px;
+    padding:11px;
+    margin-bottom:9px;
+    color:#65708d;
+    font-size:11px;
+    line-height:1.55;
+    box-shadow:0 5px 15px rgba(40,35,100,.04);
+}
+
+.user-message{
+    background:linear-gradient(
+        135deg,
+        #6241e8,
+        #7b3ee0
+    );
+    color:white;
+    padding:9px 12px;
+    border-radius:14px 14px 4px 14px;
+    margin:8px 0 8px 25px;
+    font-size:11px;
+    line-height:1.5;
+}
+
+.typing{
+    display:flex;
+    gap:4px;
+    width:52px;
+    padding:12px;
+    background:white;
+    border:1px solid #e7e9f3;
+    border-radius:14px;
+    margin-bottom:9px;
+}
+
+.typing i{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#b9bed4;
+    animation:blink 1s infinite;
+}
+
+.typing i:nth-child(2){
+    animation-delay:.2s;
+}
+
+.typing i:nth-child(3){
+    animation-delay:.4s;
+}
+
+@keyframes blink{
+    0%,100%{opacity:.3;}
+    50%{opacity:1;}
+}
+
+.quick-buttons{
+    display:flex;
+    gap:5px;
+    flex-wrap:wrap;
+    padding:8px 12px;
+    background:white;
+    border-top:1px solid #eceef5;
+}
+
+.quick-btn{
+    border:1px solid #e0e3f0;
+    background:white;
+    color:#6b54d9;
+    border-radius:20px;
+    padding:6px 9px;
+    font-size:9px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.quick-btn:hover{
+    background:#f0edff;
+}
+
+.chat-footer{
+    flex-shrink:0;
+    padding:10px;
+    background:white;
+    border-top:1px solid #eceef5;
+    display:flex;
+    gap:7px;
+}
+
+.chat-input{
+    flex:1;
+    min-width:0;
+    height:38px;
+    border:1px solid #e1e4ef;
+    border-radius:12px;
+    outline:none;
+    padding:0 11px;
+    font-size:11px;
+    color:#555e78;
+}
+
+.chat-input:focus{
+    border-color:#a99bf0;
+}
+
+.send-btn{
+    width:38px;
+    height:38px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    background:linear-gradient(
+        135deg,
+        #6543e8,
+        #843de0
+    );
+    cursor:pointer;
+    font-size:16px;
+    transition:.2s;
+}
+
+.send-btn:hover{
+    transform:scale(1.05);
+}
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(20,25,65,.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:30000;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:min(500px,95%);
+    max-height:88vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 25px 70px rgba(20,25,70,.25);
+    animation:modalIn .2s ease;
+}
+
+@keyframes modalIn{
+    from{
+        opacity:0;
+        transform:translateY(15px) scale(.97);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.modal-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.modal-top h3{
+    font-size:19px;
+}
+
+.close-btn{
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:#f0f2fa;
+    color:#68728d;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.modal-content{
+    color:#68728d;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.modal-content p{
+    margin-bottom:6px;
+}
+
+.tip-box{
+    margin-top:12px;
+    padding:11px 13px;
+    border-radius:12px;
+    background:#f4f2ff;
+    color:#5d4fbe;
+    font-size:11px;
+    line-height:1.6;
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:18px;
+}
+
+.modal-btn{
+    border:none;
+    border-radius:10px;
+    padding:10px 15px;
+    cursor:pointer;
+    font-size:11px;
+    font-weight:700;
+}
+
+.modal-cancel{
+    background:#f0f2fa;
+    color:#68728d;
+}
+
+.modal-ok{
+    background:linear-gradient(
+        135deg,
+        #6543e8,
+        #843de0
+    );
+    color:white;
+}
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    transform:translateX(-50%) translateY(20px);
+    background:#29277d;
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    font-size:12px;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    z-index:40000;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1150px){
+
+    .sidebar{
+        width:230px;
+        min-width:230px;
+    }
+
+    .main-area{
+        margin-left:230px;
+    }
+
+    .summary-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .performance-grid{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        width:80px;
+        min-width:80px;
+    }
+
+    .brand{
+        justify-content:center;
+        padding:15px;
+    }
+
+    .brand-text,
+    .menu-title,
+    .nav-text{
+        display:none;
+    }
+
+    .nav-item{
+        justify-content:center;
+        padding:0;
+    }
+
+    .nav-icon{
+        margin:0;
+    }
+
+    .main-area{
+        margin-left:80px;
+    }
+
+    .summary-grid{
+        grid-template-columns:1fr;
+    }
+
+    .faculty-hero{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+    }
+
+    .results-grid{
+        grid-template-columns:1fr;
+    }
+
+    .performance-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .chatbot-panel{
+        width:92vw;
+        right:4vw;
+        left:4vw;
+    }
+
+    .page-heading{
+        align-items:flex-start;
+        flex-direction:column;
+        gap:14px;
+    }
+
+    .card-tools{
+        width:100%;
+    }
+
+    .filter-select{
+        flex:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="logo-box">🎓</div>
+
+        <div class="brand-text">
+            <div class="brand-title">CampusConnect</div>
+            <div class="brand-subtitle">AI College Companion</div>
+        </div>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a class="nav-item" href="../dashboard.html">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+        <a class="nav-item" href="courses.html">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Courses</span>
+        </a>
+
+        <a class="nav-item" href="timetable.html">
+            <span class="nav-icon">🗓️</span>
+            <span class="nav-text">Timetable</span>
+        </a>
+
+        <a class="nav-item" href="assignments.html">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Assignments</span>
+        </a>
+
+        <a class="nav-item" href="attendance.html">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Attendance</span>
+        </a>
+
+        <a class="nav-item" href="academics.html">
+            <span class="nav-icon">🎓</span>
+            <span class="nav-text">Academics</span>
+        </a>
+
+        <a class="nav-item" href="faculty.html">
+            <span class="nav-icon">👨‍🏫</span>
+            <span class="nav-text">Faculty</span>
+        </a>
+
+        <div class="menu-section">
+
+            <div class="menu-title">CAREER</div>
+
+            <a class="nav-item" href="placement.html">
+                <span class="nav-icon">💼</span>
+                <span class="nav-text">Placement</span>
+            </a>
+
+            <a class="nav-item active" href="results.html">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Results</span>
+            </a>
+
+        </div>
+
+        <div class="menu-section">
+
+            <div class="menu-title">CAMPUS</div>
+
+            <a class="nav-item" href="documents.html">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Documents</span>
+            </a>
+
+            <a class="nav-item" href="complaints.html">
+                <span class="nav-icon">📢</span>
+                <span class="nav-text">Complaints</span>
+            </a>
+
+            <a class="nav-item" href="feedback.html">
+                <span class="nav-icon">💬</span>
+                <span class="nav-text">Feedback</span>
+            </a>
+
+            <a class="nav-item" href="lost_found.html">
+                <span class="nav-icon">🔎</span>
+                <span class="nav-text">Lost &amp; Found</span>
+            </a>
+
+            <a class="nav-item" href="campus.html">
+                <span class="nav-icon">🏫</span>
+                <span class="nav-text">Campus</span>
+            </a>
+
+            <a class="nav-item" href="events.html">
+                <span class="nav-icon">🎉</span>
+                <span class="nav-text">Events</span>
+            </a>
+
+            <a class="nav-item" href="exams.html">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Exams</span>
+            </a>
+
+            <a class="nav-item" href="notifications.html">
+                <span class="nav-icon">🔔</span>
+                <span class="nav-text">Notifications</span>
+            </a>
+
+        </div>
+
+        <div class="menu-section">
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <a class="nav-item" href="profile.html">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">Profile</span>
+            </a>
+
+            <a class="nav-item" href="settings.html">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+            <div class="logout">
+                <a class="nav-item" href="../index.html" onclick="return confirmLogout()">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN AREA
+===================================================== -->
+
+<main class="main-area">
+
+    <header class="top-header">
+
+        <div class="header-left">
+            <h1>Academic<br>Results</h1>
+            <p>View your semester results, marks and academic performance</p>
+        </div>
+
+        <div class="header-right">
+
+            <div class="time-box" id="clock">
+                6:00 PM
+            </div>
+
+            <div class="notification" onclick="showNotifications()">
+                🔔
+            </div>
+
+            <div class="profile-mini">
+
+                <div class="profile-circle">
+                    P
+                </div>
+
+                <div class="profile-info">
+                    <strong>Student</strong>
+                    <span>BCA &bull; 5th Sem</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="page-content">
+
+        <div class="page-heading">
+
+            <div>
+                <h2>📈 Results Overview</h2>
+
+                <p>
+                    Check semester-wise marks, grades, SGPA and your overall academic performance.
+                </p>
+            </div>
+
+            <button
+                class="heading-btn"
+                onclick="downloadResults()">
+                Download Results
+            </button>
+
+        </div>
+
+
+        <!-- HERO -->
+
+        <section class="faculty-hero">
+
+            <div class="hero-content">
+
+                <h3 id="heroTitle">
+                    Your academic performance at a glance 🎓
+                </h3>
+
+                <p id="heroText">
+                    Review your latest semester results, subject-wise marks and grade points.
+                    Select a semester below to explore your performance.
+                </p>
+
+            </div>
+
+            <div class="hero-action">
+
+                <div class="stat-box">
+                    <strong id="currentSGPA">0.0</strong>
+                    <span>Current SGPA</span>
+                </div>
+
+                <div class="stat-box">
+                    <strong id="overallCGPA">0.0</strong>
+                    <span>Overall CGPA</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="summary-grid">
+
+            <div
+                class="summary-card"
+                onclick="showSummary('credits')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        TOTAL CREDITS
+                    </div>
+
+                    <div class="summary-icon">
+                        🎓
+                    </div>
+
+                </div>
+
+                <div
+                    class="summary-number"
+                    id="statCredits">
+                    0
+                </div>
+
+                <div class="summary-small">
+                    Credits completed
+                </div>
+
+            </div>
+
+
+            <div
+                class="summary-card"
+                onclick="showSummary('subjects')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        SUBJECTS
+                    </div>
+
+                    <div class="summary-icon">
+                        📚
+                    </div>
+
+                </div>
+
+                <div
+                    class="summary-number"
+                    id="statSubjects">
+                    0
+                </div>
+
+                <div class="summary-small">
+                    Current semester
+                </div>
+
+            </div>
+
+
+            <div
+                class="summary-card"
+                onclick="showSummary('passed')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        PASSED
+                    </div>
+
+                    <div class="summary-icon">
+                        ✅
+                    </div>
+
+                </div>
+
+                <div
+                    class="summary-number"
+                    id="statPassed">
+                    0
+                </div>
+
+                <div class="summary-small">
+                    Subjects cleared
+                </div>
+
+            </div>
+
+
+            <div
+                class="summary-card"
+                onclick="showSummary('percentage')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        PERCENTAGE
+                    </div>
+
+                    <div class="summary-icon">
+                        ⭐
+                    </div>
+
+                </div>
+
+                <div
+                    class="summary-number"
+                    id="statPercentage">
+                    0%
+                </div>
+
+                <div class="summary-small">
+                    Current semester
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULTS -->
+
+        <section class="content-card">
+
+            <div class="card-heading">
+
+                <h3>
+                    Semester Results
+                </h3>
+
+                <div class="card-tools">
+
+                    <select
+                        class="filter-select"
+                        id="semesterFilter"
+                        onchange="renderResults()">
+
+                        <option value="all">
+                            All Semesters
+                        </option>
+
+                    </select>
+
+
+                    <select
+                        class="filter-select"
+                        id="gradeFilter"
+                        onchange="renderResults()">
+
+                        <option value="all">
+                            All Grades
+                        </option>
+
+                        <option value="O">
+                            O Grade
+                        </option>
+
+                        <option value="A+">
+                            A+ Grade
+                        </option>
+
+                        <option value="A">
+                            A Grade
+                        </option>
+
+                        <option value="B+">
+                            B+ Grade
+                        </option>
+
+                        <option value="B">
+                            B Grade
+                        </option>
+
+                        <option value="C">
+                            C Grade
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div
+                class="results-grid"
+                id="resultsList">
+            </div>
+
+        </section>
+
+
+        <!-- PERFORMANCE -->
+
+        <section class="content-card">
+
+            <div class="card-heading">
+
+                <h3>
+                    Semester Performance
+                </h3>
+
+                <button
+                    class="filter-select"
+                    onclick="showPerformance()">
+                    View Details
+                </button>
+
+            </div>
+
+            <div
+                class="performance-grid"
+                id="performanceGrid">
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- =====================================================
+     CHATBOT
+===================================================== -->
+
+<button
+    class="chat-bubble"
+    id="chatBubble"
+    onclick="openChatPanel()">
+    🤖
+</button>
+
+
+<div
+    class="chatbot-panel"
+    id="chatbotPanel">
+
+    <div class="chat-header">
+
+        <div class="chat-header-left">
+
+            <div class="robot-icon">
+                🤖
+            </div>
+
+            <div class="chat-title">
+
+                <strong>
+                    AI College Companion
+                </strong>
+
+                <span>
+                    <i class="online-dot"></i>
+                    Online • Ready to help
+                </span>
+
+            </div>
+
+        </div>
+
+        <button
+            class="close-chat"
+            onclick="closeChatPanel()">
+            ×
+        </button>
+
+    </div>
+
+
+    <div
+        class="chat-body"
+        id="chatBody">
+
+        <div class="bot-message">
+            👋 Hi! I'm your
+            <strong>AI College Companion.</strong>
+            Ask me about your SGPA, CGPA, marks, grades or semester results.
+        </div>
+
+    </div>
+
+
+    <div class="quick-buttons">
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('What is my CGPA?')">
+            My CGPA
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('Show my latest result')">
+            Latest Result
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('Which subjects did I pass?')">
+            Passed Subjects
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('Show my SGPA')">
+            My SGPA
+        </button>
+
+    </div>
+
+
+    <div class="chat-footer">
+
+        <input
+            id="chatInput"
+            class="chat-input"
+            type="text"
+            placeholder="Ask your companion..."
+            onkeydown="handleChatKey(event)">
+
+        <button
+            class="send-btn"
+            onclick="sendChat()">
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MODAL
+===================================================== -->
+
+<div
+    class="modal"
+    id="resultsModal"
+    onclick="closeModalOutside(event)">
+
+    <div class="modal-box">
+
+        <div class="modal-top">
+
+            <h3 id="modalTitle">
+                📈 Result Details
+            </h3>
+
+            <button
+                class="close-btn"
+                onclick="closeModal()">
+                ×
+            </button>
+
+        </div>
+
+        <div
+            class="modal-content"
+            id="modalContent">
+        </div>
+
+        <div class="modal-buttons">
+
+            <button
+                class="modal-btn modal-cancel"
+                onclick="closeModal()">
+                Close
+            </button>
+
+            <button
+                class="modal-btn modal-ok"
+                onclick="downloadResults()">
+                Download Results
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast">
+    Done
+</div>
+
+
+<script>
+
+/* =====================================================
+   RESULTS DATA
+===================================================== */
+
+const RESULTS = [
+
+    {
+        semester:"1st Semester",
+        subject:"Programming in C",
+        code:"BCA101",
+        marks:88,
+        max:100,
+        grade:"A+",
+        gradePoint:9,
+        credits:4
+    },
+
+    {
+        semester:"1st Semester",
+        subject:"Digital Fundamentals",
+        code:"BCA102",
+        marks:82,
+        max:100,
+        grade:"A",
+        gradePoint:8,
+        credits:4
+    },
+
+    {
+        semester:"1st Semester",
+        subject:"Mathematics I",
+        code:"BCA103",
+        marks:76,
+        max:100,
+        grade:"A",
+        gradePoint:8,
+        credits:4
+    },
+
+    {
+        semester:"1st Semester",
+        subject:"English",
+        code:"BCA104",
+        marks:91,
+        max:100,
+        grade:"O",
+        gradePoint:10,
+        credits:3
+    },
+
+    {
+        semester:"1st Semester",
+        subject:"Computer Fundamentals Lab",
+        code:"BCA105",
+        marks:94,
+        max:100,
+        grade:"O",
+        gradePoint:10,
+        credits:2
+    },
+
+
+    {
+        semester:"2nd Semester",
+        subject:"Data Structures",
+        code:"BCA201",
+        marks:86,
+        max:100,
+        grade:"A+",
+        gradePoint:9,
+        credits:4
+    },
+
+    {
+        semester:"2nd Semester",
+        subject:"Object Oriented Programming",
+        code:"BCA202",
+        marks:84,
+        max:100,
+        grade:"A",
+        gradePoint:8,
+        credits:4
+    },
+
+    {
+        semester:"2nd Semester",
+        subject:"Mathematics II",
+        code:"BCA203",
+        marks:79,
+        max:100,
+        grade:"A",
+        gradePoint:8,
+        credits:4
+    },
+
+    {
+        semester:"2nd Semester",
+        subject:"Database Fundamentals",
+        code:"BCA204",
+        marks:90,
+        max:100,
+        grade:"O",
+        gradePoint:10,
+        credits:3
+    },
+
+    {
+        semester:"2nd Semester",
+        subject:"Programming Lab",
+        code:"BCA205",
+        marks:92,
+        max:100,
+        grade:"O",
+        gradePoint:10,
+        credits:2
+    },
+
+
+    {
+        semester:"3rd Semester",
+        subject:"Database Management System",
+        code:"BCA301",
+        marks:89,
+        max:100,
+        grade:"A+",
+        gradePoint:9,
+        credits:4
+    },
+
+    {
+        semester:"3rd Semester",
+        subject:"Web Programming",
+        code:"BCA302",
+        marks:87,
+        max:100,
+        grade:"A+",
+        gradePoint:9,
+        credits:4
+    },
+
+    {
+        semester:"3rd Semester",
+        subject:"Computer Networks",
+        code:"BCA303",
+        marks:81,
+        max:100,
+        grade:"A",
+        gradePoint:8,
+        credits:4
+    },
+
+    {
+        semester:"3rd Semester",
+        subject:"Operating Systems",
+        code:"BCA304",
+        marks:85,
+        max:100,
+        grade:"A",
+        gradePoint:8,
+        credits:4
+    },
+
+    {
+        semester:"3rd Semester",
+        subject:"Web Programming Lab",
+        code:"BCA305",
+        marks:95,
+        max:100,
+        grade:"O",
+        gradePoint:10,
+        credits:2
+    },
+
+
+    {
+        semester:"4th Semester",
+        subject:"Software Engineering",
+        code:"BCA401",
+        marks:91,
+        max:100,
+        grade:"O",
+        gradePoint:10,
+        credits:4
+    },
+
+    {
+        semester:"4th Semester",
+        subject:"Artificial Intelligence",
+        code:"BCA402",
+        marks:88,
+        max:100,
+        grade:"A+",
+        gradePoint:9,
+        credits:4
+    },
+
+    {
+        semester:"4th Semester",
+        subject:"Computer Graphics",
+        code:"BCA403",
+        marks:84,
+        max:100,
+        grade:"A",
+        gradePoint:8,
+        credits:4
+    },
+
+    {
+        semester:"4th Semester",
+        subject:"Python Programming",
+        code:"BCA404",
+        marks:90,
+        max:100,
+        grade:"O",
+        gradePoint:10,
+        credits:4
+    },
+
+    {
+        semester:"4th Semester",
+        subject:"Python Lab",
+        code:"BCA405",
+        marks:93,
+        max:100,
+        grade:"O",
+        gradePoint:10,
+        credits:2
+    },
+
+
+    {
+        semester:"5th Semester",
+        subject:"Cloud Computing",
+        code:"BCA501",
+        marks:92,
+        max:100,
+        grade:"O",
+        gradePoint:10,
+        credits:4
+    },
+
+    {
+        semester:"5th Semester",
+        subject:"Machine Learning",
+        code:"BCA502",
+        marks:89,
+        max:100,
+        grade:"A+",
+        gradePoint:9,
+        credits:4
+    },
+
+    {
+        semester:"5th Semester",
+        subject:"Cyber Security",
+        code:"BCA503",
+        marks:86,
+        max:100,
+        grade:"A+",
+        gradePoint:9,
+        credits:4
+    },
+
+    {
+        semester:"5th Semester",
+        subject:"Mobile Application Development",
+        code:"BCA504",
+        marks:84,
+        max:100,
+        grade:"A",
+        gradePoint:8,
+        credits:4
+    },
+
+    {
+        semester:"5th Semester",
+        subject:"Project Work",
+        code:"BCA505",
+        marks:95,
+        max:100,
+        grade:"O",
+        gradePoint:10,
+        credits:3
+    }
+
+];
+
+const SEMESTERS = [
+    "1st Semester",
+    "2nd Semester",
+    "3rd Semester",
+    "4th Semester",
+    "5th Semester"
+];
+
+
+/* =====================================================
+   RESULT HELPERS
+===================================================== */
+
+function semesterRows(semester){
+    return RESULTS.filter(function(r){
+        return r.semester === semester;
+    });
+}
+
+function semesterSGPA(semester){
+
+    const rows = semesterRows(semester);
+
+    const credits = rows.reduce(
+        function(sum,r){
+            return sum + r.credits;
+        },
+        0
+    );
+
+    if(!credits){
+        return "0.00";
+    }
+
+    const points = rows.reduce(
+        function(sum,r){
+            return sum + (r.gradePoint * r.credits);
+        },
+        0
+    );
+
+    return (points / credits).toFixed(2);
+}
+
+function overallCGPA(){
+
+    const credits = RESULTS.reduce(
+        function(sum,r){
+            return sum + r.credits;
+        },
+        0
+    );
+
+    const points = RESULTS.reduce(
+        function(sum,r){
+            return sum + (r.gradePoint * r.credits);
+        },
+        0
+    );
+
+    return (points / credits).toFixed(2);
+}
+
+function semesterPercentage(semester){
+
+    const rows = semesterRows(semester);
+
+    if(!rows.length){
+        return 0;
+    }
+
+    const marks = rows.reduce(
+        function(sum,r){
+            return sum + r.marks;
+        },
+        0
+    );
+
+    const max = rows.reduce(
+        function(sum,r){
+            return sum + r.max;
+        },
+        0
+    );
+
+    return Math.round((marks / max) * 100);
+}
+
+function latestSemester(){
+    return SEMESTERS[SEMESTERS.length - 1];
+}
+
+
+/* =====================================================
+   CLOCK
+===================================================== */
+
+function updateClock(){
+
+    const now = new Date();
+
+    let hours = now.getHours();
+
+    const minutes =
+        String(now.getMinutes()).padStart(2,"0");
+
+    const seconds =
+        String(now.getSeconds()).padStart(2,"0");
+
+    const ampm =
+        hours >= 12 ? "PM" : "AM";
+
+    hours = hours % 12 || 12;
+
+    document.getElementById("clock").textContent =
+        hours +
+        ":" +
+        minutes +
+        ":" +
+        seconds +
+        " " +
+        ampm;
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+
+/* =====================================================
+   SEMESTER FILTER
+===================================================== */
+
+function populateSemesterFilter(){
+
+    const select =
+        document.getElementById("semesterFilter");
+
+    SEMESTERS.forEach(function(semester){
+
+        const option =
+            document.createElement("option");
+
+        option.value = semester;
+        option.textContent = semester;
+
+        select.appendChild(option);
+    });
+}
+
+
+/* =====================================================
+   OVERVIEW
+===================================================== */
+
+function renderOverview(){
+
+    const latest = latestSemester();
+
+    const rows = semesterRows(latest);
+
+    const totalCredits =
+        RESULTS.reduce(
+            function(sum,r){
+                return sum + r.credits;
+            },
+            0
+        );
+
+    const passed =
+        rows.filter(function(r){
+            return r.marks >= 40;
+        }).length;
+
+    const percentage =
+        semesterPercentage(latest);
+
+    document.getElementById("currentSGPA").textContent =
+        semesterSGPA(latest);
+
+    document.getElementById("overallCGPA").textContent =
+        overallCGPA();
+
+    document.getElementById("statCredits").textContent =
+        totalCredits;
+
+    document.getElementById("statSubjects").textContent =
+        rows.length;
+
+    document.getElementById("statPassed").textContent =
+        passed;
+
+    document.getElementById("statPercentage").textContent =
+        percentage + "%";
+
+    document.getElementById("heroTitle").textContent =
+        "Your " + latest + " result is ready 🎓";
+
+    document.getElementById("heroText").textContent =
+        "You scored " +
+        percentage +
+        "% in " +
+        latest +
+        " with an SGPA of " +
+        semesterSGPA(latest) +
+        ". Click any subject card to view complete result details.";
+}
+
+
+/* =====================================================
+   RESULT CARDS
+===================================================== */
+
+function renderResults(){
+
+    const semester =
+        document.getElementById("semesterFilter").value;
+
+    const grade =
+        document.getElementById("gradeFilter").value;
+
+    const list =
+        document.getElementById("resultsList");
+
+    let rows = RESULTS.slice();
+
+    if(semester !== "all"){
+
+        rows = rows.filter(function(r){
+            return r.semester === semester;
+        });
+    }
+
+    if(grade !== "all"){
+
+        rows = rows.filter(function(r){
+            return r.grade === grade;
+        });
+    }
+
+    list.innerHTML = "";
+
+    if(!rows.length){
+
+        list.innerHTML =
+            '<div class="empty-note">No results match your filters 🔍</div>';
+
+        return;
+    }
+
+    rows.forEach(function(r){
+
+        const card =
+            document.createElement("div");
+
+        card.className = "result-card";
+
+        card.onclick = function(){
+            showResultDetails(r);
+        };
+
+        const percentage =
+            Math.round((r.marks / r.max) * 100);
+
+        card.innerHTML =
+
+            '<div class="result-icon">📚</div>' +
+
+            '<div class="result-info">' +
+
+                '<strong>' +
+                    r.subject +
+                '</strong>' +
+
+                '<span>' +
+                    r.code +
+                    ' • ' +
+                    r.semester +
+                '</span>' +
+
+                '<div class="result-meta">' +
+
+                    '<span class="result-tag">' +
+                        r.marks +
+                        '/' +
+                        r.max +
+                        ' Marks' +
+                    '</span>' +
+
+                    '<span class="result-tag">' +
+                        percentage +
+                        '%' +
+                    '</span>' +
+
+                '</div>' +
+
+            '</div>' +
+
+            '<div class="grade-box">' +
+
+                '<strong>' +
+                    r.grade +
+                '</strong>' +
+
+                '<span>' +
+                    r.gradePoint +
+                    ' GP' +
+                '</span>' +
+
+            '</div>';
+
+        list.appendChild(card);
+    });
+}
+
+
+/* =====================================================
+   PERFORMANCE
+===================================================== */
+
+function renderPerformance(){
+
+    const grid =
+        document.getElementById("performanceGrid");
+
+    grid.innerHTML = "";
+
+    SEMESTERS.forEach(function(semester){
+
+        const sgpa =
+            semesterSGPA(semester);
+
+        const percentage =
+            semesterPercentage(semester);
+
+        const card =
+            document.createElement("div");
+
+        card.className =
+            "performance-card";
+
+        card.onclick = function(){
+
+            document.getElementById(
+                "semesterFilter"
+            ).value = semester;
+
+            document.getElementById(
+                "gradeFilter"
+            ).value = "all";
+
+            renderResults();
+
+            showToast(
+                "Showing " + semester
+            );
+        };
+
+        card.innerHTML =
+
+            '<span>' +
+                semester.toUpperCase() +
+            '</span>' +
+
+            '<strong>' +
+                sgpa +
+            '</strong>' +
+
+            '<div class="performance-bar">' +
+                '<i style="width:' +
+                    Math.min(100,percentage) +
+                '%"></i>' +
+            '</div>' +
+
+            '<small>' +
+                percentage +
+                '% overall' +
+            '</small>';
+
+        grid.appendChild(card);
+    });
+}
+
+
+/* =====================================================
+   SUMMARY CARDS
+===================================================== */
+
+function showSummary(type){
+
+    const latest =
+        latestSemester();
+
+    const rows =
+        semesterRows(latest);
+
+    if(type === "credits"){
+
+        const credits =
+            RESULTS.reduce(
+                function(sum,r){
+                    return sum + r.credits;
+                },
+                0
+            );
+
+        showToast(
+            credits +
+            " credits completed 🎓"
+        );
+    }
+
+    if(type === "subjects"){
+
+        showToast(
+            rows.length +
+            " subjects in " +
+            latest +
+            " 📚"
+        );
+    }
+
+    if(type === "passed"){
+
+        const passed =
+            rows.filter(function(r){
+                return r.marks >= 40;
+            });
+
+        showToast(
+            passed.length +
+            " subjects passed ✅"
+        );
+    }
+
+    if(type === "percentage"){
+
+        showToast(
+            semesterPercentage(latest) +
+            "% in " +
+            latest +
+            " ⭐"
+        );
+    }
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+function openModal(title,html){
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent = title;
+
+    document.getElementById(
+        "modalContent"
+    ).innerHTML = html;
+
+    document.getElementById(
+        "resultsModal"
+    ).classList.add("show");
+}
+
+function showResultDetails(r){
+
+    const percentage =
+        Math.round((r.marks / r.max) * 100);
+
+    openModal(
+
+        r.subject,
+
+        "<p><strong>Semester:</strong> " +
+            r.semester +
+        "</p>" +
+
+        "<p><strong>Subject Code:</strong> " +
+            r.code +
+        "</p>" +
+
+        "<p><strong>Marks:</strong> " +
+            r.marks +
+            " / " +
+            r.max +
+        "</p>" +
+
+        "<p><strong>Percentage:</strong> " +
+            percentage +
+            "%" +
+        "</p>" +
+
+        "<p><strong>Grade:</strong> " +
+            r.grade +
+        "</p>" +
+
+        "<p><strong>Grade Point:</strong> " +
+            r.gradePoint +
+        "</p>" +
+
+        "<p><strong>Credits:</strong> " +
+            r.credits +
+        "</p>" +
+
+        "<div class='tip-box'>" +
+            "Your result details are shown above. Keep tracking your semester performance regularly. 📈" +
+        "</div>"
+    );
+}
+
+function showPerformance(){
+
+    let html =
+        "<p><strong>Overall CGPA:</strong> " +
+        overallCGPA() +
+        "</p>";
+
+    html +=
+        "<p><strong>Latest SGPA:</strong> " +
+        semesterSGPA(latestSemester()) +
+        "</p>";
+
+    html +=
+        "<p><strong>Latest Percentage:</strong> " +
+        semesterPercentage(latestSemester()) +
+        "%</p>";
+
+    SEMESTERS.forEach(function(s){
+
+        html +=
+            "<p><strong>" +
+            s +
+            ":</strong> SGPA " +
+            semesterSGPA(s) +
+            " • " +
+            semesterPercentage(s) +
+            "%</p>";
+    });
+
+    openModal(
+        "📈 Semester Performance",
+        html
+    );
+}
+
+function showNotifications(){
+
+    openModal(
+
+        "🔔 Notifications",
+
+        "<p><strong>Results Update</strong></p>" +
+
+        "<p>📈 Your latest semester result is available.</p>" +
+
+        "<p>🎓 Current SGPA: " +
+            semesterSGPA(latestSemester()) +
+        "</p>" +
+
+        "<p>⭐ Overall CGPA: " +
+            overallCGPA() +
+        "</p>"
+    );
+}
+
+function closeModal(){
+
+    document.getElementById(
+        "resultsModal"
+    ).classList.remove("show");
+}
+
+function closeModalOutside(event){
+
+    if(
+        event.target ===
+        document.getElementById("resultsModal")
+    ){
+        closeModal();
+    }
+}
+
+
+/* =====================================================
+   DOWNLOAD RESULTS
+===================================================== */
+
+function downloadResults(){
+
+    let text =
+        "CampusConnect - Student Results\n";
+
+    text +=
+        "================================\n\n";
+
+    text +=
+        "Student: Student\n";
+
+    text +=
+        "Course: BCA - 5th Semester\n\n";
+
+    SEMESTERS.forEach(function(s){
+
+        text += s + "\n";
+
+        text +=
+            "SGPA: " +
+            semesterSGPA(s) +
+            "\n";
+
+        semesterRows(s).forEach(function(r){
+
+            text +=
+                r.subject +
+                " (" +
+                r.code +
+                ") - " +
+                r.marks +
+                "/" +
+                r.max +
+                " - Grade " +
+                r.grade +
+                " - " +
+                r.gradePoint +
+                " GP\n";
+        });
+
+        text += "\n";
+    });
+
+    text +=
+        "Overall CGPA: " +
+        overallCGPA();
+
+    const blob =
+        new Blob(
+            [text],
+            {type:"text/plain"}
+        );
+
+    const link =
+        document.createElement("a");
+
+    link.href =
+        URL.createObjectURL(blob);
+
+    link.download =
+        "student-results.txt";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+
+    showToast(
+        "Results downloaded 📄"
+    );
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent =
+        message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toast._timer);
+
+    toast._timer =
+        setTimeout(
+            function(){
+                toast.classList.remove("show");
+            },
+            2500
+        );
+}
+
+
+/* =====================================================
+   CHATBOT
+===================================================== */
+
+function openChatPanel(){
+
+    document.getElementById(
+        "chatbotPanel"
+    ).classList.add("open");
+
+    document.getElementById(
+        "chatBubble"
+    ).classList.add("hide");
+}
+
+function closeChatPanel(){
+
+    document.getElementById(
+        "chatbotPanel"
+    ).classList.remove("open");
+
+    document.getElementById(
+        "chatBubble"
+    ).classList.remove("hide");
+}
+
+function quickChat(text){
+
+    document.getElementById(
+        "chatInput"
+    ).value = text;
+
+    sendChat();
+}
+
+function addMessage(cls,html){
+
+    const body =
+        document.getElementById("chatBody");
+
+    const msg =
+        document.createElement("div");
+
+    msg.className =
+        cls;
+
+    msg.innerHTML =
+        html;
+
+    body.appendChild(msg);
+
+    body.scrollTop =
+        body.scrollHeight;
+
+    return msg;
+}
+
+
+/* =====================================================
+   CHATBOT REPLIES
+===================================================== */
+
+function botReply(text){
+
+    const lower =
+        text.toLowerCase();
+
+    const latest =
+        latestSemester();
+
+    if(
+        /^(hi|hello|hey|hii|yo)\b/.test(lower)
+    ){
+
+        return "👋 Hey! Ask me about your SGPA, CGPA, marks, grades or semester results.";
+    }
+
+    if(lower.includes("cgpa")){
+
+        return (
+            "⭐ Your overall CGPA is " +
+            overallCGPA() +
+            "."
+        );
+    }
+
+    if(
+        lower.includes("sgpa") ||
+        lower.includes("latest result")
+    ){
+
+        return (
+            "📈 Your latest SGPA for " +
+            latest +
+            " is " +
+            semesterSGPA(latest) +
+            ". Your percentage is " +
+            semesterPercentage(latest) +
+            "%."
+        );
+    }
+
+    if(
+        lower.includes("pass") ||
+        lower.includes("cleared")
+    ){
+
+        const passed =
+            semesterRows(latest)
+            .filter(function(r){
+                return r.marks >= 40;
+            });
+
+        return (
+            "✅ You passed " +
+            passed.length +
+            " subjects in " +
+            latest +
+            ": " +
+            passed.map(function(r){
+                return r.subject;
+            }).join(", ") +
+            "."
+        );
+    }
+
+    if(
+        lower.includes("mark") ||
+        lower.includes("score")
+    ){
+
+        return (
+            "📚 Your latest semester percentage is " +
+            semesterPercentage(latest) +
+            "%. Open a subject card to see its detailed marks and grade."
+        );
+    }
+
+    if(lower.includes("grade")){
+
+        return (
+            "⭐ Your latest semester includes grades such as O, A+ and A. Tap a result card to see the exact grade for each subject."
+        );
+    }
+
+    if(lower.includes("semester")){
+
+        return (
+            "🎓 You have results recorded for " +
+            SEMESTERS.join(", ") +
+            "."
+        );
+    }
+
+    if(lower.includes("thank")){
+
+        return (
+            "😊 Anytime! I'm here whenever you need help with your results."
+        );
+    }
+
+    return (
+        "😊 I can help with your CGPA, SGPA, marks, grades and semester results. Try asking \"What is my CGPA?\""
+    );
+}
+
+function sendChat(){
+
+    const input =
+        document.getElementById("chatInput");
+
+    const text =
+        input.value.trim();
+
+    if(!text){
+        return;
+    }
+
+    addMessage(
+        "user-message",
+        escapeHtml(text)
+    );
+
+    input.value = "";
+
+    const typing =
+        addMessage(
+            "typing",
+            "<i></i><i></i><i></i>"
+        );
+
+    setTimeout(function(){
+
+        typing.remove();
+
+        addMessage(
+            "bot-message",
+            botReply(text)
+        );
+
+    },600);
+}
+
+function handleChatKey(event){
+
+    if(event.key === "Enter"){
+        sendChat();
+    }
+}
+
+function escapeHtml(str){
+
+    return str
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;");
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function confirmLogout(){
+
+    return confirm(
+        "Are you sure you want to logout?"
+    );
+}
+
+
+/* =====================================================
+   ESCAPE KEY
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Escape"){
+
+            closeModal();
+            closeChatPanel();
+        }
+    }
+);
+
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+populateSemesterFilter();
+
+renderOverview();
+
+renderResults();
+
+renderPerformance();
+
+setTimeout(function(){
+
+    addMessage(
+        "bot-message",
+        "Your latest SGPA is <strong>" +
+        semesterSGPA(latestSemester()) +
+        "</strong> and your overall CGPA is <strong>" +
+        overallCGPA() +
+        "</strong>. Ask me anything about your results. 🎓"
+    );
+
+},1200);
+
+</script>
+
+<script src="../js/api-base.js"></script>
+<script src="../js/cc-session.js"></script>
+<script src="../js/admin-edit.js"></script>
+<script src="../js/program-scope.js"></script>
+<script src="../js/chatbot.js"></script>
+</body>
+</html>

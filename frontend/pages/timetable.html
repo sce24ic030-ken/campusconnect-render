@@ -1,0 +1,3481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CampusConnect | Timetable</title>
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+
+    font-family:"Segoe UI",Arial,sans-serif;
+
+    background:#f4f6ff;
+    color:#17203a;
+
+    overflow:hidden;
+}
+
+button,
+input,
+select{
+    font-family:inherit;
+}
+
+
+/* =========================================================
+   SIDEBAR - SAME AS FACULTY / COURSES
+========================================================= */
+
+.sidebar{
+    position:fixed;
+
+    left:0;
+    top:0;
+    bottom:0;
+
+    width:268px;
+    min-width:268px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #172a70 0%,
+            #28237d 48%,
+            #5520a7 100%
+        );
+
+    color:white;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    z-index:1000;
+
+    padding-bottom:20px;
+
+    scrollbar-width:thin;
+    scrollbar-color:rgba(255,255,255,.25) transparent;
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.brand{
+    height:120px;
+
+    display:flex;
+    align-items:center;
+
+    padding:22px 18px;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.12);
+}
+
+.logo-box{
+    width:52px;
+    height:52px;
+
+    border-radius:16px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #24b8ff,
+            #7144f5
+        );
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.20);
+}
+
+.brand-text{
+    margin-left:13px;
+}
+
+.brand-title{
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
+
+.brand-subtitle{
+    font-size:12px;
+    opacity:.72;
+    margin-top:3px;
+}
+
+
+/* =========================================================
+   MENU
+========================================================= */
+
+.menu{
+    padding:25px 14px;
+}
+
+.menu-title{
+    font-size:12px;
+    font-weight:700;
+
+    color:rgba(255,255,255,.52);
+
+    letter-spacing:1px;
+
+    padding:0 11px 10px;
+}
+
+.menu-section{
+    margin-top:20px;
+}
+
+.nav-item{
+    width:100%;
+
+    display:flex;
+    align-items:center;
+
+    min-height:49px;
+
+    padding:0 14px;
+
+    margin:5px 0;
+
+    border-radius:13px;
+
+    color:rgba(255,255,255,.84);
+
+    text-decoration:none;
+
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        color .2s ease;
+}
+
+.nav-item:hover{
+    background:rgba(255,255,255,.12);
+
+    color:white;
+
+    transform:translateX(3px);
+}
+
+.nav-item.active{
+    color:white;
+
+    background:
+        linear-gradient(
+            90deg,
+            #22b9f5,
+            #6942f4
+        );
+
+    box-shadow:
+        0 9px 22px rgba(0,0,0,.18);
+}
+
+.nav-icon{
+    width:31px;
+
+    font-size:20px;
+
+    text-align:center;
+
+    margin-right:10px;
+}
+
+.nav-text{
+    font-size:15px;
+    font-weight:650;
+}
+
+.logout{
+    margin-top:14px;
+
+    padding-top:15px;
+
+    border-top:
+        1px solid rgba(255,255,255,.13);
+}
+
+
+/* =========================================================
+   MAIN AREA
+========================================================= */
+
+.main-area{
+    margin-left:268px;
+
+    width:auto;
+    height:100vh;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f8f9ff,
+            #eef1fb
+        );
+}
+
+
+/* =========================================================
+   TOP HEADER
+========================================================= */
+
+.top-header{
+    height:120px;
+
+    background:
+        rgba(255,255,255,.96);
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:22px 28px;
+
+    border-bottom:
+        1px solid #e9ebf5;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:100;
+}
+
+.header-left h1{
+    font-size:30px;
+
+    line-height:1.05;
+
+    font-weight:800;
+}
+
+.header-left p{
+    margin-top:7px;
+
+    color:#8990a7;
+
+    font-size:14px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+
+    gap:18px;
+}
+
+.time-box{
+    font-size:18px;
+
+    font-weight:750;
+
+    color:#59617d;
+}
+
+.notification{
+    width:48px;
+    height:48px;
+
+    background:#fff;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:22px;
+
+    box-shadow:
+        0 5px 18px rgba(40,35,100,.10);
+
+    position:relative;
+}
+
+.notification::after{
+    content:"";
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:#ff4f8b;
+
+    position:absolute;
+
+    top:7px;
+    right:8px;
+}
+
+.profile-mini{
+    display:flex;
+    align-items:center;
+
+    gap:10px;
+}
+
+.profile-circle{
+    width:48px;
+    height:48px;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #25b8ee,
+            #466cf1
+        );
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:20px;
+
+    font-weight:800;
+}
+
+.profile-info strong{
+    display:block;
+
+    font-size:15px;
+}
+
+.profile-info span{
+    display:block;
+
+    color:#8d93a8;
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   PAGE CONTENT
+========================================================= */
+
+.page-content{
+    padding:20px 24px 35px;
+
+    width:100%;
+}
+
+.page-heading{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:20px;
+}
+
+.page-heading h2{
+    font-size:24px;
+
+    font-weight:800;
+}
+
+.page-heading p{
+    color:#8990a7;
+
+    font-size:13px;
+
+    margin-top:5px;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.header-actions{
+    display:flex;
+    gap:9px;
+}
+
+.action-btn{
+    border:none;
+
+    padding:11px 15px;
+
+    border-radius:11px;
+
+    cursor:pointer;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    transition:.2s;
+}
+
+.print-btn{
+    color:#6845e9;
+
+    background:white;
+
+    border:
+        1px solid #e2e5f1;
+}
+
+.today-btn{
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #24aaf1,
+            #7040ef
+        );
+}
+
+.action-btn:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(40,35,100,.12);
+}
+
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+.summary-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,minmax(0,1fr));
+
+    gap:18px;
+
+    margin-bottom:20px;
+}
+
+.summary-card{
+    background:white;
+
+    border:
+        1px solid #e9ebf5;
+
+    border-radius:17px;
+
+    padding:18px;
+
+    min-height:120px;
+
+    box-shadow:
+        0 8px 25px rgba(40,35,100,.06);
+
+    transition:.2s;
+}
+
+.summary-card:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 13px 30px rgba(40,35,100,.10);
+}
+
+.summary-top{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.summary-title{
+    color:#7f88a5;
+
+    font-size:12px;
+
+    font-weight:650;
+}
+
+.summary-icon{
+    width:38px;
+    height:38px;
+
+    border-radius:12px;
+
+    background:#f0f3ff;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:19px;
+}
+
+.summary-number{
+    font-size:25px;
+
+    font-weight:800;
+
+    color:#3063df;
+
+    margin-top:9px;
+}
+
+.summary-small{
+    color:#9aa2b9;
+
+    font-size:10px;
+
+    margin-top:2px;
+}
+
+
+/* =========================================================
+   TIMETABLE CARD
+========================================================= */
+
+.timetable-card{
+    background:white;
+
+    border:
+        1px solid #e9ebf5;
+
+    border-radius:17px;
+
+    box-shadow:
+        0 8px 25px rgba(40,35,100,.06);
+
+    overflow:hidden;
+
+    margin-bottom:20px;
+}
+
+.timetable-header{
+    padding:20px;
+
+    border-bottom:
+        1px solid #edf0f6;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+}
+
+.timetable-header h3{
+    font-size:17px;
+}
+
+.timetable-header p{
+    color:#9299ae;
+
+    font-size:11px;
+
+    margin-top:4px;
+}
+
+
+/* =========================================================
+   SUBJECT FILTER
+========================================================= */
+
+.filter-box{
+    display:flex;
+    gap:8px;
+}
+
+.filter-box select{
+    height:37px;
+
+    border:
+        1px solid #e1e4ef;
+
+    border-radius:10px;
+
+    padding:0 10px;
+
+    color:#68728d;
+
+    background:white;
+
+    outline:none;
+
+    font-size:11px;
+}
+
+.filter-box select:focus{
+    border-color:#7244e8;
+}
+
+
+/* =========================================================
+   DAY TABS
+========================================================= */
+
+.day-tabs{
+    display:flex;
+
+    gap:7px;
+
+    padding:15px 20px;
+
+    overflow-x:auto;
+
+    border-bottom:
+        1px solid #edf0f6;
+}
+
+.day-tab{
+    border:
+        1px solid #e0e3f0;
+
+    background:white;
+
+    color:#737c96;
+
+    border-radius:20px;
+
+    padding:8px 15px;
+
+    cursor:pointer;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    white-space:nowrap;
+
+    transition:.2s;
+}
+
+.day-tab:hover{
+    background:#f0edff;
+
+    color:#6845e9;
+}
+
+.day-tab.active{
+    color:white;
+
+    border-color:transparent;
+
+    background:
+        linear-gradient(
+            135deg,
+            #24aaf1,
+            #7040ef
+        );
+
+    box-shadow:
+        0 6px 16px rgba(80,60,210,.18);
+}
+
+
+/* =========================================================
+   CLASS LIST
+========================================================= */
+
+.class-list{
+    padding:5px 20px 20px;
+}
+
+.class-item{
+    display:grid;
+
+    grid-template-columns:
+        100px 1fr auto;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:17px 5px;
+
+    border-bottom:
+        1px solid #f0f1f7;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.class-item:last-child{
+    border-bottom:none;
+}
+
+.class-item:hover{
+    background:#fafaff;
+
+    transform:translateX(3px);
+}
+
+.class-time{
+    color:#6845e9;
+
+    font-size:13px;
+
+    font-weight:750;
+}
+
+.class-main{
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+.subject-icon{
+    width:43px;
+    height:43px;
+
+    border-radius:13px;
+
+    background:#f0f3ff;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:20px;
+
+    flex-shrink:0;
+}
+
+.subject-info strong{
+    display:block;
+
+    font-size:14px;
+
+    color:#17203a;
+}
+
+.subject-info span{
+    display:block;
+
+    color:#9299ae;
+
+    font-size:11px;
+
+    margin-top:4px;
+}
+
+.class-status{
+    padding:6px 10px;
+
+    border-radius:20px;
+
+    font-size:9px;
+
+    font-weight:750;
+}
+
+.status-class{
+    background:#edf8ff;
+
+    color:#238acb;
+}
+
+.status-lab{
+    background:#f3edff;
+
+    color:#7040df;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-state{
+    display:none;
+
+    text-align:center;
+
+    padding:55px 20px;
+
+    color:#8990a7;
+}
+
+.empty-state div{
+    font-size:48px;
+
+    margin-bottom:10px;
+}
+
+.empty-state strong{
+    display:block;
+
+    color:#59617d;
+
+    font-size:15px;
+
+    margin-bottom:5px;
+}
+
+.empty-state p{
+    font-size:11px;
+}
+
+
+/* =========================================================
+   FLOATING CHATBOT
+   SAME SIZE AS FACULTY / COURSES
+========================================================= */
+
+.chat-bubble{
+    position:fixed;
+
+    right:24px;
+    bottom:24px;
+
+    width:64px;
+    height:64px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6543e8,
+            #a855f7
+        );
+
+    color:white;
+
+    font-size:30px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 12px 28px rgba(101,67,232,.35);
+
+    z-index:9998;
+
+    transition:.2s;
+}
+
+.chat-bubble:hover{
+    transform:scale(1.06);
+}
+
+
+/* =========================================================
+   RED DOT ON CHATBOT
+========================================================= */
+
+.chat-bubble::after{
+    content:"";
+
+    position:absolute;
+
+    top:2px;
+    right:2px;
+
+    width:13px;
+    height:13px;
+
+    background:#ff4f6d;
+
+    border:
+        3px solid #f4f6ff;
+
+    border-radius:50%;
+
+    box-shadow:
+        0 2px 6px rgba(255,79,109,.35);
+}
+
+
+/* =========================================================
+   CHATBOT PANEL
+========================================================= */
+
+.chatbot-panel{
+    position:fixed;
+
+    right:24px;
+    bottom:24px;
+
+    width:320px;
+    height:460px;
+
+    background:white;
+
+    border-radius:22px;
+
+    border:
+        1px solid #e5e6f2;
+
+    box-shadow:
+        0 15px 45px rgba(40,35,100,.15);
+
+    z-index:9999;
+
+    display:none;
+
+    flex-direction:column;
+
+    overflow:hidden;
+}
+
+.chatbot-panel.show{
+    display:flex;
+}
+
+
+/* =========================================================
+   CHAT HEADER
+========================================================= */
+
+.chat-header{
+    min-height:82px;
+
+    flex-shrink:0;
+
+    padding:15px;
+
+    display:flex;
+
+    align-items:center;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #29277d,
+            #7137d8
+        );
+}
+
+.robot-icon{
+    width:45px;
+    height:45px;
+
+    border-radius:14px;
+
+    background:
+        rgba(255,255,255,.15);
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:24px;
+
+    margin-right:10px;
+}
+
+.chat-title strong{
+    display:block;
+
+    font-size:15px;
+}
+
+.chat-title span{
+    display:block;
+
+    font-size:10px;
+
+    margin-top:3px;
+
+    color:
+        rgba(255,255,255,.78);
+}
+
+.online-dot{
+    display:inline-block;
+
+    width:7px;
+    height:7px;
+
+    background:#57e6a3;
+
+    border-radius:50%;
+
+    margin-right:4px;
+}
+
+.chat-close{
+    margin-left:auto;
+
+    width:32px;
+    height:32px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.15);
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+}
+
+
+/* =========================================================
+   CHAT BODY
+========================================================= */
+
+.chat-body{
+    flex:1;
+
+    min-height:0;
+
+    padding:17px 14px;
+
+    overflow-y:auto;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fafbff,
+            #f4f5fb
+        );
+}
+
+.bot-message{
+    background:white;
+
+    border:
+        1px solid #e7e9f3;
+
+    border-radius:14px;
+
+    padding:12px;
+
+    margin-bottom:10px;
+
+    color:#65708d;
+
+    font-size:11px;
+
+    line-height:1.6;
+
+    box-shadow:
+        0 5px 15px rgba(40,35,100,.04);
+}
+
+.user-message{
+    background:
+        linear-gradient(
+            135deg,
+            #6241e8,
+            #7b3ee0
+        );
+
+    color:white;
+
+    padding:10px 12px;
+
+    border-radius:
+        14px 14px 4px 14px;
+
+    margin:
+        9px 0 9px 20px;
+
+    font-size:11px;
+
+    line-height:1.5;
+}
+
+
+/* =========================================================
+   QUICK BUTTONS
+========================================================= */
+
+.quick-buttons{
+    display:flex;
+
+    gap:5px;
+
+    flex-wrap:wrap;
+
+    padding:9px 14px;
+
+    background:white;
+
+    border-top:
+        1px solid #eceef5;
+}
+
+.quick-btn{
+    border:
+        1px solid #e0e3f0;
+
+    background:white;
+
+    color:#6b54d9;
+
+    border-radius:20px;
+
+    padding:7px 9px;
+
+    font-size:9px;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.quick-btn:hover{
+    background:#f0edff;
+}
+
+
+/* =========================================================
+   CHAT INPUT
+========================================================= */
+
+.chat-footer{
+    flex-shrink:0;
+
+    padding:10px;
+
+    background:white;
+
+    border-top:
+        1px solid #eceef5;
+
+    display:flex;
+
+    gap:7px;
+}
+
+.chat-input{
+    flex:1;
+
+    min-width:0;
+
+    height:40px;
+
+    border:
+        1px solid #e1e4ef;
+
+    border-radius:12px;
+
+    outline:none;
+
+    padding:0 11px;
+
+    font-size:11px;
+
+    color:#555e78;
+}
+
+.chat-input:focus{
+    border-color:#7244e8;
+
+    box-shadow:
+        0 0 0 3px rgba(114,68,232,.08);
+}
+
+.send-btn{
+    width:40px;
+    height:40px;
+
+    border:none;
+
+    border-radius:12px;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6543e8,
+            #843de0
+        );
+
+    cursor:pointer;
+
+    font-size:17px;
+
+    transition:.2s;
+}
+
+.send-btn:hover{
+    transform:scale(1.05);
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal{
+    position:fixed;
+
+    inset:0;
+
+    background:
+        rgba(20,25,65,.55);
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    z-index:30000;
+
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:min(480px,95%);
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:
+        0 25px 70px rgba(20,25,70,.25);
+
+    animation:
+        modalIn .2s ease;
+}
+
+@keyframes modalIn{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(15px)
+            scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+.modal-top{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:20px;
+}
+
+.modal-top h3{
+    font-size:19px;
+}
+
+.close-btn{
+    width:35px;
+    height:35px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#f0f2fa;
+
+    color:#68728d;
+
+    cursor:pointer;
+
+    font-size:18px;
+}
+
+.detail-box{
+    background:#f8f9ff;
+
+    border-radius:14px;
+
+    padding:15px;
+
+    margin-bottom:10px;
+}
+
+.detail-label{
+    color:#9299ae;
+
+    font-size:10px;
+
+    margin-bottom:3px;
+}
+
+.detail-value{
+    color:#39425e;
+
+    font-size:13px;
+
+    font-weight:700;
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast{
+    position:fixed;
+
+    left:50%;
+
+    bottom:25px;
+
+    transform:
+        translateX(-50%)
+        translateY(20px);
+
+    background:#29277d;
+
+    color:white;
+
+    padding:12px 18px;
+
+    border-radius:12px;
+
+    font-size:12px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.25s;
+
+    z-index:40000;
+}
+
+.toast.show{
+    opacity:1;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1150px){
+
+    .sidebar{
+        width:230px;
+        min-width:230px;
+    }
+
+    .main-area{
+        margin-left:230px;
+    }
+
+    .summary-grid{
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+    }
+
+    .chatbot-panel{
+        right:18px;
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .sidebar{
+        width:80px;
+        min-width:80px;
+    }
+
+    .brand{
+        justify-content:center;
+        padding:15px;
+    }
+
+    .brand-text,
+    .menu-title,
+    .nav-text{
+        display:none;
+    }
+
+    .nav-item{
+        justify-content:center;
+        padding:0;
+    }
+
+    .nav-icon{
+        margin:0;
+    }
+
+    .main-area{
+        margin-left:80px;
+    }
+
+    .top-header{
+        padding:15px;
+    }
+
+    .header-left h1{
+        font-size:22px;
+    }
+
+    .header-left p,
+    .profile-info,
+    .time-box{
+        display:none;
+    }
+
+    .page-content{
+        padding:15px;
+    }
+
+    .page-heading{
+        align-items:flex-start;
+
+        flex-direction:column;
+
+        gap:12px;
+    }
+
+    .summary-grid{
+        grid-template-columns:1fr;
+    }
+
+    .timetable-header{
+        align-items:flex-start;
+
+        flex-direction:column;
+
+        gap:12px;
+    }
+
+    .class-item{
+        grid-template-columns:
+            75px 1fr;
+    }
+
+    .class-status{
+        display:none;
+    }
+
+    .chatbot-panel{
+        width:92vw;
+
+        right:4vw;
+        left:4vw;
+
+        bottom:20px;
+
+        height:460px;
+    }
+
+}
+
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print{
+
+    .sidebar,
+    .top-header,
+    .chat-bubble,
+    .chatbot-panel,
+    .header-actions,
+    .day-tabs,
+    .filter-box{
+        display:none !important;
+    }
+
+    .main-area{
+        margin:0;
+
+        width:100%;
+
+        height:auto;
+
+        overflow:visible;
+    }
+
+    .page-content{
+        padding:20px;
+    }
+
+    .timetable-card,
+    .summary-card{
+        box-shadow:none;
+    }
+
+    body{
+        background:white;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="logo-box">
+            🎓
+        </div>
+
+        <div class="brand-text">
+
+            <div class="brand-title">
+                CampusConnect
+            </div>
+
+            <div class="brand-subtitle">
+                AI College Companion
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu">
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+
+        <a class="nav-item" href="../dashboard.html">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+
+        <a class="nav-item" href="courses.html">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Courses</span>
+        </a>
+
+
+        <a class="nav-item active" href="timetable.html">
+            <span class="nav-icon">🗓️</span>
+            <span class="nav-text">Timetable</span>
+        </a>
+
+
+        <a class="nav-item" href="assignments.html">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Assignments</span>
+        </a>
+
+
+        <a class="nav-item" href="attendance.html">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Attendance</span>
+        </a>
+
+
+        <a class="nav-item" href="academics.html">
+            <span class="nav-icon">🎓</span>
+            <span class="nav-text">Academics</span>
+        </a>
+
+
+        <a class="nav-item" href="faculty.html">
+            <span class="nav-icon">👨‍🏫</span>
+            <span class="nav-text">Faculty</span>
+        </a>
+
+
+        <div class="menu-section">
+
+            <div class="menu-title">
+                CAREER
+            </div>
+
+            <a class="nav-item" href="placement.html">
+                <span class="nav-icon">💼</span>
+                <span class="nav-text">Placement</span>
+            </a>
+
+            <a class="nav-item" href="results.html">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Results</span>
+            </a>
+
+        </div>
+
+
+        <div class="menu-section">
+
+            <div class="menu-title">
+                CAMPUS
+            </div>
+
+            <a class="nav-item" href="documents.html">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Documents</span>
+            </a>
+
+            <a class="nav-item" href="complaints.html">
+                <span class="nav-icon">📢</span>
+                <span class="nav-text">Complaints</span>
+            </a>
+
+            <a class="nav-item" href="feedback.html">
+                <span class="nav-icon">💬</span>
+                <span class="nav-text">Feedback</span>
+            </a>
+
+            <a class="nav-item" href="lost_found.html">
+                <span class="nav-icon">🔎</span>
+                <span class="nav-text">Lost &amp; Found</span>
+            </a>
+
+            <a class="nav-item" href="campus.html">
+                <span class="nav-icon">🏫</span>
+                <span class="nav-text">Campus</span>
+            </a>
+
+            <a class="nav-item" href="events.html">
+                <span class="nav-icon">🎉</span>
+                <span class="nav-text">Events</span>
+            </a>
+
+            <a class="nav-item" href="exams.html">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Exams</span>
+            </a>
+
+            <a class="nav-item" href="notifications.html">
+                <span class="nav-icon">🔔</span>
+                <span class="nav-text">Notifications</span>
+            </a>
+
+        </div>
+
+
+        <div class="menu-section">
+
+            <div class="menu-title">
+                ACCOUNT
+            </div>
+
+            <a class="nav-item" href="profile.html">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">Profile</span>
+            </a>
+
+            <a class="nav-item" href="settings.html">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+
+            <div class="logout">
+
+                <a
+                    class="nav-item"
+                    href="../index.html"
+                    onclick="return confirmLogout()"
+                >
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN AREA
+===================================================== -->
+
+<main class="main-area">
+
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+        <div class="header-left">
+
+            <h1>
+                Student<br>
+                Timetable
+            </h1>
+
+            <p>
+                View and manage your weekly class schedule
+            </p>
+
+        </div>
+
+
+        <div class="header-right">
+
+            <div
+                class="time-box"
+                id="clock"
+            >
+                6:00 PM
+            </div>
+
+
+            <div class="notification">
+                🔔
+            </div>
+
+
+            <div class="profile-mini">
+
+                <div class="profile-circle">
+                    P
+                </div>
+
+                <div class="profile-info">
+
+                    <strong>
+                        Student
+                    </strong>
+
+                    <span>
+                        BCA • 5th Sem
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+
+    <div class="page-content">
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+
+                <h2>
+                    🗓️ My Timetable
+                </h2>
+
+                <p>
+                    Select a day to view your scheduled classes.
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    class="action-btn today-btn"
+                    onclick="goToday()"
+                >
+                    Today
+                </button>
+
+                <button
+                    class="action-btn print-btn"
+                    onclick="printTimetable()"
+                >
+                    🖨 Print
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        <section class="summary-grid">
+
+
+            <div class="summary-card">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        TODAY'S CLASSES
+                    </div>
+
+                    <div class="summary-icon">
+                        🗓️
+                    </div>
+
+                </div>
+
+                <div
+                    class="summary-number"
+                    id="todayCount"
+                >
+                    0
+                </div>
+
+                <div class="summary-small">
+                    Scheduled classes
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        FIRST CLASS
+                    </div>
+
+                    <div class="summary-icon">
+                        ⏰
+                    </div>
+
+                </div>
+
+                <div
+                    class="summary-number"
+                    id="firstClass"
+                >
+                    --
+                </div>
+
+                <div class="summary-small">
+                    Start time
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        LAB SESSIONS
+                    </div>
+
+                    <div class="summary-icon">
+                        💻
+                    </div>
+
+                </div>
+
+                <div
+                    class="summary-number"
+                    id="labCount"
+                >
+                    0
+                </div>
+
+                <div class="summary-small">
+                    Practical sessions
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        WEEKLY CLASSES
+                    </div>
+
+                    <div class="summary-icon">
+                        📚
+                    </div>
+
+                </div>
+
+                <div
+                    class="summary-number"
+                    id="weeklyCount"
+                >
+                    0
+                </div>
+
+                <div class="summary-small">
+                    Total scheduled
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- TIMETABLE -->
+
+        <section class="timetable-card">
+
+
+            <div class="timetable-header">
+
+                <div>
+
+                    <h3>
+                        Weekly Schedule
+                    </h3>
+
+                    <p id="selectedDayText">
+                        Monday schedule
+                    </p>
+
+                </div>
+
+
+                <div class="filter-box">
+
+                    <select
+                        id="subjectFilter"
+                        onchange="renderTimetable()"
+                    >
+
+                        <option value="all">
+                            All Subjects
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- DAY BUTTONS -->
+
+            <div class="day-tabs">
+
+                <button
+                    class="day-tab active"
+                    data-day="Monday"
+                    onclick="selectDay('Monday')"
+                >
+                    Monday
+                </button>
+
+                <button
+                    class="day-tab"
+                    data-day="Tuesday"
+                    onclick="selectDay('Tuesday')"
+                >
+                    Tuesday
+                </button>
+
+                <button
+                    class="day-tab"
+                    data-day="Wednesday"
+                    onclick="selectDay('Wednesday')"
+                >
+                    Wednesday
+                </button>
+
+                <button
+                    class="day-tab"
+                    data-day="Thursday"
+                    onclick="selectDay('Thursday')"
+                >
+                    Thursday
+                </button>
+
+                <button
+                    class="day-tab"
+                    data-day="Friday"
+                    onclick="selectDay('Friday')"
+                >
+                    Friday
+                </button>
+
+                <button
+                    class="day-tab"
+                    data-day="Saturday"
+                    onclick="selectDay('Saturday')"
+                >
+                    Saturday
+                </button>
+
+            </div>
+
+
+            <!-- CLASS LIST -->
+
+            <div
+                class="class-list"
+                id="classList"
+            ></div>
+
+
+            <!-- EMPTY -->
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <div>
+                    📚
+                </div>
+
+                <strong>
+                    No classes found
+                </strong>
+
+                <p>
+                    There are no classes matching this filter.
+                </p>
+
+            </div>
+
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- =====================================================
+     FLOATING CHATBOT BUTTON
+===================================================== -->
+
+<button
+    class="chat-bubble"
+    id="chatBubble"
+    onclick="toggleChat()"
+    aria-label="Open AI College Companion"
+>
+    🤖
+</button>
+
+
+<!-- =====================================================
+     CHATBOT PANEL
+===================================================== -->
+
+<aside
+    class="chatbot-panel"
+    id="chatbotPanel"
+>
+
+
+    <div class="chat-header">
+
+        <div class="robot-icon">
+            🤖
+        </div>
+
+        <div class="chat-title">
+
+            <strong>
+                AI College Companion
+            </strong>
+
+            <span>
+                <i class="online-dot"></i>
+                Online • Ready to help
+            </span>
+
+        </div>
+
+
+        <button
+            class="chat-close"
+            onclick="toggleChat()"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+    <div
+        class="chat-body"
+        id="chatBody"
+    >
+
+        <div class="bot-message">
+
+            👋 Hi! I'm your
+            <strong>AI College Companion.</strong>
+
+            <br><br>
+
+            I can help you understand your timetable,
+            classes, subjects and schedule.
+
+        </div>
+
+
+        <div class="bot-message">
+
+            What would you like to know today? 😊
+
+        </div>
+
+    </div>
+
+
+    <div class="quick-buttons">
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('Show my timetable')"
+        >
+            Today's timetable
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('What is my first class?')"
+        >
+            First class
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('Show my labs')"
+        >
+            My labs
+        </button>
+
+    </div>
+
+
+    <div class="chat-footer">
+
+        <input
+            id="chatInput"
+            class="chat-input"
+            type="text"
+            placeholder="Ask your companion..."
+            onkeydown="handleChatKey(event)"
+        >
+
+        <button
+            class="send-btn"
+            onclick="sendChat()"
+        >
+            ➤
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     CLASS DETAILS MODAL
+===================================================== -->
+
+<div
+    class="modal"
+    id="classModal"
+    onclick="closeModalOutside(event)"
+>
+
+
+    <div class="modal-box">
+
+
+        <div class="modal-top">
+
+            <h3 id="modalTitle">
+                Class Details
+            </h3>
+
+            <button
+                class="close-btn"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <div class="detail-label">
+                SUBJECT
+            </div>
+
+            <div
+                class="detail-value"
+                id="modalSubject"
+            >
+                --
+            </div>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <div class="detail-label">
+                TIME
+            </div>
+
+            <div
+                class="detail-value"
+                id="modalTime"
+            >
+                --
+            </div>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <div class="detail-label">
+                FACULTY
+            </div>
+
+            <div
+                class="detail-value"
+                id="modalFaculty"
+            >
+                --
+            </div>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <div class="detail-label">
+                ROOM
+            </div>
+
+            <div
+                class="detail-value"
+                id="modalRoom"
+            >
+                --
+            </div>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <div class="detail-label">
+                TYPE
+            </div>
+
+            <div
+                class="detail-value"
+                id="modalType"
+            >
+                --
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast"
+>
+    Done
+</div>
+
+
+<script>
+
+/* =========================================================
+   CHATBOT TOGGLE
+========================================================= */
+
+function toggleChat(){
+
+    const panel =
+        document.getElementById("chatbotPanel");
+
+    const bubble =
+        document.getElementById("chatBubble");
+
+    const isOpen =
+        panel.classList.toggle("show");
+
+    bubble.style.display =
+        isOpen ? "none" : "flex";
+
+    if(isOpen){
+
+        document
+            .getElementById("chatInput")
+            .focus();
+
+    }
+
+}
+
+
+/* =========================================================
+   TIMETABLE DATA
+========================================================= */
+
+const timetableData = {
+
+    Monday:[
+        {
+            time:"09:00 AM",
+            subject:"Database Management System",
+            faculty:"Prof. Sharma",
+            room:"Room 204",
+            type:"Class",
+            icon:"🗄️"
+        },
+
+        {
+            time:"11:00 AM",
+            subject:"Web Programming",
+            faculty:"Prof. Priya",
+            room:"Lab 2",
+            type:"Lab",
+            icon:"💻"
+        },
+
+        {
+            time:"02:00 PM",
+            subject:"Software Engineering",
+            faculty:"Prof. Kumar",
+            room:"Room 305",
+            type:"Class",
+            icon:"⚙️"
+        }
+    ],
+
+
+    Tuesday:[
+        {
+            time:"09:00 AM",
+            subject:"Computer Networks",
+            faculty:"Prof. Rao",
+            room:"Room 201",
+            type:"Class",
+            icon:"🌐"
+        },
+
+        {
+            time:"11:00 AM",
+            subject:"Database Management System",
+            faculty:"Prof. Sharma",
+            room:"Lab 1",
+            type:"Lab",
+            icon:"🗄️"
+        },
+
+        {
+            time:"02:00 PM",
+            subject:"Mathematics",
+            faculty:"Prof. Mehta",
+            room:"Room 103",
+            type:"Class",
+            icon:"📐"
+        }
+    ],
+
+
+    Wednesday:[
+        {
+            time:"09:00 AM",
+            subject:"Web Programming",
+            faculty:"Prof. Priya",
+            room:"Lab 2",
+            type:"Lab",
+            icon:"💻"
+        },
+
+        {
+            time:"11:00 AM",
+            subject:"Software Engineering",
+            faculty:"Prof. Kumar",
+            room:"Room 305",
+            type:"Class",
+            icon:"⚙️"
+        },
+
+        {
+            time:"02:00 PM",
+            subject:"Computer Networks",
+            faculty:"Prof. Rao",
+            room:"Room 201",
+            type:"Class",
+            icon:"🌐"
+        }
+    ],
+
+
+    Thursday:[
+        {
+            time:"09:00 AM",
+            subject:"Mathematics",
+            faculty:"Prof. Mehta",
+            room:"Room 103",
+            type:"Class",
+            icon:"📐"
+        },
+
+        {
+            time:"11:00 AM",
+            subject:"Database Management System",
+            faculty:"Prof. Sharma",
+            room:"Room 204",
+            type:"Class",
+            icon:"🗄️"
+        },
+
+        {
+            time:"02:00 PM",
+            subject:"Web Programming",
+            faculty:"Prof. Priya",
+            room:"Lab 2",
+            type:"Lab",
+            icon:"💻"
+        }
+    ],
+
+
+    Friday:[
+        {
+            time:"09:00 AM",
+            subject:"Software Engineering",
+            faculty:"Prof. Kumar",
+            room:"Room 305",
+            type:"Class",
+            icon:"⚙️"
+        },
+
+        {
+            time:"11:00 AM",
+            subject:"Computer Networks",
+            faculty:"Prof. Rao",
+            room:"Room 201",
+            type:"Class",
+            icon:"🌐"
+        },
+
+        {
+            time:"02:00 PM",
+            subject:"Web Programming",
+            faculty:"Prof. Priya",
+            room:"Lab 2",
+            type:"Lab",
+            icon:"💻"
+        }
+    ],
+
+
+    Saturday:[
+        {
+            time:"09:00 AM",
+            subject:"Database Management System",
+            faculty:"Prof. Sharma",
+            room:"Room 204",
+            type:"Class",
+            icon:"🗄️"
+        },
+
+        {
+            time:"11:00 AM",
+            subject:"Mathematics",
+            faculty:"Prof. Mehta",
+            room:"Room 103",
+            type:"Class",
+            icon:"📐"
+        }
+    ]
+
+};
+
+
+/* =========================================================
+   CURRENT DAY
+========================================================= */
+
+let selectedDay = "Monday";
+
+
+/* =========================================================
+   PAGE LOAD
+========================================================= */
+
+window.addEventListener(
+    "load",
+    function(){
+
+        updateClock();
+
+        setInterval(
+            updateClock,
+            1000
+        );
+
+        populateSubjects();
+
+        renderTimetable();
+
+        updateWeeklyStats();
+
+    }
+);
+
+
+/* =========================================================
+   CLOCK
+========================================================= */
+
+function updateClock(){
+
+    const now =
+        new Date();
+
+    let hours =
+        now.getHours();
+
+    const minutes =
+        String(
+            now.getMinutes()
+        ).padStart(2,"0");
+
+    const ampm =
+        hours >= 12
+            ? "PM"
+            : "AM";
+
+    hours =
+        hours % 12 || 12;
+
+    document.getElementById(
+        "clock"
+    ).innerText =
+        hours +
+        ":" +
+        minutes +
+        " " +
+        ampm;
+
+}
+
+
+/* =========================================================
+   SUBJECT FILTER
+========================================================= */
+
+function populateSubjects(){
+
+    const select =
+        document.getElementById(
+            "subjectFilter"
+        );
+
+    const subjects =
+        new Set();
+
+    Object.values(
+        timetableData
+    ).forEach(
+        day => {
+
+            day.forEach(
+                item => {
+
+                    subjects.add(
+                        item.subject
+                    );
+
+                }
+            );
+
+        }
+    );
+
+
+    [...subjects]
+        .sort()
+        .forEach(
+            subject => {
+
+                const option =
+                    document.createElement(
+                        "option"
+                    );
+
+                option.value =
+                    subject;
+
+                option.textContent =
+                    subject;
+
+                select.appendChild(
+                    option
+                );
+
+            }
+        );
+
+}
+
+
+/* =========================================================
+   SELECT DAY
+========================================================= */
+
+function selectDay(day){
+
+    selectedDay =
+        day;
+
+    document
+        .querySelectorAll(
+            ".day-tab"
+        )
+        .forEach(
+            button => {
+
+                button.classList.toggle(
+                    "active",
+                    button.dataset.day === day
+                );
+
+            }
+        );
+
+
+    document.getElementById(
+        "selectedDayText"
+    ).textContent =
+        day +
+        " schedule";
+
+
+    renderTimetable();
+
+}
+
+
+/* =========================================================
+   RENDER TIMETABLE
+========================================================= */
+
+function renderTimetable(){
+
+    const list =
+        document.getElementById(
+            "classList"
+        );
+
+    const empty =
+        document.getElementById(
+            "emptyState"
+        );
+
+    const filter =
+        document.getElementById(
+            "subjectFilter"
+        ).value;
+
+
+    list.innerHTML = "";
+
+
+    let classes =
+        timetableData[
+            selectedDay
+        ] || [];
+
+
+    if(filter !== "all"){
+
+        classes =
+            classes.filter(
+                item =>
+                    item.subject === filter
+            );
+
+    }
+
+
+    if(classes.length === 0){
+
+        empty.style.display =
+            "block";
+
+        updateDayStats([]);
+
+        return;
+
+    }
+
+
+    empty.style.display =
+        "none";
+
+
+    classes.forEach(
+        item => {
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+            row.className =
+                "class-item";
+
+
+            row.onclick =
+                function(){
+
+                    openClassModal(
+                        item
+                    );
+
+                };
+
+
+            const statusClass =
+                item.type === "Lab"
+                    ? "status-lab"
+                    : "status-class";
+
+
+            row.innerHTML = `
+
+                <div class="class-time">
+                    ${item.time}
+                </div>
+
+
+                <div class="class-main">
+
+                    <div class="subject-icon">
+                        ${item.icon}
+                    </div>
+
+
+                    <div class="subject-info">
+
+                        <strong>
+                            ${item.subject}
+                        </strong>
+
+                        <span>
+                            ${item.room}
+                            •
+                            ${item.faculty}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="class-status ${statusClass}">
+                    ${item.type}
+                </div>
+
+            `;
+
+
+            list.appendChild(
+                row
+            );
+
+        }
+    );
+
+
+    updateDayStats(
+        classes
+    );
+
+}
+
+
+/* =========================================================
+   DAY STATS
+========================================================= */
+
+function updateDayStats(
+    classes
+){
+
+    document.getElementById(
+        "todayCount"
+    ).textContent =
+        classes.length;
+
+
+    document.getElementById(
+        "firstClass"
+    ).textContent =
+        classes.length
+            ? classes[0].time
+            : "--";
+
+
+    document.getElementById(
+        "labCount"
+    ).textContent =
+        classes.filter(
+            item =>
+                item.type === "Lab"
+        ).length;
+
+}
+
+
+/* =========================================================
+   WEEKLY STATS
+========================================================= */
+
+function updateWeeklyStats(){
+
+    let total = 0;
+
+
+    Object.values(
+        timetableData
+    ).forEach(
+        day => {
+
+            total +=
+                day.length;
+
+        }
+    );
+
+
+    document.getElementById(
+        "weeklyCount"
+    ).textContent =
+        total;
+
+}
+
+
+/* =========================================================
+   TODAY BUTTON
+========================================================= */
+
+function goToday(){
+
+    const days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+    ];
+
+
+    const today =
+        days[
+            new Date().getDay()
+        ];
+
+
+    if(timetableData[today]){
+
+        selectDay(
+            today
+        );
+
+    }
+    else{
+
+        selectDay(
+            "Monday"
+        );
+
+        showToast(
+            "No Saturday/Sunday classes. Showing Monday."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+function printTimetable(){
+
+    window.print();
+
+}
+
+
+/* =========================================================
+   CLASS MODAL
+========================================================= */
+
+function openClassModal(
+    item
+){
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        item.subject;
+
+
+    document.getElementById(
+        "modalSubject"
+    ).textContent =
+        item.subject;
+
+
+    document.getElementById(
+        "modalTime"
+    ).textContent =
+        selectedDay +
+        " • " +
+        item.time;
+
+
+    document.getElementById(
+        "modalFaculty"
+    ).textContent =
+        item.faculty;
+
+
+    document.getElementById(
+        "modalRoom"
+    ).textContent =
+        item.room;
+
+
+    document.getElementById(
+        "modalType"
+    ).textContent =
+        item.type;
+
+
+    document.getElementById(
+        "classModal"
+    ).classList.add(
+        "show"
+    );
+
+}
+
+
+function closeModal(){
+
+    document.getElementById(
+        "classModal"
+    ).classList.remove(
+        "show"
+    );
+
+}
+
+
+function closeModalOutside(
+    event
+){
+
+    if(
+        event.target ===
+        document.getElementById(
+            "classModal"
+        )
+    ){
+
+        closeModal();
+
+    }
+
+}
+
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.key === "Escape"
+        ){
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   QUICK CHAT
+========================================================= */
+
+function quickChat(
+    text
+){
+
+    document.getElementById(
+        "chatInput"
+    ).value =
+        text;
+
+    sendChat();
+
+}
+
+
+/* =========================================================
+   CHATBOT
+========================================================= */
+
+function sendChat(){
+
+    const input =
+        document.getElementById(
+            "chatInput"
+        );
+
+    const text =
+        input.value.trim();
+
+
+    if(!text){
+        return;
+    }
+
+
+    const chatBody =
+        document.getElementById(
+            "chatBody"
+        );
+
+
+    const user =
+        document.createElement(
+            "div"
+        );
+
+    user.className =
+        "user-message";
+
+    user.innerText =
+        text;
+
+
+    chatBody.appendChild(
+        user
+    );
+
+
+    input.value =
+        "";
+
+
+    chatBody.scrollTop =
+        chatBody.scrollHeight;
+
+
+    setTimeout(
+        function(){
+
+            const bot =
+                document.createElement(
+                    "div"
+                );
+
+            bot.className =
+                "bot-message";
+
+
+            const lower =
+                text.toLowerCase();
+
+
+            let response =
+                "I can help you with your timetable, classes and schedule.";
+
+
+            if(
+                lower.includes(
+                    "timetable"
+                ) ||
+                lower.includes(
+                    "schedule"
+                )
+            ){
+
+                response =
+                    "📅 You are currently viewing your weekly timetable. Use the day buttons above to switch between Monday and Saturday.";
+
+            }
+
+
+            else if(
+                lower.includes(
+                    "first"
+                ) &&
+                lower.includes(
+                    "class"
+                )
+            ){
+
+                const classes =
+                    timetableData[
+                        selectedDay
+                    ];
+
+
+                response =
+                    classes &&
+                    classes.length
+
+                    ? "⏰ Your first class on " +
+                      selectedDay +
+                      " starts at " +
+                      classes[0].time +
+                      " — " +
+                      classes[0].subject +
+                      "."
+
+                    : "There are no classes scheduled.";
+
+            }
+
+
+            else if(
+                lower.includes(
+                    "lab"
+                )
+            ){
+
+                const labs =
+                    timetableData[
+                        selectedDay
+                    ].filter(
+                        item =>
+                            item.type === "Lab"
+                    );
+
+
+                if(labs.length){
+
+                    response =
+                        "💻 Your " +
+                        selectedDay +
+                        " lab session" +
+                        (
+                            labs.length > 1
+                                ? "s are"
+                                : " is"
+                        ) +
+                        ": " +
+                        labs
+                            .map(
+                                item =>
+                                    item.subject +
+                                    " at " +
+                                    item.time
+                            )
+                            .join(", ") +
+                        ".";
+
+                }
+                else{
+
+                    response =
+                        "There are no lab sessions on " +
+                        selectedDay +
+                        ".";
+
+                }
+
+            }
+
+
+            else if(
+                lower.includes(
+                    "monday"
+                )
+            ){
+
+                selectDay(
+                    "Monday"
+                );
+
+                response =
+                    "📅 I've opened your Monday timetable.";
+
+            }
+
+
+            else if(
+                lower.includes(
+                    "tuesday"
+                )
+            ){
+
+                selectDay(
+                    "Tuesday"
+                );
+
+                response =
+                    "📅 I've opened your Tuesday timetable.";
+
+            }
+
+
+            else if(
+                lower.includes(
+                    "wednesday"
+                )
+            ){
+
+                selectDay(
+                    "Wednesday"
+                );
+
+                response =
+                    "📅 I've opened your Wednesday timetable.";
+
+            }
+
+
+            else if(
+                lower.includes(
+                    "thursday"
+                )
+            ){
+
+                selectDay(
+                    "Thursday"
+                );
+
+                response =
+                    "📅 I've opened your Thursday timetable.";
+
+            }
+
+
+            else if(
+                lower.includes(
+                    "friday"
+                )
+            ){
+
+                selectDay(
+                    "Friday"
+                );
+
+                response =
+                    "📅 I've opened your Friday timetable.";
+
+            }
+
+
+            else if(
+                lower.includes(
+                    "saturday"
+                )
+            ){
+
+                selectDay(
+                    "Saturday"
+                );
+
+                response =
+                    "📅 I've opened your Saturday timetable.";
+
+            }
+
+
+            bot.innerText =
+                response;
+
+
+            chatBody.appendChild(
+                bot
+            );
+
+
+            chatBody.scrollTop =
+                chatBody.scrollHeight;
+
+
+        },
+        450
+    );
+
+}
+
+
+/* =========================================================
+   ENTER KEY
+========================================================= */
+
+function handleChatKey(
+    event
+){
+
+    if(
+        event.key === "Enter"
+    ){
+
+        sendChat();
+
+    }
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showToast(
+    message
+){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.innerText =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    setTimeout(
+        function(){
+
+            toast.classList.remove(
+                "show"
+            );
+
+        },
+        2500
+    );
+
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+function confirmLogout(){
+
+    return confirm(
+        "Are you sure you want to logout?"
+    );
+
+}
+
+</script>
+
+<script src="../js/api-base.js"></script>
+<script src="../js/cc-session.js"></script>
+    <script src="../js/admin-edit.js"></script>
+<script src="../js/program-scope.js"></script>
+<script src="../js/chatbot.js"></script>
+</body>
+</html>

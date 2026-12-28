@@ -1,0 +1,2584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect | Campus</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html,body{
+    width:100%;
+    height:100%;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:#f4f6ff;
+    color:#17203a;
+    overflow:hidden;
+}
+
+button,input,select{font-family:inherit;}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:268px;
+    min-width:268px;
+    background:linear-gradient(180deg,#172a70 0%,#28237d 48%,#5520a7 100%);
+    color:white;
+    overflow-y:auto;
+    overflow-x:hidden;
+    z-index:1000;
+    padding-bottom:20px;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(255,255,255,.25) transparent;
+}
+
+.brand{
+    height:120px;
+    display:flex;
+    align-items:center;
+    padding:22px 18px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.logo-box{
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    background:linear-gradient(135deg,#24b8ff,#7144f5);
+    box-shadow:0 10px 25px rgba(0,0,0,.20);
+}
+
+.brand-text{margin-left:13px;}
+
+.brand-title{
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
+
+.brand-subtitle{
+    font-size:12px;
+    opacity:.72;
+    margin-top:3px;
+}
+
+.menu{padding:25px 14px;}
+
+.menu-title{
+    font-size:12px;
+    font-weight:700;
+    color:rgba(255,255,255,.52);
+    letter-spacing:1px;
+    padding:0 11px 10px;
+}
+
+.menu-section{margin-top:20px;}
+
+.nav-item{
+    width:100%;
+    display:flex;
+    align-items:center;
+    min-height:49px;
+    padding:0 14px;
+    margin:5px 0;
+    border-radius:13px;
+    color:rgba(255,255,255,.84);
+    text-decoration:none;
+    transition:transform .2s ease,background .2s ease,color .2s ease;
+}
+
+.nav-item:hover{
+    background:rgba(255,255,255,.12);
+    color:white;
+    transform:translateX(3px);
+}
+
+.nav-item.active{
+    color:white;
+    background:linear-gradient(90deg,#22b9f5,#6942f4);
+    box-shadow:0 9px 22px rgba(0,0,0,.18);
+}
+
+.nav-icon{
+    width:31px;
+    font-size:20px;
+    text-align:center;
+    margin-right:10px;
+}
+
+.nav-text{
+    font-size:15px;
+    font-weight:650;
+}
+
+.logout{
+    margin-top:14px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,.13);
+}
+
+/* ================= MAIN ================= */
+
+.main-area{
+    margin-left:268px;
+    width:auto;
+    height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    background:linear-gradient(180deg,#f8f9ff,#eef1fb);
+}
+
+.top-header{
+    height:120px;
+    background:rgba(255,255,255,.96);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 28px;
+    border-bottom:1px solid #e9ebf5;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.header-left h1{
+    font-size:30px;
+    line-height:1.05;
+    font-weight:800;
+}
+
+.header-left p{
+    margin-top:7px;
+    color:#8990a7;
+    font-size:14px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.time-box{
+    font-size:18px;
+    font-weight:750;
+    color:#59617d;
+}
+
+.notification{
+    width:48px;
+    height:48px;
+    background:#fff;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    box-shadow:0 5px 18px rgba(40,35,100,.10);
+    position:relative;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.notification:hover{transform:scale(1.06);}
+
+.notification::after{
+    content:"";
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#ff4f8b;
+    position:absolute;
+    top:7px;
+    right:8px;
+}
+
+.profile-mini{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.profile-circle{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#25b8ee,#466cf1);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:800;
+}
+
+.profile-info strong{
+    display:block;
+    font-size:15px;
+}
+
+.profile-info span{
+    display:block;
+    color:#8d93a8;
+    font-size:12px;
+}
+
+.page-content{
+    padding:20px 24px 35px;
+    width:100%;
+}
+
+.page-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.page-heading h2{
+    font-size:24px;
+    font-weight:800;
+}
+
+.page-heading p{
+    margin-top:6px;
+    color:#8990a7;
+    font-size:13px;
+}
+
+.heading-btn{
+    border:none;
+    border-radius:11px;
+    padding:11px 16px;
+    color:white;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    box-shadow:0 8px 20px rgba(85,50,190,.25);
+    transition:.2s;
+}
+
+.heading-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* ================= HERO ================= */
+
+.campus-hero{
+    width:100%;
+    min-height:190px;
+    border-radius:20px;
+    padding:28px 32px;
+    color:white;
+    background:linear-gradient(120deg,#19398d,#4828c8 55%,#7738dd);
+    box-shadow:0 14px 35px rgba(55,44,150,.20);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.campus-hero::before{
+    content:"";
+    position:absolute;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    right:-80px;
+    top:-110px;
+    background:rgba(255,255,255,.08);
+}
+
+.campus-hero::after{
+    content:"";
+    position:absolute;
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    right:150px;
+    bottom:-100px;
+    background:rgba(255,255,255,.05);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero-content h3{
+    font-size:23px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.hero-content p{
+    font-size:12px;
+    color:rgba(255,255,255,.76);
+    max-width:560px;
+    line-height:1.7;
+}
+
+.hero-action{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.stat-box{
+    min-width:110px;
+    padding:17px 20px;
+    border-radius:15px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.15);
+    text-align:center;
+    backdrop-filter:blur(5px);
+}
+
+.stat-box strong{
+    display:block;
+    font-size:30px;
+    font-weight:800;
+}
+
+.stat-box span{
+    display:block;
+    font-size:10px;
+    margin-top:4px;
+    color:rgba(255,255,255,.72);
+}
+
+/* ================= SUMMARY ================= */
+
+.summary-grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+    margin-bottom:20px;
+}
+
+.summary-card{
+    background:white;
+    border:1px solid #e9ebf5;
+    border-radius:17px;
+    padding:18px;
+    min-height:120px;
+    box-shadow:0 8px 25px rgba(40,35,100,.06);
+    transition:.2s;
+    cursor:pointer;
+}
+
+.summary-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 35px rgba(40,35,100,.12);
+}
+
+.summary-top{
+    display:flex;
+    justify-content:space-between;
+}
+
+.summary-title{
+    color:#7f88a5;
+    font-size:12px;
+    font-weight:700;
+}
+
+.summary-icon{
+    width:43px;
+    height:43px;
+    border-radius:13px;
+    background:#f0f3ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+}
+
+.summary-number{
+    font-size:27px;
+    font-weight:800;
+    margin-top:9px;
+    color:#3063df;
+}
+
+.summary-small{
+    color:#9aa2b9;
+    font-size:10px;
+    margin-top:2px;
+}
+
+/* ================= CONTENT CARD ================= */
+
+.content-card{
+    background:white;
+    border:1px solid #e9ebf5;
+    border-radius:17px;
+    padding:20px;
+    box-shadow:0 8px 25px rgba(40,35,100,.06);
+    margin-bottom:20px;
+}
+
+.card-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.card-heading h3{
+    font-size:17px;
+}
+
+.card-tools{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.search-box{
+    height:38px;
+    border:1px solid #e1e4ef;
+    border-radius:10px;
+    padding:0 12px;
+    color:#39425e;
+    background:white;
+    outline:none;
+    font-size:11px;
+    min-width:200px;
+    transition:.2s;
+}
+
+.search-box:focus{
+    border-color:#a99bf0;
+}
+
+.filter-select{
+    height:38px;
+    border:1px solid #e1e4ef;
+    border-radius:10px;
+    padding:0 11px;
+    color:#68728d;
+    background:white;
+    outline:none;
+    font-size:11px;
+    cursor:pointer;
+}
+
+/* ================= CAMPUS GRID ================= */
+
+.campus-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;
+}
+
+.campus-card{
+    border:1px solid #eceef5;
+    border-radius:16px;
+    background:#fafbff;
+    padding:17px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.campus-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 28px rgba(40,35,100,.10);
+    border-color:#dcd6fb;
+}
+
+.campus-card-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:12px;
+}
+
+.campus-icon{
+    width:52px;
+    height:52px;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    background:#f0f3ff;
+}
+
+.campus-status{
+    padding:5px 9px;
+    border-radius:20px;
+    background:#eafaf3;
+    color:#21a66b;
+    font-size:9px;
+    font-weight:700;
+}
+
+.campus-status.closed{
+    background:#fff0f2;
+    color:#e15b70;
+}
+
+.campus-card h4{
+    font-size:14px;
+    color:#27304b;
+}
+
+.campus-card p{
+    margin-top:5px;
+    color:#9299ae;
+    font-size:10.5px;
+    line-height:1.5;
+}
+
+.campus-meta{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin-top:12px;
+}
+
+.campus-tag{
+    padding:5px 9px;
+    border-radius:20px;
+    background:#edf8ff;
+    color:#238acb;
+    font-size:9px;
+    font-weight:700;
+}
+
+.empty-note{
+    padding:25px 5px;
+    text-align:center;
+    color:#9aa2b9;
+    font-size:12px;
+    grid-column:1/-1;
+}
+
+/* ================= QUICK SERVICES ================= */
+
+.service-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+}
+
+.service-card{
+    padding:15px;
+    border:1px solid #eceef5;
+    border-radius:13px;
+    background:#fafbff;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.service-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(40,35,100,.08);
+}
+
+.service-icon{
+    font-size:24px;
+    margin-bottom:9px;
+}
+
+.service-card strong{
+    display:block;
+    color:#39425e;
+    font-size:12px;
+}
+
+.service-card span{
+    display:block;
+    margin-top:4px;
+    color:#9aa2b9;
+    font-size:9.5px;
+    line-height:1.4;
+}
+
+/* ================= CHATBOT ================= */
+
+.chat-bubble{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#6543e8,#a855f7);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    color:white;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 12px 30px rgba(101,67,232,.45);
+    z-index:9998;
+    transition:transform .2s ease;
+}
+
+.chat-bubble:hover{
+    transform:scale(1.08);
+}
+
+.chat-bubble::after{
+    content:"";
+    position:absolute;
+    top:4px;
+    right:4px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#ff4f8b;
+    border:2px solid white;
+}
+
+.chat-bubble.hide{
+    display:none;
+}
+
+.chatbot-panel{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:320px;
+    height:460px;
+    background:white;
+    border-radius:22px;
+    border:1px solid #e5e6f2;
+    box-shadow:0 20px 55px rgba(40,35,100,.25);
+    z-index:9999;
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    animation:panelIn .2s ease;
+}
+
+.chatbot-panel.open{
+    display:flex;
+}
+
+@keyframes panelIn{
+    from{opacity:0;transform:translateY(20px) scale(.96);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+.chat-header{
+    min-height:70px;
+    flex-shrink:0;
+    padding:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:white;
+    background:linear-gradient(135deg,#29277d,#7137d8);
+}
+
+.chat-header-left{
+    display:flex;
+    align-items:center;
+}
+
+.robot-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:rgba(255,255,255,.15);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    margin-right:10px;
+}
+
+.chat-title strong{
+    display:block;
+    font-size:14px;
+}
+
+.chat-title span{
+    display:block;
+    font-size:9px;
+    margin-top:2px;
+    color:rgba(255,255,255,.78);
+}
+
+.online-dot{
+    display:inline-block;
+    width:7px;
+    height:7px;
+    background:#57e6a3;
+    border-radius:50%;
+    margin-right:4px;
+}
+
+.close-chat{
+    width:30px;
+    height:30px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.chat-body{
+    flex:1;
+    min-height:0;
+    padding:14px;
+    overflow-y:auto;
+    background:linear-gradient(180deg,#fafbff,#f4f5fb);
+}
+
+.bot-message{
+    background:white;
+    border:1px solid #e7e9f3;
+    border-radius:14px;
+    padding:11px;
+    margin-bottom:9px;
+    color:#65708d;
+    font-size:11px;
+    line-height:1.55;
+    box-shadow:0 5px 15px rgba(40,35,100,.04);
+}
+
+.user-message{
+    background:linear-gradient(135deg,#6241e8,#7b3ee0);
+    color:white;
+    padding:9px 12px;
+    border-radius:14px 14px 4px 14px;
+    margin:8px 0 8px 25px;
+    font-size:11px;
+    line-height:1.5;
+}
+
+.typing{
+    display:flex;
+    gap:4px;
+    width:52px;
+    padding:12px;
+    background:white;
+    border:1px solid #e7e9f3;
+    border-radius:14px;
+    margin-bottom:9px;
+}
+
+.typing i{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#b9bed4;
+    animation:blink 1s infinite;
+}
+
+.typing i:nth-child(2){animation-delay:.2s;}
+.typing i:nth-child(3){animation-delay:.4s;}
+
+@keyframes blink{
+    0%,100%{opacity:.3;}
+    50%{opacity:1;}
+}
+
+.quick-buttons{
+    display:flex;
+    gap:5px;
+    flex-wrap:wrap;
+    padding:8px 12px;
+    background:white;
+    border-top:1px solid #eceef5;
+}
+
+.quick-btn{
+    border:1px solid #e0e3f0;
+    background:white;
+    color:#6b54d9;
+    border-radius:20px;
+    padding:6px 9px;
+    font-size:9px;
+    cursor:pointer;
+}
+
+.quick-btn:hover{
+    background:#f0edff;
+}
+
+.chat-footer{
+    flex-shrink:0;
+    padding:10px;
+    background:white;
+    border-top:1px solid #eceef5;
+    display:flex;
+    gap:7px;
+}
+
+.chat-input{
+    flex:1;
+    min-width:0;
+    height:38px;
+    border:1px solid #e1e4ef;
+    border-radius:12px;
+    outline:none;
+    padding:0 11px;
+    font-size:11px;
+    color:#555e78;
+}
+
+.send-btn{
+    width:38px;
+    height:38px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    cursor:pointer;
+    font-size:16px;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(20,25,65,.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:30000;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:min(500px,95%);
+    max-height:88vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 25px 70px rgba(20,25,70,.25);
+}
+
+.modal-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.modal-top h3{
+    font-size:19px;
+}
+
+.close-btn{
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:#f0f2fa;
+    color:#68728d;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.modal-content{
+    color:#68728d;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.modal-content p{
+    margin-bottom:6px;
+}
+
+.tip-box{
+    margin-top:12px;
+    padding:11px 13px;
+    border-radius:12px;
+    background:#f4f2ff;
+    color:#5d4fbe;
+    font-size:11px;
+    line-height:1.6;
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:18px;
+}
+
+.modal-btn{
+    border:none;
+    border-radius:10px;
+    padding:10px 15px;
+    cursor:pointer;
+    font-size:11px;
+    font-weight:700;
+}
+
+.modal-cancel{
+    background:#f0f2fa;
+    color:#68728d;
+}
+
+.modal-ok{
+    background:linear-gradient(135deg,#6543e8,#843de0);
+    color:white;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    transform:translateX(-50%) translateY(20px);
+    background:#29277d;
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    font-size:12px;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    z-index:40000;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1150px){
+
+    .sidebar{
+        width:230px;
+        min-width:230px;
+    }
+
+    .main-area{
+        margin-left:230px;
+    }
+
+    .summary-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .campus-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .service-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        width:80px;
+        min-width:80px;
+    }
+
+    .brand{
+        justify-content:center;
+        padding:15px;
+    }
+
+    .brand-text,
+    .menu-title,
+    .nav-text{
+        display:none;
+    }
+
+    .nav-item{
+        justify-content:center;
+        padding:0;
+    }
+
+    .nav-icon{
+        margin:0;
+    }
+
+    .main-area{
+        margin-left:80px;
+    }
+
+    .summary-grid{
+        grid-template-columns:1fr;
+    }
+
+    .campus-hero{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+    }
+
+    .campus-grid{
+        grid-template-columns:1fr;
+    }
+
+    .service-grid{
+        grid-template-columns:1fr;
+    }
+
+    .card-tools{
+        width:100%;
+    }
+
+    .search-box{
+        flex:1;
+        min-width:0;
+    }
+
+    .chatbot-panel{
+        width:92vw;
+        right:4vw;
+        left:4vw;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="logo-box">🎓</div>
+
+        <div class="brand-text">
+            <div class="brand-title">CampusConnect</div>
+            <div class="brand-subtitle">AI College Companion</div>
+        </div>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a class="nav-item" href="../dashboard.html">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+        <a class="nav-item" href="courses.html">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Courses</span>
+        </a>
+
+        <a class="nav-item" href="timetable.html">
+            <span class="nav-icon">🗓️</span>
+            <span class="nav-text">Timetable</span>
+        </a>
+
+        <a class="nav-item" href="assignments.html">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Assignments</span>
+        </a>
+
+        <a class="nav-item" href="attendance.html">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Attendance</span>
+        </a>
+
+        <a class="nav-item" href="academics.html">
+            <span class="nav-icon">🎓</span>
+            <span class="nav-text">Academics</span>
+        </a>
+
+        <a class="nav-item" href="faculty.html">
+            <span class="nav-icon">👨‍🏫</span>
+            <span class="nav-text">Faculty</span>
+        </a>
+
+        <div class="menu-section">
+
+            <div class="menu-title">CAREER</div>
+
+            <a class="nav-item" href="placement.html">
+                <span class="nav-icon">💼</span>
+                <span class="nav-text">Placement</span>
+            </a>
+
+            <a class="nav-item" href="results.html">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Results</span>
+            </a>
+
+        </div>
+
+        <div class="menu-section">
+
+            <div class="menu-title">CAMPUS</div>
+
+            <a class="nav-item" href="documents.html">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Documents</span>
+            </a>
+
+            <a class="nav-item" href="complaints.html">
+                <span class="nav-icon">📢</span>
+                <span class="nav-text">Complaints</span>
+            </a>
+
+            <a class="nav-item" href="feedback.html">
+                <span class="nav-icon">💬</span>
+                <span class="nav-text">Feedback</span>
+            </a>
+
+            <a class="nav-item" href="lost_found.html">
+                <span class="nav-icon">🔎</span>
+                <span class="nav-text">Lost &amp; Found</span>
+            </a>
+
+            <a class="nav-item active" href="campus.html">
+                <span class="nav-icon">🏫</span>
+                <span class="nav-text">Campus</span>
+            </a>
+
+            <a class="nav-item" href="events.html">
+                <span class="nav-icon">🎉</span>
+                <span class="nav-text">Events</span>
+            </a>
+
+            <a class="nav-item" href="exams.html">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Exams</span>
+            </a>
+
+            <a class="nav-item" href="notifications.html">
+                <span class="nav-icon">🔔</span>
+                <span class="nav-text">Notifications</span>
+            </a>
+
+        </div>
+
+        <div class="menu-section">
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <a class="nav-item" href="profile.html">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">Profile</span>
+            </a>
+
+            <a class="nav-item" href="settings.html">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+            <div class="logout">
+
+                <a class="nav-item" href="../index.html" onclick="return confirmLogout()">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</aside>
+
+<!-- ================= MAIN AREA ================= -->
+
+<main class="main-area">
+
+    <header class="top-header">
+
+        <div class="header-left">
+            <h1>Campus<br>Explorer</h1>
+            <p>Explore facilities, services and important places around campus</p>
+        </div>
+
+        <div class="header-right">
+
+            <div class="time-box" id="clock">6:00 PM</div>
+
+            <div class="notification" onclick="showNotifications()">🔔</div>
+
+            <div class="profile-mini">
+
+                <div class="profile-circle">P</div>
+
+                <div class="profile-info">
+                    <strong>Student</strong>
+                    <span>BCA • 5th Sem</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="page-content">
+
+        <div class="page-heading">
+
+            <div>
+                <h2>🏫 Campus Overview</h2>
+                <p>Find important buildings, facilities and student services on campus.</p>
+            </div>
+
+            <button class="heading-btn" onclick="showCampusGuide()">
+                Campus Guide
+            </button>
+
+        </div>
+
+        <!-- HERO -->
+
+        <section class="campus-hero">
+
+            <div class="hero-content">
+
+                <h3 id="heroTitle">
+                    Welcome to your campus 🏫
+                </h3>
+
+                <p id="heroText">
+                    Explore classrooms, libraries, laboratories, student services,
+                    recreation areas and other important facilities available around
+                    your college campus.
+                </p>
+
+            </div>
+
+            <div class="hero-action">
+
+                <div class="stat-box">
+                    <strong id="totalPlaces">0</strong>
+                    <span>Campus Places</span>
+                </div>
+
+                <div class="stat-box">
+                    <strong id="openPlaces">0</strong>
+                    <span>Open Now</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SUMMARY -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card" onclick="showToast(campusStats().total + ' campus facilities available 🏫')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        CAMPUS PLACES
+                    </div>
+
+                    <div class="summary-icon">
+                        🏫
+                    </div>
+
+                </div>
+
+                <div class="summary-number" id="statPlaces">0</div>
+
+                <div class="summary-small">
+                    Important campus locations
+                </div>
+
+            </div>
+
+
+            <div class="summary-card" onclick="showToast(campusStats().categories + ' facility categories 📍')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        CATEGORIES
+                    </div>
+
+                    <div class="summary-icon">
+                        📍
+                    </div>
+
+                </div>
+
+                <div class="summary-number" id="statCategories">0</div>
+
+                <div class="summary-small">
+                    Types of facilities
+                </div>
+
+            </div>
+
+
+            <div class="summary-card" onclick="showToast(campusStats().open + ' facilities are open now ✅')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        OPEN NOW
+                    </div>
+
+                    <div class="summary-icon">
+                        ✅
+                    </div>
+
+                </div>
+
+                <div class="summary-number" id="statOpen">0</div>
+
+                <div class="summary-small">
+                    Currently available
+                </div>
+
+            </div>
+
+
+            <div class="summary-card" onclick="showToast('Campus emergency services are available 24/7 🚨')">
+
+                <div class="summary-top">
+
+                    <div class="summary-title">
+                        EMERGENCY
+                    </div>
+
+                    <div class="summary-icon">
+                        🚨
+                    </div>
+
+                </div>
+
+                <div class="summary-number">
+                    24/7
+                </div>
+
+                <div class="summary-small">
+                    Security assistance
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CAMPUS PLACES -->
+
+        <section class="content-card">
+
+            <div class="card-heading">
+
+                <h3>Campus Facilities</h3>
+
+                <div class="card-tools">
+
+                    <input
+                        class="search-box"
+                        id="campusSearch"
+                        type="text"
+                        placeholder="Search campus place..."
+                        oninput="renderCampus()"
+                    >
+
+                    <select
+                        class="filter-select"
+                        id="categoryFilter"
+                        onchange="renderCampus()"
+                    >
+
+                        <option value="all">
+                            All Categories
+                        </option>
+
+                    </select>
+
+                    <select
+                        class="filter-select"
+                        id="statusFilter"
+                        onchange="renderCampus()"
+                    >
+
+                        <option value="all">
+                            Any Status
+                        </option>
+
+                        <option value="open">
+                            Open
+                        </option>
+
+                        <option value="closed">
+                            Closed
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="campus-grid" id="campusList"></div>
+
+        </section>
+
+
+        <!-- QUICK SERVICES -->
+
+        <section class="content-card">
+
+            <div class="card-heading">
+
+                <h3>Quick Campus Services</h3>
+
+                <button class="filter-select" onclick="showCampusGuide()">
+                    View Guide
+                </button>
+
+            </div>
+
+            <div class="service-grid">
+
+                <div class="service-card" onclick="showService('Library')">
+
+                    <div class="service-icon">📚</div>
+
+                    <strong>Library</strong>
+
+                    <span>
+                        Books, digital resources and study spaces.
+                    </span>
+
+                </div>
+
+
+                <div class="service-card" onclick="showService('Canteen')">
+
+                    <div class="service-icon">🍴</div>
+
+                    <strong>Canteen</strong>
+
+                    <span>
+                        Food, beverages and student dining.
+                    </span>
+
+                </div>
+
+
+                <div class="service-card" onclick="showService('Transport')">
+
+                    <div class="service-icon">🚌</div>
+
+                    <strong>Transport</strong>
+
+                    <span>
+                        Bus routes and campus transportation.
+                    </span>
+
+                </div>
+
+
+                <div class="service-card" onclick="showService('Security')">
+
+                    <div class="service-icon">🛡️</div>
+
+                    <strong>Security</strong>
+
+                    <span>
+                        Campus security and emergency assistance.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- ================= CHATBOT ================= -->
+
+<button
+    class="chat-bubble"
+    id="chatBubble"
+    onclick="openChatPanel()"
+>
+    🤖
+</button>
+
+
+<div class="chatbot-panel" id="chatbotPanel">
+
+    <div class="chat-header">
+
+        <div class="chat-header-left">
+
+            <div class="robot-icon">
+                🤖
+            </div>
+
+            <div class="chat-title">
+
+                <strong>
+                    AI College Companion
+                </strong>
+
+                <span>
+                    <i class="online-dot"></i>
+                    Online • Ready to help
+                </span>
+
+            </div>
+
+        </div>
+
+        <button
+            class="close-chat"
+            onclick="closeChatPanel()"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+    <div class="chat-body" id="chatBody">
+
+        <div class="bot-message">
+
+            👋 Hi! I'm your
+            <strong>AI College Companion.</strong>
+
+            Ask me about campus facilities, library,
+            canteen, transport, security or important places.
+
+        </div>
+
+    </div>
+
+
+    <div class="quick-buttons">
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('What facilities are open now?')"
+        >
+            Open Now
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('Where is the library?')"
+        >
+            Library
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('Where is the canteen?')"
+        >
+            Canteen
+        </button>
+
+        <button
+            class="quick-btn"
+            onclick="quickChat('What campus facilities are available?')"
+        >
+            Facilities
+        </button>
+
+    </div>
+
+
+    <div class="chat-footer">
+
+        <input
+            id="chatInput"
+            class="chat-input"
+            type="text"
+            placeholder="Ask your companion..."
+            onkeydown="handleChatKey(event)"
+        >
+
+        <button
+            class="send-btn"
+            onclick="sendChat()"
+        >
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MODAL ================= -->
+
+<div
+    class="modal"
+    id="campusModal"
+    onclick="closeModalOutside(event)"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-top">
+
+            <h3 id="modalTitle">
+                🏫 Campus Details
+            </h3>
+
+            <button
+                class="close-btn"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div
+            class="modal-content"
+            id="modalContent"
+        ></div>
+
+        <div class="modal-buttons">
+
+            <button
+                class="modal-btn modal-cancel"
+                onclick="closeModal()"
+            >
+                Close
+            </button>
+
+            <button
+                class="modal-btn modal-ok"
+                onclick="showToast('Campus information saved 📍')"
+            >
+                Got It
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div
+    class="toast"
+    id="toast"
+>
+    Done
+</div>
+
+
+<script>
+
+/* ================= CAMPUS DATA ================= */
+
+const CAMPUS = [
+
+    {
+        id:"C1",
+        name:"Central Library",
+        category:"Academic",
+        icon:"📚",
+        location:"Main Academic Block",
+        description:"Central library with textbooks, reference materials, digital resources and quiet study spaces.",
+        hours:"8:00 AM – 8:00 PM",
+        status:"open"
+    },
+
+    {
+        id:"C2",
+        name:"Computer Science Block",
+        category:"Academic",
+        icon:"💻",
+        location:"North Campus",
+        description:"Computer science classrooms, laboratories and faculty offices.",
+        hours:"8:00 AM – 6:00 PM",
+        status:"open"
+    },
+
+    {
+        id:"C3",
+        name:"Science Laboratories",
+        category:"Academic",
+        icon:"🔬",
+        location:"Science Block",
+        description:"Laboratories used for practical classes, experiments and academic activities.",
+        hours:"9:00 AM – 5:00 PM",
+        status:"open"
+    },
+
+    {
+        id:"C4",
+        name:"Student Canteen",
+        category:"Food",
+        icon:"🍴",
+        location:"Student Activity Area",
+        description:"Campus canteen serving snacks, meals and beverages for students and staff.",
+        hours:"8:00 AM – 6:00 PM",
+        status:"open"
+    },
+
+    {
+        id:"C5",
+        name:"Administrative Office",
+        category:"Administration",
+        icon:"🏢",
+        location:"Main Block",
+        description:"Handles student records, certificates, administrative requests and official documentation.",
+        hours:"9:00 AM – 4:30 PM",
+        status:"open"
+    },
+
+    {
+        id:"C6",
+        name:"Student Activity Center",
+        category:"Student Life",
+        icon:"🎭",
+        location:"East Campus",
+        description:"Space for student clubs, activities, meetings and cultural programs.",
+        hours:"9:00 AM – 6:00 PM",
+        status:"open"
+    },
+
+    {
+        id:"C7",
+        name:"Sports Ground",
+        category:"Sports",
+        icon:"⚽",
+        location:"South Campus",
+        description:"Outdoor sports area for football, cricket and other student activities.",
+        hours:"6:00 AM – 7:00 PM",
+        status:"open"
+    },
+
+    {
+        id:"C8",
+        name:"Campus Health Center",
+        category:"Health",
+        icon:"🏥",
+        location:"Near Main Gate",
+        description:"Basic first-aid and student health assistance facility.",
+        hours:"9:00 AM – 5:00 PM",
+        status:"open"
+    },
+
+    {
+        id:"C9",
+        name:"Security Office",
+        category:"Security",
+        icon:"🛡️",
+        location:"Main Gate",
+        description:"Campus security office for assistance, safety concerns and emergencies.",
+        hours:"24 Hours",
+        status:"open"
+    },
+
+    {
+        id:"C10",
+        name:"Auditorium",
+        category:"Events",
+        icon:"🎤",
+        location:"Central Campus",
+        description:"Large venue used for seminars, guest lectures, cultural programs and college events.",
+        hours:"9:00 AM – 7:00 PM",
+        status:"open"
+    },
+
+    {
+        id:"C11",
+        name:"Transport Office",
+        category:"Transport",
+        icon:"🚌",
+        location:"Near Main Gate",
+        description:"Handles campus bus routes, transport information and student transport assistance.",
+        hours:"8:30 AM – 5:00 PM",
+        status:"open"
+    },
+
+    {
+        id:"C12",
+        name:"Parking Area",
+        category:"Transport",
+        icon:"🚗",
+        location:"West Gate",
+        description:"Designated parking area for students, faculty and visitors.",
+        hours:"6:00 AM – 9:00 PM",
+        status:"open"
+    }
+
+];
+
+
+/* ================= STATS ================= */
+
+function campusStats(){
+
+    const categories =
+        [...new Set(CAMPUS.map(c => c.category))];
+
+    const open =
+        CAMPUS.filter(c => c.status === "open").length;
+
+    return {
+        total:CAMPUS.length,
+        categories:categories.length,
+        open:open
+    };
+
+}
+
+
+/* ================= CLOCK ================= */
+
+function updateClock(){
+
+    const now = new Date();
+
+    let hours = now.getHours();
+
+    const minutes =
+        String(now.getMinutes()).padStart(2,"0");
+
+    const seconds =
+        String(now.getSeconds()).padStart(2,"0");
+
+    const ampm =
+        hours >= 12 ? "PM" : "AM";
+
+    hours = hours % 12 || 12;
+
+    document.getElementById("clock").textContent =
+        hours + ":" +
+        minutes + ":" +
+        seconds + " " +
+        ampm;
+
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+
+/* ================= CATEGORY FILTER ================= */
+
+function populateCategoryFilter(){
+
+    const select =
+        document.getElementById("categoryFilter");
+
+    const categories =
+        [...new Set(CAMPUS.map(c => c.category))];
+
+    categories.forEach(function(category){
+
+        const option =
+            document.createElement("option");
+
+        option.value = category;
+
+        option.textContent = category;
+
+        select.appendChild(option);
+
+    });
+
+}
+
+
+/* ================= OVERVIEW ================= */
+
+function renderOverview(){
+
+    const stats = campusStats();
+
+    document.getElementById("totalPlaces").textContent =
+        stats.total;
+
+    document.getElementById("openPlaces").textContent =
+        stats.open;
+
+    document.getElementById("statPlaces").textContent =
+        stats.total;
+
+    document.getElementById("statCategories").textContent =
+        stats.categories;
+
+    document.getElementById("statOpen").textContent =
+        stats.open;
+
+    document.getElementById("heroTitle").textContent =
+        stats.open + " campus facilities are open now 🏫";
+
+}
+
+
+/* ================= RENDER CAMPUS ================= */
+
+function renderCampus(){
+
+    const search =
+        document
+        .getElementById("campusSearch")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const category =
+        document.getElementById("categoryFilter").value;
+
+    const status =
+        document.getElementById("statusFilter").value;
+
+    const list =
+        document.getElementById("campusList");
+
+    let rows = CAMPUS.slice();
+
+    if(category !== "all"){
+        rows =
+            rows.filter(c => c.category === category);
+    }
+
+    if(status !== "all"){
+        rows =
+            rows.filter(c => c.status === status);
+    }
+
+    if(search){
+
+        rows =
+            rows.filter(c =>
+                c.name.toLowerCase().includes(search) ||
+                c.category.toLowerCase().includes(search) ||
+                c.location.toLowerCase().includes(search) ||
+                c.description.toLowerCase().includes(search)
+            );
+
+    }
+
+    list.innerHTML = "";
+
+    if(rows.length === 0){
+
+        list.innerHTML =
+            '<div class="empty-note">' +
+            'No campus place matches your search 🔍' +
+            '</div>';
+
+        return;
+
+    }
+
+
+    rows.forEach(function(c){
+
+        const card =
+            document.createElement("div");
+
+        card.className = "campus-card";
+
+        card.onclick = function(){
+
+            showCampusPlace(c.id);
+
+        };
+
+
+        card.innerHTML =
+
+            '<div class="campus-card-top">' +
+
+                '<div class="campus-icon">' +
+                    c.icon +
+                '</div>' +
+
+                '<div class="campus-status ' +
+                    (c.status === "closed" ? "closed" : "") +
+                '">' +
+                    (c.status === "open"
+                        ? "OPEN NOW"
+                        : "CLOSED") +
+                '</div>' +
+
+            '</div>' +
+
+            '<h4>' +
+                c.name +
+            '</h4>' +
+
+            '<p>' +
+                c.description +
+            '</p>' +
+
+            '<div class="campus-meta">' +
+
+                '<span class="campus-tag">' +
+                    c.category +
+                '</span>' +
+
+                '<span class="campus-tag">' +
+                    c.location +
+                '</span>' +
+
+            '</div>';
+
+        list.appendChild(card);
+
+    });
+
+}
+
+
+/* ================= CAMPUS MODAL ================= */
+
+function openModal(title,html){
+
+    document.getElementById("modalTitle").textContent =
+        title;
+
+    document.getElementById("modalContent").innerHTML =
+        html;
+
+    document.getElementById("campusModal")
+        .classList.add("show");
+
+}
+
+
+function showCampusPlace(id){
+
+    const place =
+        CAMPUS.find(c => c.id === id);
+
+    if(!place) return;
+
+
+    openModal(
+
+        place.icon + " " + place.name,
+
+        "<p><strong>Category:</strong> " +
+        place.category +
+        "</p>" +
+
+        "<p><strong>Location:</strong> " +
+        place.location +
+        "</p>" +
+
+        "<p><strong>Opening Hours:</strong> " +
+        place.hours +
+        "</p>" +
+
+        "<p><strong>Status:</strong> " +
+        (place.status === "open"
+            ? "Open Now"
+            : "Closed") +
+        "</p>" +
+
+        "<p><strong>About:</strong> " +
+        place.description +
+        "</p>" +
+
+        "<div class='tip-box'>" +
+
+        (place.status === "open"
+            ? "✅ This facility is currently open. You can visit during the listed hours."
+            : "⏰ This facility is currently closed. Please visit during its operating hours.") +
+
+        "</div>"
+
+    );
+
+}
+
+
+/* ================= CAMPUS GUIDE ================= */
+
+function showCampusGuide(){
+
+    const stats =
+        campusStats();
+
+    let html =
+
+        "<p><strong>Total campus places:</strong> " +
+        stats.total +
+        "</p>" +
+
+        "<p><strong>Facility categories:</strong> " +
+        stats.categories +
+        "</p>" +
+
+        "<p><strong>Open now:</strong> " +
+        stats.open +
+        "</p>" +
+
+        "<p>Use the search and category filters to quickly find a campus facility.</p>" +
+
+        "<div class='tip-box'>" +
+        "💡 Tap any campus card to see its location, opening hours, category and description." +
+        "</div>";
+
+    openModal(
+        "🏫 Campus Guide",
+        html
+    );
+
+}
+
+
+/* ================= SERVICES ================= */
+
+function showService(service){
+
+    const information = {
+
+        "Library":
+            "The Central Library provides textbooks, reference materials, digital resources and quiet study spaces. Current hours: 8:00 AM – 8:00 PM.",
+
+        "Canteen":
+            "The Student Canteen provides meals, snacks and beverages. Current hours: 8:00 AM – 6:00 PM.",
+
+        "Transport":
+            "The Transport Office provides information about campus buses, routes and student transport assistance.",
+
+        "Security":
+            "The Security Office is located near the Main Gate and provides campus safety assistance 24 hours a day."
+
+    };
+
+    openModal(
+        "📍 " + service,
+        "<p>" +
+        information[service] +
+        "</p>" +
+
+        "<div class='tip-box'>" +
+        "You can also search for this facility in the Campus Facilities section." +
+        "</div>"
+    );
+
+}
+
+
+/* ================= NOTIFICATIONS ================= */
+
+function showNotifications(){
+
+    const stats =
+        campusStats();
+
+    openModal(
+
+        "🔔 Campus Updates",
+
+        "<p><strong>Campus Status</strong></p>" +
+
+        "<p>✅ " +
+        stats.open +
+        " facilities are currently open.</p>" +
+
+        "<p>🏫 " +
+        stats.total +
+        " campus places are listed.</p>" +
+
+        "<p>🛡️ Campus security is available 24/7.</p>"
+
+    );
+
+}
+
+
+/* ================= MODAL CLOSE ================= */
+
+function closeModal(){
+
+    document
+        .getElementById("campusModal")
+        .classList.remove("show");
+
+}
+
+
+function closeModalOutside(event){
+
+    if(
+        event.target ===
+        document.getElementById("campusModal")
+    ){
+
+        closeModal();
+
+    }
+
+}
+
+
+/* ================= TOAST ================= */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toast._timer);
+
+    toast._timer =
+        setTimeout(
+            () => toast.classList.remove("show"),
+            2500
+        );
+
+}
+
+
+/* ================= CHAT OPEN ================= */
+
+function openChatPanel(){
+
+    document
+        .getElementById("chatbotPanel")
+        .classList.add("open");
+
+    document
+        .getElementById("chatBubble")
+        .classList.add("hide");
+
+}
+
+
+function closeChatPanel(){
+
+    document
+        .getElementById("chatbotPanel")
+        .classList.remove("open");
+
+    document
+        .getElementById("chatBubble")
+        .classList.remove("hide");
+
+}
+
+
+/* ================= CHAT ================= */
+
+function quickChat(text){
+
+    document.getElementById("chatInput").value =
+        text;
+
+    sendChat();
+
+}
+
+
+function addMessage(cls,html){
+
+    const body =
+        document.getElementById("chatBody");
+
+    const msg =
+        document.createElement("div");
+
+    msg.className = cls;
+
+    msg.innerHTML = html;
+
+    body.appendChild(msg);
+
+    body.scrollTop =
+        body.scrollHeight;
+
+    return msg;
+
+}
+
+
+function botReply(text){
+
+    const lower =
+        text.toLowerCase();
+
+    const stats =
+        campusStats();
+
+
+    if(
+        /^(hi|hello|hey|hii|yo)\b/.test(lower)
+    ){
+
+        return "👋 Hey! I can help you find campus facilities, locations, opening hours and services.";
+
+    }
+
+
+    if(
+        lower.includes("library") ||
+        lower.includes("books")
+    ){
+
+        const library =
+            CAMPUS.find(
+                c => c.name === "Central Library"
+            );
+
+        return "📚 The Central Library is located at " +
+            library.location +
+            ". Its hours are " +
+            library.hours +
+            ".";
+
+    }
+
+
+    if(
+        lower.includes("canteen") ||
+        lower.includes("food")
+    ){
+
+        const canteen =
+            CAMPUS.find(
+                c => c.name === "Student Canteen"
+            );
+
+        return "🍴 The Student Canteen is located at " +
+            canteen.location +
+            ". Its hours are " +
+            canteen.hours +
+            ".";
+
+    }
+
+
+    if(
+        lower.includes("security") ||
+        lower.includes("emergency")
+    ){
+
+        return "🛡️ The Security Office is near the Main Gate and provides campus security assistance 24 hours a day.";
+
+    }
+
+
+    if(
+        lower.includes("transport") ||
+        lower.includes("bus")
+    ){
+
+        return "🚌 The Transport Office is near the Main Gate. It handles campus bus routes and transport assistance.";
+
+    }
+
+
+    if(
+        lower.includes("open") ||
+        lower.includes("available")
+    ){
+
+        const open =
+            CAMPUS
+            .filter(c => c.status === "open")
+            .map(c => c.name);
+
+        return "✅ Facilities currently open: " +
+            open.join(", ") +
+            ".";
+
+    }
+
+
+    if(
+        lower.includes("how many") ||
+        lower.includes("total") ||
+        lower.includes("facilities")
+    ){
+
+        return "🏫 There are " +
+            stats.total +
+            " campus places across " +
+            stats.categories +
+            " categories.";
+
+    }
+
+
+    if(
+        lower.includes("where") ||
+        lower.includes("location")
+    ){
+
+        return "📍 You can search the Campus Facilities section by place name, category or location. Tap a card to see its full details.";
+
+    }
+
+
+    if(
+        lower.includes("thank")
+    ){
+
+        return "😊 You're welcome! I'm always here to help.";
+
+    }
+
+
+    return "😊 I can help you find the library, canteen, transport office, security office, campus facilities, locations and opening hours.";
+
+}
+
+
+function sendChat(){
+
+    const input =
+        document.getElementById("chatInput");
+
+    const text =
+        input.value.trim();
+
+    if(!text) return;
+
+
+    addMessage(
+        "user-message",
+        escapeHtml(text)
+    );
+
+    input.value = "";
+
+
+    const typing =
+        addMessage(
+            "typing",
+            "<i></i><i></i><i></i>"
+        );
+
+
+    setTimeout(function(){
+
+        typing.remove();
+
+        addMessage(
+            "bot-message",
+            botReply(text)
+        );
+
+    },600);
+
+}
+
+
+function handleChatKey(event){
+
+    if(event.key === "Enter"){
+        sendChat();
+    }
+
+}
+
+
+function escapeHtml(str){
+
+    return str
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;");
+
+}
+
+
+/* ================= LOGOUT ================= */
+
+function confirmLogout(){
+
+    return confirm(
+        "Are you sure you want to logout?"
+    );
+
+}
+
+
+/* ================= ESCAPE ================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Escape"){
+
+            closeModal();
+            closeChatPanel();
+
+        }
+
+    }
+);
+
+
+/* ================= INITIALIZE ================= */
+
+populateCategoryFilter();
+
+renderOverview();
+
+renderCampus();
+
+
+setTimeout(function(){
+
+    addMessage(
+        "bot-message",
+        "There are <strong>" +
+        campusStats().open +
+        "</strong> campus facilities open right now. Ask me anything about the campus! 🏫"
+    );
+
+},1200);
+
+</script>
+
+<script src="../js/api-base.js"></script>
+<script src="../js/cc-session.js"></script>
+<script src="../js/admin-edit.js"></script>
+<script src="../js/chatbot.js"></script>
+</body>
+</html>
