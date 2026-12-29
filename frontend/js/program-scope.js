@@ -1216,7 +1216,11 @@
         if (greet) {
             var user = currentUser() || {};
             var fullName = String(user.name || studentName() || "").trim();
-            var first = fullName ? fullName.split(/\s+/)[0] : "Student";
+            var parts = fullName.split(/\s+/).filter(Boolean);
+            while (parts.length > 1 && /^(dr|prof|mr|mrs|ms|miss)\.?$/i.test(parts[0])) {
+                parts.shift();
+            }
+            var first = parts.length ? parts[0] : "Student";
             var hour = new Date().getHours();
             var part = hour < 12 ? "Good Morning" : hour < 17 ? "Good Afternoon" : "Good Evening";
             greet.textContent = "";
