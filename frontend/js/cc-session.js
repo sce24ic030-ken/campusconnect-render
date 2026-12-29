@@ -516,15 +516,19 @@
         group.innerHTML = inner;
         menu.insertBefore(group, menu.firstChild);
 
-        /* Courses is managed inside the admin console (admin.html#courses),
-           never on the student read-only course page. Point every admin
-           sidebar's Courses link at the console view so admins stay in the
-           same console layout whichever page they start from. */
+        /* Courses and Faculty are managed inside the admin console
+           (admin.html#courses / admin.html#faculty), never on the student
+           pages. Point those sidebar links at the console views so admins
+           stay in the same console layout whichever page they start from. */
+        var CONSOLE_PAGES = ["courses.html", "faculty.html"];
+
         Array.prototype.forEach.call(
             menu.querySelectorAll("a.nav-item"),
             function (link) {
-                if (baseName(link.getAttribute("href")) !== "courses.html") { return; }
-                link.setAttribute("href", pageUrl("admin.html") + "#courses");
+                var base = baseName(link.getAttribute("href"));
+                if (CONSOLE_PAGES.indexOf(base) === -1) { return; }
+                link.setAttribute("href", pageUrl("admin.html") +
+                    "#" + base.replace(/\.html$/, ""));
             }
         );
     }
@@ -1375,12 +1379,18 @@
     }
 
     function boot() {
-        /* Admins manage courses inside the admin console; send them there
-           if they land on the student course page directly. */
+        /* Admins manage courses and faculty inside the admin console; send
+           them there if they land on the student course or faculty page. */
         try {
-            if (isAdmin() && /(^|\/)courses\.html$/i.test(window.location.pathname)) {
-                window.location.replace(pageUrl("admin.html") + "#courses");
-                return;
+            if (isAdmin()) {
+                var consolePage = window.location.pathname.match(
+                    /(?:^|\/)(courses|faculty)\.html$/i
+                );
+                if (consolePage) {
+                    window.location.replace(pageUrl("admin.html") + "#" +
+                        consolePage[1].toLowerCase());
+                    return;
+                }
             }
         } catch (e) { /* never break a page over the navigation */ }
 

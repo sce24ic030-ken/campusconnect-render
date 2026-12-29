@@ -1639,6 +1639,11 @@ input {
     white-space: nowrap;
 }
 
+#view-faculty .admin-table th:nth-child(6),
+#view-faculty .admin-table td:nth-child(6) {
+    white-space: nowrap;
+}
+
 .admin-btn {
     font-family: inherit;
 
@@ -2010,7 +2015,7 @@ input {
                 <span class="nav-text">Courses</span>
             </a>
 
-            <a class="nav-item" href="faculty.html">
+            <a class="nav-item" href="admin.html#faculty" data-view="faculty">
                 <span class="nav-icon">&#128104;</span>
                 <span class="nav-text">Faculty</span>
             </a>
@@ -2586,6 +2591,78 @@ input {
         </section>
 
 
+        <!-- =====================================
+             VIEW: FACULTY
+        ====================================== -->
+
+        <section id="view-faculty" hidden>
+
+            <div class="admin-section-head">
+
+                <div>
+                    <h2>Faculty</h2>
+                    <p id="facultyCount">Loading faculty...</p>
+                </div>
+
+                <div class="admin-toolbar">
+
+                    <input id="facultySearch"
+                           type="text"
+                           autocomplete="off"
+                           placeholder="Search name, department, subject...">
+
+                    <select id="facultyDepartment">
+                        <option value="">All departments</option>
+                    </select>
+
+                    <button class="admin-btn ghost"
+                            type="button"
+                            id="facultyRefresh">
+                        &#8635; Refresh
+                    </button>
+
+                    <button class="admin-btn"
+                            type="button"
+                            id="facultyAdd">
+                        &#43; Add Faculty
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-card">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Subject</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="facultyBody">
+                        <tr>
+                            <td colspan="7" class="admin-empty">
+                                Loading faculty...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
     </div>
 
 </main>
@@ -2709,26 +2786,26 @@ input {
 
 
 <!-- =====================================================
-     ADD FACULTY MODAL
+     FACULTY MODAL
 ====================================================== -->
 
-<div class="admin-modal" id="facultyModal" hidden>
+<div class="admin-modal" id="facultyEditModal" hidden>
 
     <div class="admin-modal-box"
          role="dialog"
          aria-modal="true"
-         aria-labelledby="facultyModalTitle">
+         aria-labelledby="facultyEditTitle">
 
         <div class="admin-modal-top">
 
             <div>
-                <h3 id="facultyModalTitle">Add faculty member</h3>
-                <small id="facultyModalSub">Appears on the Faculty page straight away</small>
+                <h3 id="facultyEditTitle">Add faculty member</h3>
+                <small id="facultyEditSub"></small>
             </div>
 
             <button class="admin-modal-close"
                     type="button"
-                    id="facultyModalClose"
+                    id="facultyEditClose"
                     aria-label="Close">
                 &#10005;
             </button>
@@ -2739,50 +2816,52 @@ input {
         <div class="admin-form">
 
             <div class="full">
-                <label for="faName">Full name</label>
-                <input id="faName" type="text" autocomplete="off">
+                <label for="facName">Full name</label>
+                <input id="facName" type="text" autocomplete="off">
             </div>
 
             <div>
-                <label for="faDepartment">Department</label>
-                <input id="faDepartment" type="text" autocomplete="off">
+                <label for="facDepartment">Department</label>
+                <input id="facDepartment" type="text" autocomplete="off"
+                       placeholder="e.g. Computer Applications">
             </div>
 
             <div>
-                <label for="faDesignation">Designation</label>
-                <input id="faDesignation" type="text" autocomplete="off">
+                <label for="facDesignation">Designation</label>
+                <input id="facDesignation" type="text" autocomplete="off"
+                       placeholder="e.g. Assistant Professor">
             </div>
 
             <div>
-                <label for="faEmail">Email</label>
-                <input id="faEmail" type="email" autocomplete="off">
+                <label for="facEmail">Email</label>
+                <input id="facEmail" type="email" autocomplete="off">
             </div>
 
             <div>
-                <label for="faPhone">Phone</label>
-                <input id="faPhone" type="text" autocomplete="off">
+                <label for="facPhone">Phone</label>
+                <input id="facPhone" type="text" autocomplete="off">
             </div>
 
             <div class="full">
-                <label for="faSubject">Subject</label>
-                <input id="faSubject" type="text" autocomplete="off">
+                <label for="facSubject">Subject</label>
+                <input id="facSubject" type="text" autocomplete="off">
             </div>
 
             <div class="admin-form-foot">
 
-                <span class="admin-hint" id="facultyModalHint"></span>
+                <span class="admin-hint" id="facultyEditHint"></span>
 
                 <div class="admin-actions">
                     <button class="admin-btn ghost"
                             type="button"
-                            id="facultyModalCancel">
+                            id="facultyEditCancel">
                         Cancel
                     </button>
 
                     <button class="admin-btn"
                             type="button"
-                            id="facultyModalSave">
-                        Add faculty
+                            id="facultyEditSave">
+                        Save faculty
                     </button>
                 </div>
 
@@ -3158,7 +3237,7 @@ input {
        VIEW ROUTING  (#overview / #users)
     ===================================================== */
 
-    var VIEWS = ["overview", "users", "activity", "complaints", "lost-found", "courses"];
+    var VIEWS = ["overview", "users", "activity", "complaints", "lost-found", "courses", "faculty"];
 
     function showView(name) {
         if (VIEWS.indexOf(name) === -1) { name = "overview"; }
@@ -3194,6 +3273,10 @@ input {
 
         if (name === "courses" && window.CCAdminCourses) {
             CCAdminCourses.load();
+        }
+
+        if (name === "faculty" && window.CCAdminFaculty) {
+            CCAdminFaculty.load();
         }
     }
 
@@ -3458,72 +3541,6 @@ input {
 
     /* ---------- delete ---------- */
 
-    /* ---------- add faculty ---------- */
-
-    function openFaculty() {
-        ["faName", "faDepartment", "faDesignation",
-         "faEmail", "faPhone", "faSubject"].forEach(function (id) {
-            $(id).value = "";
-        });
-
-        $("facultyModalHint").textContent = "";
-        $("facultyModal").hidden = false;
-        $("faName").focus();
-    }
-
-    function closeFaculty() {
-        $("facultyModal").hidden = true;
-    }
-
-    function saveFaculty() {
-        var name = $("faName").value.trim();
-
-        if (!name) {
-            toast("Name cannot be empty", "err");
-            $("faName").focus();
-            return;
-        }
-
-        var payload = {
-            name: name,
-            department: $("faDepartment").value.trim(),
-            designation: $("faDesignation").value.trim(),
-            email: $("faEmail").value.trim(),
-            phone: $("faPhone").value.trim(),
-            subject: $("faSubject").value.trim()
-        };
-
-        var btn = $("facultyModalSave");
-        btn.disabled = true;
-        btn.textContent = "Adding...";
-
-        CC.api("/api/faculty", {
-            method: "POST",
-            body: payload
-        }).then(function (res) {
-            btn.disabled = false;
-            btn.textContent = "Add faculty";
-
-            if (!res.ok || !res.data || !res.data.success) {
-                toast(
-                    (res.data && (res.data.message || res.data.error)) ||
-                    "Could not add faculty member",
-                    "err"
-                );
-                return;
-            }
-
-            closeFaculty();
-            toast("Added " + name + " to Faculty", "ok");
-
-        }).catch(function () {
-            btn.disabled = false;
-            btn.textContent = "Add faculty";
-            toast("Cannot reach the CampusConnect backend", "err");
-        });
-    }
-
-
     function deleteUser(id) {
         var u = findUser(id) || {};
         var me = CC.user() || {};
@@ -3638,20 +3655,17 @@ input {
         });
 
         var addFaculty = $("addFacultyBtn");
-        if (addFaculty) { addFaculty.addEventListener("click", openFaculty); }
-
-        $("facultyModalClose").addEventListener("click", closeFaculty);
-        $("facultyModalCancel").addEventListener("click", closeFaculty);
-        $("facultyModalSave").addEventListener("click", saveFaculty);
-
-        $("facultyModal").addEventListener("click", function (event) {
-            if (event.target === $("facultyModal")) { closeFaculty(); }
-        });
+        if (addFaculty) {
+            addFaculty.addEventListener("click", function () {
+                showView("faculty");
+                if (location.hash !== "#faculty") { location.hash = "faculty"; }
+                if (window.CCAdminFaculty) { CCAdminFaculty.openCreate(); }
+            });
+        }
 
         document.addEventListener("keydown", function (event) {
             if (event.key !== "Escape") { return; }
             if (!$("userModal").hidden) { closeEdit(); }
-            if (!$("facultyModal").hidden) { closeFaculty(); }
         });
 
         loadStats();
@@ -3670,6 +3684,7 @@ input {
 <script src="../js/admin-lost-found.js"></script>
 <script src="../js/admin-complaints.js"></script>
 <script src="../js/admin-courses.js"></script>
+<script src="../js/admin-faculty.js"></script>
 <script src="../js/chatbot.js"></script>
 </body>
 </html>
