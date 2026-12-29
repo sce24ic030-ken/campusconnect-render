@@ -403,7 +403,8 @@
                     grade: finalGrade,
                     gradePoint: gp,
                     credits: 4,             /* the table has no credits column */
-                    _status: row.result_status || "Published"
+                    _status: row.result_status || "Published",
+                    _sem: Number(row.semester) || 0
                 };
             },
 
@@ -452,6 +453,7 @@
             },
 
             afterLoad: function () {
+                syncResultSemesters();
                 if (typeof window.renderOverview === "function") { renderOverview(); }
                 if (typeof window.renderPerformance === "function") { renderPerformance(); }
             }
@@ -1025,6 +1027,41 @@
         return n ? n : 1;
     }
 
+    /* The results page derives its overview and cards from the semester
+       labels in RESULTS/SEMESTERS. program-scope.js and the built-in demo
+       used a different label style ("Semester 5" vs "5th Semester"), so
+       whichever script ran last left the other one's rows unmatched and
+       the overview collapsed to 0.00 SGPA / 0 subjects. Rebuild both the
+       semester list and the filter from the rows that are actually shown. */
+    function syncResultSemesters() {
+        var rows = globalRef("RESULTS");
+        var sems = globalRef("SEMESTERS");
+        if (!rows || !sems || typeof sems.push !== "function") { return; }
+
+        var seen = {};
+        var numbers = [];
+        rows.forEach(function (r) {
+            var n = Number(r && r._sem) || semesterNumber(r && r.semester);
+            if (n && !seen[n]) { seen[n] = true; numbers.push(n); }
+        });
+        numbers.sort(function (a, b) { return a - b; });
+        if (!numbers.length) { return; }
+
+        sems.length = 0;
+        numbers.forEach(function (n) { sems.push(semesterLabel(n)); });
+
+        var sel = document.getElementById("semesterFilter");
+        if (sel) {
+            var all = sel.options[0];
+            sel.innerHTML = "";
+            if (all) { sel.appendChild(all); }
+            if (typeof window.populateSemesterFilter === "function") {
+                populateSemesterFilter();
+            }
+            sel.value = "all";
+        }
+    }
+
     /* Same scale as backend/routes/results.py::_grade_points. */
     var GRADE_POINTS = { "A+": 10, "A": 9, "B+": 8, "B": 7, "C": 6, "D": 5, "F": 0 };
 
@@ -1257,17 +1294,20 @@
         var url = (cfg._admin && cfg.apiAdmin) ? cfg.apiAdmin : cfg.api;
 
         return loadList(url).then(function (rows) {
+            cfg._live = !!(rows && rows.length);
+
             if (!rows || (rows.length === 0 && !cfg._admin)) {
                 /* Nothing to show yet: admins get the honest empty list so
                    their Add button starts from the real state, while students
                    keep the built-in demo content the page has always had. */
                 renderPage(cfg);
-                return;
+                return false;
             }
 
             fill(cfg, rows);
             if (cfg.afterLoad) { cfg.afterLoad(); }
             renderPage(cfg);
+            return true;
         });
     }
 
@@ -1651,7 +1691,7 @@
             addHeaderButton(cfg);
         }
 
-        reload(cfg);
+        return reload(cfg);
     }
 
     function boot() {
@@ -1664,12 +1704,16 @@
 
             /* Expose a small hook so a page's own form (e.g. the student
                Lost & Found reporter) can refresh the shared data after it
-               writes through the API. */
+               writes through the API. `live()` tells program-scope.js that
+               real rows have landed, so its demo fallback must not overwrite
+               them (whichever script finishes last then picks live > demo). */
+            cfg._live = false;
             window.CCAdminEdit = {
-                reload: function () { return reload(cfg); }
+                reload: function () { return reload(cfg); },
+                live: function () { return !!cfg._live; }
             };
 
-            mount(cfg, !!(CC.isAdmin && CC.isAdmin()));
+            window.CCAdminEdit.initial = mount(cfg, !!(CC.isAdmin && CC.isAdmin()));
         } catch (e) {
             console.warn("[admin-edit] not applied:", e);
         }

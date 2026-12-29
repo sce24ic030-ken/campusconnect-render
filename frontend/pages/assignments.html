@@ -3976,6 +3976,10 @@ document.addEventListener(
             return CC.api(url).then(function (res) {
                 if (res.ok && !(res.data && res.data.success === false)) {
                     replaceRows(listOf(res).map(toItem));
+                    /* Tell program-scope.js that real rows own this page so
+                       its catalogue-derived demo list does not overwrite
+                       them when it finishes later. */
+                    window.__ccAssignmentsLive = true;
                     renderAssignments();
                     return;
                 }

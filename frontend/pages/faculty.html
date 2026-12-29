@@ -632,7 +632,7 @@ button,input,select{ font-family:inherit; }
                 <div class="summary-small">Free right now</div>
             </div>
 
-            <div class="summary-card" onclick="showToast('Average rating: ' + facultyStats().avgRating + ' ⭐')">
+            <div class="summary-card" onclick="showToast(facultyStats().avgRating === 'N/A' ? 'No faculty ratings recorded yet' : 'Average rating: ' + facultyStats().avgRating + ' ⭐')">
                 <div class="summary-top">
                     <div class="summary-title">AVG RATING</div>
                     <div class="summary-icon">⭐</div>
@@ -781,9 +781,10 @@ function statusLabel(status){
 function facultyStats(){
     const depts = [...new Set(FACULTY.map(f => f.dept))];
     const available = FACULTY.filter(f => f.status === "available").length;
-    const avgRating = FACULTY.length
-        ? (FACULTY.reduce((sum,f) => sum + f.rating,0) / FACULTY.length).toFixed(1)
-        : 0;
+    const rated = FACULTY.filter(f => Number(f.rating) > 0);
+    const avgRating = rated.length
+        ? (rated.reduce((sum,f) => sum + Number(f.rating),0) / rated.length).toFixed(1)
+        : "N/A";
 
     return {
         total: FACULTY.length,
@@ -950,7 +951,7 @@ function showFacultyInfo(){
         "<p><strong>Total Faculty:</strong> " + stats.total + "</p>" +
         "<p><strong>Departments:</strong> " + stats.departments + "</p>" +
         "<p><strong>Available Now:</strong> " + stats.available + "</p>" +
-        "<p><strong>Average Rating:</strong> " + stats.avgRating + " / 5.0</p>" +
+        "<p><strong>Average Rating:</strong> " + (stats.avgRating === "N/A" ? "Not rated yet" : stats.avgRating + " / 5.0") + "</p>" +
         rowsHtml
     );
 }
@@ -968,7 +969,7 @@ function showFacultyProfile(id){
         "<p><strong>Phone:</strong> " + f.phone + "</p>" +
         "<p><strong>Office:</strong> " + f.office + "</p>" +
         "<p><strong>Office Hours:</strong> " + f.hours + "</p>" +
-        "<p><strong>Rating:</strong> " + f.rating + " / 5.0 ⭐</p>" +
+        "<p><strong>Rating:</strong> " + (Number(f.rating) > 0 ? f.rating + " / 5.0 ⭐" : "Not rated yet") + "</p>" +
         "<div class='tip-box'>" +
             (f.status === "available"
                 ? "✅ Currently available — you can visit or reach out now."
@@ -1005,7 +1006,7 @@ function downloadDirectory(){
                 "Phone      : " + f.phone + "\n" +
                 "Office     : " + f.office + "\n" +
                 "Hours      : " + f.hours + "\n" +
-                "Rating     : " + f.rating + " / 5.0\n" +
+                "Rating     : " + (Number(f.rating) > 0 ? f.rating + " / 5.0" : "Not rated yet") + "\n" +
                 "Status     : " + statusLabel(f.status) + "\n\n";
     });
 
@@ -1061,7 +1062,7 @@ function botReply(text){
     const stats = facultyStats();
     const lower = text.toLowerCase();
 
-    const topRated = FACULTY.slice().sort((a,b) => b.rating - a.rating)[0];
+    const topRated = FACULTY.slice().sort((a,b) => Number(b.rating || 0) - Number(a.rating || 0))[0];
 
     if(/^(hi|hello|hey|hii|yo)\b/.test(lower)){
         return "👋 Hey! Ask me to find a professor by name, subject or department, or who's available right now.";
@@ -1086,7 +1087,9 @@ function botReply(text){
     }
 
     if(lower.includes("top") || lower.includes("best rated") || lower.includes("highest rated")){
-        return "⭐ " + topRated.name + " has the highest rating at " + topRated.rating + " / 5.0.";
+        return (topRated && Number(topRated.rating) > 0)
+            ? "⭐ " + topRated.name + " has the highest rating at " + topRated.rating + " / 5.0."
+            : "⭐ Faculty ratings are not recorded yet.";
     }
 
     if(lower.includes("how many") || lower.includes("total")){

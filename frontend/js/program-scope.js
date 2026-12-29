@@ -1003,7 +1003,11 @@
             }
         }
 
-        var cgpa = (list && list.length) ? cgpaFrom(list, sem) : null;
+        var live = (STUDENT_RESULTS && STUDENT_RESULTS.length)
+            ? liveCgpa(STUDENT_RESULTS) : null;
+        var cgpa = live !== null
+            ? live
+            : ((list && list.length) ? cgpaFrom(list, sem) : null);
         if (window.PS) { window.PS.cgpa = cgpa; }
 
         var statBoxes = document.querySelectorAll(".hero-stats .stat-box");
@@ -1205,6 +1209,22 @@
                 ? "CampusConnect"
                 : info.label + " \u2022 " + ordinal(currentSemester()) + " Sem";
         }
+
+        /* Dashboard hero greeting: greet the signed-in user by name and use
+           the actual time of day instead of the static "Good Evening, Student!". */
+        var greet = document.querySelector(".welcome-banner h2");
+        if (greet) {
+            var user = currentUser() || {};
+            var fullName = String(user.name || studentName() || "").trim();
+            var first = fullName ? fullName.split(/\s+/)[0] : "Student";
+            var hour = new Date().getHours();
+            var part = hour < 12 ? "Good Morning" : hour < 17 ? "Good Afternoon" : "Good Evening";
+            greet.textContent = "";
+            greet.appendChild(document.createTextNode(part + ","));
+            greet.appendChild(document.createElement("br"));
+            greet.appendChild(document.createTextNode(first + "! \uD83D\uDC4B"));
+        }
+
         try { window.CC.applyTheme(); } catch (e) { /* ignore */ }
     }
 
@@ -1223,6 +1243,51 @@
     --------------------------------------------------------- */
 
     var PROFILE_STUDENT = null;
+
+    /* Real published results, when an administrator has recorded any. They
+       decide the CGPA shown on the profile so that it agrees with the
+       results page (which loads the same rows through admin-edit.js).
+       Without DB results the catalogue-derived estimate below is kept. */
+    var STUDENT_RESULTS = null;
+
+    var LIVE_GRADE_POINTS = {
+        "A+": 10, "A": 9, "B+": 8, "B": 7,
+        "C": 6, "D": 5, "F": 0, "O": 10
+    };
+
+    function liveCgpa(list) {
+        var points = 0;
+        var count = 0;
+
+        (list || []).forEach(function (r) {
+            if (!r) { return; }
+            if (String(r.result_status || "Published").toLowerCase() === "draft") {
+                return;
+            }
+            var gp = LIVE_GRADE_POINTS[String(r.grade || "").trim().toUpperCase()];
+            if (gp === undefined) { return; }
+            points += gp;
+            count += 1;
+        });
+
+        return count ? Math.round((points / count) * 100) / 100 : null;
+    }
+
+    function fetchResults() {
+        var url = (window.CC_API_BASE || "") + "/api/results";
+        var headers = {};
+        try { headers.Authorization = "Bearer " + window.CC.token(); } catch (e) { /* ignore */ }
+
+        return window.fetch(url, { headers: headers })
+            .then(function (res) { return res.json(); })
+            .then(function (body) {
+                var d = body && body.data;
+                if (Array.isArray(d)) { return d; }
+                if (d && Array.isArray(d.data)) { return d.data; }
+                return [];
+            })
+            .catch(function () { return []; });
+    }
 
     function fetchStudent(fresh) {
         /* whenReady() already fetched /students/me; reuse that record instead
@@ -1324,6 +1389,27 @@
             return;
         }
 
+        /* Live API rows always beat the programme demo fallback. When
+           admin-edit.js has already filled the page from the database (its
+           `live()` flag is true) the builder must not overwrite them. If the
+           builder runs first, admin-edit's later reload replaces the demo
+           rows, so whichever finishes last still ends on live data. The
+           assignments page loads its own live rows and sets the same kind of
+           flag once they land. */
+        if (!isAdmin()) {
+            var adminEdit = window.CCAdminEdit;
+            if (adminEdit && typeof adminEdit.live === "function" && adminEdit.live()) {
+                mark(page, null);
+                refreshChip();
+                return;
+            }
+            if (page === "assignments.html" && window.__ccAssignmentsLive) {
+                mark(page, null);
+                refreshChip();
+                return;
+            }
+        }
+
         if (page === "profile.html") {
             /* Identity first, figures later. The cached session copy was
                already painted at boot, and /students/me has resolved by now,
@@ -1331,6 +1417,14 @@
                course catalogue. The catalogue only adds the CGPA and the
                progress percentages. */
             fetchStudent(fresh).then(function (student) {
+                return Promise.all([
+                    Promise.resolve(student),
+                    fetchResults()
+                ]);
+            }).then(function (r) {
+                var student = r[0];
+                STUDENT_RESULTS = r[1] || [];
+
                 try {
                     buildProfileFrom(student, []);
                     mark(page, null);

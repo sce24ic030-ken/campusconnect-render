@@ -1644,25 +1644,25 @@ button,input,select{
                 <div class="stat-card" onclick="showToast('Students placed: 186 🎓')">
                     <span>STUDENTS PLACED</span>
                     <strong>186</strong>
-                    <small>This academic year</small>
+                    <small>Sample data — not linked to records yet</small>
                 </div>
 
                 <div class="stat-card" onclick="showToast('Placement rate: 82% 📊')">
                     <span>PLACEMENT RATE</span>
                     <strong>82%</strong>
-                    <small>Eligible students</small>
+                    <small>Sample data — not linked to records yet</small>
                 </div>
 
-                <div class="stat-card" onclick="showToast('Average package: ₹5.8 LPA 💰')">
+                <div class="stat-card" onclick="showToast('Average package: ' + getAveragePackage() + ' 💰')">
                     <span>AVERAGE PACKAGE</span>
-                    <strong>₹5.8 LPA</strong>
-                    <small>Annual CTC</small>
+                    <strong id="statAvgPackage">—</strong>
+                    <small>Annual CTC (from live openings)</small>
                 </div>
 
-                <div class="stat-card" onclick="showToast('Highest package: ₹18 LPA 🚀')">
+                <div class="stat-card" onclick="showToast('Highest package: ' + getHighestPackage() + ' 🚀')">
                     <span>HIGHEST PACKAGE</span>
-                    <strong>₹18 LPA</strong>
-                    <small>Annual CTC</small>
+                    <strong id="statHighestPackage">—</strong>
+                    <small>Annual CTC (from live openings)</small>
                 </div>
 
             </div>
@@ -2066,9 +2066,69 @@ function getInternshipCount(){
 }
 
 
+function parsePackageLpa(value){
+
+    if(value === null || value === undefined) return null;
+
+    const text = String(value);
+
+    /* Monthly internship stipends are not annual CTC figures. */
+    if(/month|stipend/i.test(text)) return null;
+
+    const match = text.match(/(\d+(?:\.\d+)?)\s*(?:LPA|lakh|lakhs)/i);
+
+    if(match) return Number(match[1]);
+
+    const digits = text.replace(/[^0-9.]/g,"");
+
+    if(!digits) return null;
+
+    const number = Number(digits);
+
+    if(!isFinite(number)) return null;
+
+    return number >= 100000 ? number / 100000 : number;
+
+}
+
+
+function placementPackagesLpa(){
+
+    return PLACEMENTS
+        .filter(p => p.type !== "internship")
+        .map(p => parsePackageLpa(p.package))
+        .filter(n => n !== null && isFinite(n));
+
+}
+
+
+function formatLpa(value){
+
+    const rounded = Math.round(value * 10) / 10;
+
+    return "₹" + (Number.isInteger(rounded) ? rounded : rounded.toFixed(1)) + " LPA";
+
+}
+
+
 function getHighestPackage(){
 
-    return "₹18 LPA";
+    const packages = placementPackagesLpa();
+
+    return packages.length ? formatLpa(Math.max.apply(null,packages)) : "—";
+
+}
+
+
+function getAveragePackage(){
+
+    const packages = placementPackagesLpa();
+
+    if(!packages.length) return "—";
+
+    const total = packages.reduce((sum,n) => sum + n,0);
+
+    return "₹" + (total / packages.length).toFixed(1) + " LPA";
 
 }
 
@@ -2171,7 +2231,13 @@ function renderOverview(){
         internships;
 
     document.getElementById("statPackage").textContent =
-        "₹18 LPA";
+        getHighestPackage();
+
+    const avgPackageEl = document.getElementById("statAvgPackage");
+    if(avgPackageEl) avgPackageEl.textContent = getAveragePackage();
+
+    const highestPackageEl = document.getElementById("statHighestPackage");
+    if(highestPackageEl) highestPackageEl.textContent = getHighestPackage();
 
 
     document.getElementById("heroTitle").textContent =
@@ -2659,16 +2725,16 @@ function showStatistics(){
 
         "<p><strong>Placement Rate:</strong> 82%</p>" +
 
-        "<p><strong>Average Package:</strong> ₹5.8 LPA</p>" +
+        "<p><strong>Average Package:</strong> " + getAveragePackage() + "</p>" +
 
-        "<p><strong>Highest Package:</strong> ₹18 LPA</p>" +
+        "<p><strong>Highest Package:</strong> " + getHighestPackage() + "</p>" +
 
         "<p><strong>Recruiting Companies:</strong> " +
         getCompanyCount() +
         "</p>" +
 
         "<div class='tip-box'>" +
-        "Placement statistics shown here are sample frontend data and can later be connected to your backend database."
+        "Package figures are calculated from the current placement openings. Students placed and placement rate are sample figures until outcome records are connected."
         +
         "</div>"
 
@@ -2948,7 +3014,7 @@ function botReply(text){
         lower.includes("maximum package")
     ){
 
-        return "💰 The highest package shown in the placement statistics is ₹18 LPA.";
+        return "💰 The highest package in the current placement opportunities is " + getHighestPackage() + ".";
 
     }
 
