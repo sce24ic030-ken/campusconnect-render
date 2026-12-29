@@ -1910,6 +1910,47 @@ input {
 .admin-toast.ok  { background: #0f7b52; }
 .admin-toast.err { background: #b3202f; }
 
+/* Checkbox rows used by the admin Settings view */
+.admin-form label.admin-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin: 0;
+    padding: 13px 14px;
+
+    border: 1px solid #e2e6f2;
+    border-radius: 12px;
+    background: #fbfcff;
+
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #17203a;
+
+    cursor: pointer;
+}
+
+.admin-form label.admin-check input {
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    flex-shrink: 0;
+    accent-color: #7641f2;
+}
+
+.admin-form label.admin-check strong {
+    display: block;
+    font-weight: 800;
+}
+
+.admin-form label.admin-check .admin-hint {
+    display: block;
+    margin-top: 2px;
+    font-weight: 500;
+}
+
 @media (max-width: 900px) {
 
     .admin-form {
@@ -2020,7 +2061,7 @@ input {
                 <span class="nav-text">Faculty</span>
             </a>
 
-            <a class="nav-item" href="exams.html">
+            <a class="nav-item" href="admin.html#exams" data-view="exams">
                 <span class="nav-icon">&#128221;</span>
                 <span class="nav-text">Exams</span>
             </a>
@@ -2035,12 +2076,12 @@ input {
                 CAREER
             </div>
 
-            <a class="nav-item" href="placement.html">
+            <a class="nav-item" href="admin.html#placement" data-view="placement">
                 <span class="nav-icon">&#128188;</span>
                 <span class="nav-text">Placement</span>
             </a>
 
-            <a class="nav-item" href="results.html">
+            <a class="nav-item" href="admin.html#results" data-view="results">
                 <span class="nav-icon">&#128200;</span>
                 <span class="nav-text">Results</span>
             </a>
@@ -2055,32 +2096,22 @@ input {
                 CAMPUS
             </div>
 
-            <a class="nav-item" href="complaints.html">
-                <span class="nav-icon">&#128226;</span>
-                <span class="nav-text">Complaints</span>
-            </a>
-
-            <a class="nav-item" href="feedback.html">
+            <a class="nav-item" href="admin.html#feedback" data-view="feedback">
                 <span class="nav-icon">&#128172;</span>
                 <span class="nav-text">Feedback</span>
             </a>
 
-            <a class="nav-item" href="campus.html">
+            <a class="nav-item" href="admin.html#campus" data-view="campus">
                 <span class="nav-icon">&#127979;</span>
                 <span class="nav-text">Campus</span>
             </a>
 
-            <a class="nav-item" href="lost_found.html">
-                <span class="nav-icon">&#128269;</span>
-                <span class="nav-text">Lost &amp; Found</span>
-            </a>
-
-            <a class="nav-item" href="events.html">
+            <a class="nav-item" href="admin.html#events" data-view="events">
                 <span class="nav-icon">&#127881;</span>
                 <span class="nav-text">Events</span>
             </a>
 
-            <a class="nav-item" href="notifications.html">
+            <a class="nav-item" href="admin.html#notifications" data-view="notifications">
                 <span class="nav-icon">&#128276;</span>
                 <span class="nav-text">Notifications</span>
             </a>
@@ -2095,12 +2126,12 @@ input {
                 ACCOUNT
             </div>
 
-            <a class="nav-item" href="profile.html">
+            <a class="nav-item" href="admin.html#profile" data-view="profile">
                 <span class="nav-icon">&#128100;</span>
                 <span class="nav-text">Profile</span>
             </a>
 
-            <a class="nav-item" href="settings.html">
+            <a class="nav-item" href="admin.html#settings" data-view="settings">
                 <span class="nav-icon">&#9881;</span>
                 <span class="nav-text">Settings</span>
             </a>
@@ -3237,7 +3268,10 @@ input {
        VIEW ROUTING  (#overview / #users)
     ===================================================== */
 
-    var VIEWS = ["overview", "users", "activity", "complaints", "lost-found", "courses", "faculty"];
+    var VIEWS = ["overview", "users", "activity", "complaints", "lost-found",
+                 "courses", "faculty", "exams", "placement", "results",
+                 "feedback", "campus", "events", "notifications",
+                 "profile", "settings"];
 
     function showView(name) {
         if (VIEWS.indexOf(name) === -1) { name = "overview"; }
@@ -3277,6 +3311,11 @@ input {
 
         if (name === "faculty" && window.CCAdminFaculty) {
             CCAdminFaculty.load();
+        }
+
+        var extra = window.CCAdminViews && window.CCAdminViews[name];
+        if (extra && typeof extra.load === "function") {
+            extra.load();
         }
     }
 
@@ -3685,6 +3724,9 @@ input {
 <script src="../js/admin-complaints.js"></script>
 <script src="../js/admin-courses.js"></script>
 <script src="../js/admin-faculty.js"></script>
+<script src="../js/admin-crud.js"></script>
+<script src="../js/admin-resources.js"></script>
+<script src="../js/admin-account.js"></script>
 <script src="../js/chatbot.js"></script>
 </body>
 </html>

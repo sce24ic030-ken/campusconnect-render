@@ -462,6 +462,25 @@
         { hash: "activity", icon: "\uD83D\uDCCB", label: "Student activity" }
     ];
 
+    /* Student-layout pages that administrators now manage inside the
+       admin console. Each maps to a console view hash: admins are sent
+       to admin.html#<view> both from sidebar links and direct visits. */
+    var CONSOLE_PAGES = {
+        "courses.html": "courses",
+        "faculty.html": "faculty",
+        "exams.html": "exams",
+        "placement.html": "placement",
+        "results.html": "results",
+        "complaints.html": "complaints",
+        "feedback.html": "feedback",
+        "campus.html": "campus",
+        "lost_found.html": "lost-found",
+        "events.html": "events",
+        "notifications.html": "notifications",
+        "profile.html": "profile",
+        "settings.html": "settings"
+    };
+
     function baseName(href) {
         return String(href || "")
             .split("#")[0]
@@ -516,19 +535,18 @@
         group.innerHTML = inner;
         menu.insertBefore(group, menu.firstChild);
 
-        /* Courses and Faculty are managed inside the admin console
-           (admin.html#courses / admin.html#faculty), never on the student
+        /* Courses, Faculty, Exams, Placement, Results, Complaints, Feedback,
+           Campus, Lost & Found, Events, Notifications, Profile and Settings
+           are all managed inside the admin console, never on the student
            pages. Point those sidebar links at the console views so admins
            stay in the same console layout whichever page they start from. */
-        var CONSOLE_PAGES = ["courses.html", "faculty.html"];
-
         Array.prototype.forEach.call(
             menu.querySelectorAll("a.nav-item"),
             function (link) {
                 var base = baseName(link.getAttribute("href"));
-                if (CONSOLE_PAGES.indexOf(base) === -1) { return; }
-                link.setAttribute("href", pageUrl("admin.html") +
-                    "#" + base.replace(/\.html$/, ""));
+                var target = CONSOLE_PAGES[base];
+                if (!target) { return; }
+                link.setAttribute("href", pageUrl("admin.html") + "#" + target);
             }
         );
     }
@@ -1379,17 +1397,22 @@
     }
 
     function boot() {
-        /* Admins manage courses and faculty inside the admin console; send
-           them there if they land on the student course or faculty page. */
+        /* Admins manage these resources inside the admin console; send
+           them there if they land on the matching student-layout page. */
         try {
             if (isAdmin()) {
                 var consolePage = window.location.pathname.match(
-                    /(?:^|\/)(courses|faculty)\.html$/i
+                    /(?:^|\/)([a-z_]+)\.html$/i
                 );
                 if (consolePage) {
-                    window.location.replace(pageUrl("admin.html") + "#" +
-                        consolePage[1].toLowerCase());
-                    return;
+                    var consoleTarget = CONSOLE_PAGES[
+                        consolePage[1].toLowerCase() + ".html"
+                    ];
+                    if (consoleTarget) {
+                        window.location.replace(pageUrl("admin.html") + "#" +
+                            consoleTarget);
+                        return;
+                    }
                 }
             }
         } catch (e) { /* never break a page over the navigation */ }
