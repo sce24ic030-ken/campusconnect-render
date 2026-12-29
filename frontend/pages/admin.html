@@ -1622,6 +1622,23 @@ input {
 .admin-badge.medium      { background: #fff4e5; color: #a86400; }
 .admin-badge.high        { background: #fdecef; color: #c0264a; }
 
+/* Course programme badges */
+.admin-badge.bca  { background: #eaf0ff; color: #1f47b8; }
+.admin-badge.bba  { background: #fff4e5; color: #a86400; }
+.admin-badge.bcom { background: #e8f7ee; color: #0f7b52; text-transform: none; }
+
+/* Keep the short course columns on one line so the table stays tidy. */
+#view-courses .admin-table th:nth-child(1),
+#view-courses .admin-table td:nth-child(1),
+#view-courses .admin-table th:nth-child(3),
+#view-courses .admin-table td:nth-child(3),
+#view-courses .admin-table th:nth-child(4),
+#view-courses .admin-table td:nth-child(4),
+#view-courses .admin-table th:nth-child(5),
+#view-courses .admin-table td:nth-child(5) {
+    white-space: nowrap;
+}
+
 .admin-btn {
     font-family: inherit;
 
@@ -1988,7 +2005,7 @@ input {
                 ACADEMICS
             </div>
 
-            <a class="nav-item" href="courses.html">
+            <a class="nav-item" href="admin.html#courses" data-view="courses">
                 <span class="nav-icon">&#128218;</span>
                 <span class="nav-text">Courses</span>
             </a>
@@ -2483,6 +2500,92 @@ input {
         </section>
 
 
+        <!-- =====================================
+             VIEW: COURSES
+        ====================================== -->
+
+        <section id="view-courses" hidden>
+
+            <div class="admin-section-head">
+
+                <div>
+                    <h2>Courses</h2>
+                    <p id="coursesCount">Loading courses...</p>
+                </div>
+
+                <div class="admin-toolbar">
+
+                    <input id="coursesSearch"
+                           type="text"
+                           autocomplete="off"
+                           placeholder="Search code, course, faculty...">
+
+                    <select id="coursesProgram">
+                        <option value="">All programmes</option>
+                        <option value="BCA">BCA</option>
+                        <option value="BBA">BBA</option>
+                        <option value="BCOM">B.Com</option>
+                    </select>
+
+                    <select id="coursesSemester">
+                        <option value="">All semesters</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                    </select>
+
+                    <button class="admin-btn ghost"
+                            type="button"
+                            id="coursesRefresh">
+                        &#8635; Refresh
+                    </button>
+
+                    <button class="admin-btn"
+                            type="button"
+                            id="coursesAdd">
+                        &#43; Add Course
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-card">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Course</th>
+                            <th>Programme</th>
+                            <th>Sem</th>
+                            <th>Credits</th>
+                            <th>Department</th>
+                            <th>Faculty</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="coursesBody">
+                        <tr>
+                            <td colspan="8" class="admin-empty">
+                                Loading courses...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
     </div>
 
 </main>
@@ -2902,6 +3005,117 @@ input {
 </div>
 
 
+<!-- =====================================================
+     COURSE MODAL
+====================================================== -->
+
+<div class="admin-modal" id="courseModal" hidden>
+
+    <div class="admin-modal-box"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="courseModalTitle">
+
+        <div class="admin-modal-top">
+
+            <div>
+                <h3 id="courseModalTitle">Add course</h3>
+                <small id="courseModalSub"></small>
+            </div>
+
+            <button class="admin-modal-close"
+                    type="button"
+                    id="courseModalClose"
+                    aria-label="Close">
+                &#10005;
+            </button>
+
+        </div>
+
+
+        <div class="admin-form">
+
+            <div>
+                <label for="crCode">Course code</label>
+                <input id="crCode" type="text" autocomplete="off"
+                       placeholder="e.g. BCA401">
+            </div>
+
+            <div>
+                <label for="crProgram">Programme</label>
+                <select id="crProgram">
+                    <option value="BCA">BCA</option>
+                    <option value="BBA">BBA</option>
+                    <option value="BCOM">B.Com</option>
+                </select>
+            </div>
+
+            <div class="full">
+                <label for="crName">Course name</label>
+                <input id="crName" type="text" autocomplete="off">
+            </div>
+
+            <div>
+                <label for="crSemester">Semester</label>
+                <select id="crSemester">
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="crCredits">Credits</label>
+                <input id="crCredits" type="number" min="0" max="12"
+                       step="1" value="3">
+            </div>
+
+            <div>
+                <label for="crDepartment">Department</label>
+                <input id="crDepartment" type="text" autocomplete="off"
+                       placeholder="e.g. Computer Applications">
+            </div>
+
+            <div>
+                <label for="crFaculty">Faculty</label>
+                <input id="crFaculty" type="text" autocomplete="off">
+            </div>
+
+            <div class="full">
+                <label for="crDescription">Description</label>
+                <textarea id="crDescription" rows="3"></textarea>
+            </div>
+
+            <div class="admin-form-foot">
+
+                <span class="admin-hint" id="courseModalHint"></span>
+
+                <div class="admin-actions">
+                    <button class="admin-btn ghost"
+                            type="button"
+                            id="courseModalCancel">
+                        Cancel
+                    </button>
+
+                    <button class="admin-btn"
+                            type="button"
+                            id="courseModalSave">
+                        Save course
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
 <div class="admin-toasts" id="adminToasts"></div>
 
 <script>
@@ -2944,7 +3158,7 @@ input {
        VIEW ROUTING  (#overview / #users)
     ===================================================== */
 
-    var VIEWS = ["overview", "users", "activity", "complaints", "lost-found"];
+    var VIEWS = ["overview", "users", "activity", "complaints", "lost-found", "courses"];
 
     function showView(name) {
         if (VIEWS.indexOf(name) === -1) { name = "overview"; }
@@ -2976,6 +3190,10 @@ input {
 
         if (name === "complaints" && window.CCAdminComplaints) {
             CCAdminComplaints.load();
+        }
+
+        if (name === "courses" && window.CCAdminCourses) {
+            CCAdminCourses.load();
         }
     }
 
@@ -3451,6 +3669,7 @@ input {
 <script src="../js/admin-activity.js"></script>
 <script src="../js/admin-lost-found.js"></script>
 <script src="../js/admin-complaints.js"></script>
+<script src="../js/admin-courses.js"></script>
 <script src="../js/chatbot.js"></script>
 </body>
 </html>

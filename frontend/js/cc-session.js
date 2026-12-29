@@ -515,6 +515,18 @@
 
         group.innerHTML = inner;
         menu.insertBefore(group, menu.firstChild);
+
+        /* Courses is managed inside the admin console (admin.html#courses),
+           never on the student read-only course page. Point every admin
+           sidebar's Courses link at the console view so admins stay in the
+           same console layout whichever page they start from. */
+        Array.prototype.forEach.call(
+            menu.querySelectorAll("a.nav-item"),
+            function (link) {
+                if (baseName(link.getAttribute("href")) !== "courses.html") { return; }
+                link.setAttribute("href", pageUrl("admin.html") + "#courses");
+            }
+        );
     }
 
     /* The sidebar is taller than a phone screen, and every fresh page load
@@ -1363,6 +1375,15 @@
     }
 
     function boot() {
+        /* Admins manage courses inside the admin console; send them there
+           if they land on the student course page directly. */
+        try {
+            if (isAdmin() && /(^|\/)courses\.html$/i.test(window.location.pathname)) {
+                window.location.replace(pageUrl("admin.html") + "#courses");
+                return;
+            }
+        } catch (e) { /* never break a page over the navigation */ }
+
         try { injectStyles(); } catch (e) { /* never break a page over styles */ }
         try { wireAppearance(); } catch (e) { /* never break a page over appearance */ }
         try { applyAppearance(); } catch (e) { /* never break a page over appearance */ }
